@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <title> Şar Hasaplaýjy</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .container { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); width: 350px; text-align: center; }
+        
+        /* Şar şekili (CSS arkaly) */
+        .sphere-viz {
+            width: 150px; height: 150px;
+            margin: 20px auto;
+            border-radius: 50%;
+            /* 3D effektini bermek üçin gradient */
+            background: radial-gradient(circle at 30% 30%, #5cabff, #000);
+            transition: all 0.3s ease;
+        }
+
+        input { width: 80%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .res { margin-top: 15px; text-align: left; font-size: 14px; }
+        b { color: #007bff; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h3>Şaryň Hasaplamalary</h3>
+    
+    <div id="ball" class="sphere-viz"></div>
+
+    <input type="number" id="rad" placeholder="Radiusy giriziň" oninput="hasapla()">
+    
+    <div class="res">
+        <p>Meýdany: <b id="m">0</b></p>
+        <p>Göwrümi: <b id="g">0</b></p>
+    </div>
+</div>
+
+<script>
+    function hasapla() {
+        let r = document.getElementById('rad').value;
+        let ball = document.getElementById('ball');
+        
+        if (r > 0) {
+            // Matematiki hasaplamalar
+            let meydan = 4 * Math.PI * Math.pow(r, 2);
+            let gowrim = (4/3) * Math.PI * Math.pow(r, 3);
+            
+            document.getElementById('m').innerText = meydan.toFixed(2);
+            document.getElementById('g').innerText = gowrim.toFixed(2);
+            
+            // Figuranyň radiusa görä ulalmagy (wizual üçin)
+            let size = Math.min(250, 50 + r * 5); // Ölçegi çäklendirmek üçin
+            ball.style.width = size + "px";
+            ball.style.height = size + "px";
+        }
+    }
+</script>
+
+</body>
+</html>

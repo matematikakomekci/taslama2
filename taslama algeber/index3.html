@@ -1,0 +1,364 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kub Deňleme Çözüji</title>
+    <style>
+        /* Sypaýy görnüş üçin kiçijik CSS goşuldy */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+            background-image: url("bg-body.jpg");
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #0056b3;
+        }
+        .input-group {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .input-group label {
+            width: 150px;
+            font-weight: bold;
+        }
+        .input-group input {
+            flex-grow: 1;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #netije {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #e9ecef;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>3-nji derejeli deňleme çözüji <br>
+         ax^3 + bx^2 + cx + d = 0</h2>
+
+    <div class="input-group">
+        <label for="a">a (x³ koeffisienti):</label>
+        <input type="number" id="a" value="1">
+    </div>
+
+    <div class="input-group">
+        <label for="b">b (x² koeffisienti):</label>
+        <input type="number" id="b" value="-6">
+    </div>
+
+    <div class="input-group">
+        <label for="c">c (x koeffisienti):</label>
+        <input type="number" id="c" value="11">
+    </div>
+
+    <div class="input-group">
+        <label for="d">d (erkin agza):</label>
+        <input type="number" id="d" value="-6">
+    </div>
+
+    <button onclick="coz()">Çöz</button>
+
+    <div id="netije">
+        Netijeler bu ýerde görkeziler.
+    </div>
+</div>
+
+<script>
+    // ************************************
+    // ** JAVASCRIPT LOGIKASY **
+    // ************************************
+
+    function coz() {
+        const a = parseFloat(document.getElementById('a').value);
+        const b = parseFloat(document.getElementById('b').value);
+        const c = parseFloat(document.getElementById('c').value);
+        const d = parseFloat(document.getElementById('d').value);
+        const netijeDiv = document.getElementById('netije');
+
+        // 'a' koeffisienti nola deň bolmaly däl (kub deňleme bolmagy üçin)
+        if (a === 0) {
+            netijeDiv.innerHTML = "❌ **'a' koeffisienti nol bolup bilmez.** Bu ýagdaýda kwadrat ýa-da has ýönekeý deňleme bolar.";
+            return;
+        }
+        
+        // Deňlemäni gysgaltdyş (x³ + p*x² + q*x + r = 0)
+        const a_inv = 1 / a;
+        const p = b * a_inv;
+        const q = c * a_inv;
+        const r = d * a_inv;
+        
+        // Kardano formulasyny ulanmak üçin kömekçi ululyklar (Todorow usuly)
+        // y = x + p/3 çalşyrmasyny ulanmak
+        const p_over_3 = p / 3.0;
+        const q_prime = q - 3.0 * p_over_3 * p_over_3;
+        const r_prime = r - q * p_over_3 + 2.0 * p_over_3 * p_over_3 * p_over_3;
+
+        // Kub deňleme (y³ + q'*y + r' = 0)
+        // Diskriminant: D = (q'/3)³ + (r'/2)²
+        const q_prime_div_3 = q_prime / 3.0;
+        const r_prime_div_2 = r_prime / 2.0;
+        const D = q_prime_div_3 * q_prime_div_3 * q_prime_div_3 + r_prime_div_2 * r_prime_div_2;
+        
+        let netijeTekst = `**Çözülýän deňleme:** ${a}x³ + ${b}x² + ${c}x + ${d} = 0\n`;
+        netijeTekst += `**Gysgaldylan görnüş (y³ + q'y + r' = 0):** y³ + ${q_prime.toFixed(4)}y + ${r_prime.toFixed(4)} = 0\n`;
+        netijeTekst += `**Diskriminant (D):** ${D.toFixed(4)}\n\n`;
+
+        const EPSILON = 1e-6; // Ýakynlaşma üçin
+
+        let kokler = [];
+
+        if (D > EPSILON) {
+            // Bir hakyky kök (y1) we iki sany kompleks kök (y2, y3)
+            const S = Math.cbrt(-r_prime_div_2 + Math.sqrt(D));
+            const T = Math.cbrt(-r_prime_div_2 - Math.sqrt(D));
+            
+            const y1 = S + T;
+            const x1 = y1 - p_over_3;
+            kokler.push(`x₁ ≈ ${x1.toFixed(6)}`);
+
+            // Kompleks kökleri görkezmek üçin
+            const Re = -(S + T) / 2.0;
+            const Im = Math.sqrt(3) * (S - T) / 2.0;
+            kokler.push(`x₂ ≈ ${Re.toFixed(6)} + ${Im.toFixed(6)}i (kompleks)`);
+            kokler.push(`x₃ ≈ ${Re.toFixed(6)} - ${Im.toFixed(6)}i (kompleks)`);
+
+            netijeTekst += "✅ **Bir hakyky we iki sany kompleks kök bar.**\n" + kokler.join('\n');
+
+        } else if (D < -EPSILON) {
+            // Üç sany hakyky kök (trigonometrik usul)
+            const phi = Math.acos(-r_prime_div_2 / Math.sqrt(-q_prime_div_3 * q_prime_div_3 * q_prime_div_3));
+            const R = 2.0 * Math.sqrt(-q_prime_div_3);
+            
+            const y1 = R * Math.cos(phi / 3.0);
+            const y2 = R * Math.cos((phi + 2.0 * Math.PI) / 3.0);
+            const y3 = R * Math.cos((phi + 4.0 * Math.PI) / 3.0);
+
+            // x-e geçmek
+            const x1 = y1 - p_over_3;
+            const x2 = y2 - p_over_3;
+            const x3 = y3 - p_over_3;
+
+            kokler.push(`x₁ ≈ ${x1.toFixed(6)}`);
+            kokler.push(`x₂ ≈ ${x2.toFixed(6)}`);
+            kokler.push(`x₃ ≈ ${x3.toFixed(6)}`);
+            
+            netijeTekst += "✅ **Üç sany hakyky kök bar.**\n" + kokler.join('\n');
+
+        } else { // D = 0 (iki sany deň kök bolup biler)
+            const T = Math.cbrt(-r_prime_div_2); // T = ∛(-r'/2)
+            
+            const y1 = 2 * T;
+            const y2_y3 = -T;
+
+            // x-e geçmek
+            const x1 = y1 - p_over_3;
+            const x2 = y2_y3 - p_over_3;
+            
+            kokler.push(`x₁ ≈ ${x1.toFixed(6)}`);
+            kokler.push(`x₂ = x₃ ≈ ${x2.toFixed(6)} (iki esse kök)`);
+
+            netijeTekst += "✅ **Iki ýa-da üç sany deň hakyky kök bar (D≈0).**\n" + kokler.join('\n');
+        }
+
+        netijeDiv.innerHTML = netijeTekst;
+    }
+</script>
+<style>
+    :root {
+        --primary-color: #ff9500; /* Apple stili mäkiş */
+        --bg-dark: #1c1c1e;
+        --btn-gray: #505050;
+        --text-white: #ffffff;
+    }
+
+    /* Galkýan tegelek düwme */
+    #calc-launcher {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 65px;
+        height: 65px;
+        background: linear-gradient(135deg, #007bff, #00c6ff);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(0,123,255,0.4);
+        z-index: 1000;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    #calc-launcher:hover { transform: scale(1.1) rotate(10deg); }
+
+    /* Esasy Kalkulýator Penjiresi */
+    #calc-container {
+        display: none;
+        position: fixed;
+        bottom: 110px;
+        right: 30px;
+        width: 320px;
+        background: var(--bg-dark);
+        border-radius: 25px;
+        padding: 20px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        z-index: 1001;
+        user-select: none;
+        animation: slideUp 0.4s ease-out;
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(50px) scale(0.9); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Ekran (Display) */
+    .display-area {
+        margin-bottom: 20px;
+        text-align: right;
+        padding: 10px;
+    }
+
+    #upper-display {
+        color: #888;
+        font-size: 14px;
+        min-height: 20px;
+        margin-bottom: 5px;
+    }
+
+    #display {
+        width: 100%;
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 40px;
+        text-align: right;
+        outline: none;
+        font-weight: 300;
+    }
+
+    /* Düwmeler */
+    .buttons-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    button {
+        height: 60px;
+        width: 60px;
+        border-radius: 50%;
+        border: none;
+        font-size: 1.4rem;
+        cursor: pointer;
+        transition: filter 0.2s, transform 0.1s;
+        font-weight: 500;
+    }
+
+    button:active { transform: scale(0.9); }
+
+    .btn-number { background-color: var(--btn-gray); color: white; }
+    .btn-op { background-color: var(--primary-color); color: white; }
+    .btn-special { background-color: #a5a5a5; color: black; }
+    
+    .btn-zero {
+        grid-column: span 2;
+        width: 132px;
+        border-radius: 30px;
+        text-align: left;
+        padding-left: 25px;
+    }
+
+    /* X Düwmesi */
+    .close-header {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: -10px;
+        margin-bottom: 10px;
+    }
+    .close-circle {
+        width: 15px; height: 15px; background: #ff5f56;
+        border-radius: 50%; cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<div id="calc-launcher" onclick="toggleCalc()">
+<span style="color: white; font-size: 24px; font-weight: bold;">=</span>
+</div>
+
+<div id="calc-container">
+<div class="close-header">
+    <div class="close-circle" onclick="toggleCalc()"></div>
+</div>
+
+<div class="display-area">
+    <div id="upper-display"></div>
+    <input type="text" id="display" value="0" readonly>
+</div>
+
+<div class="buttons-grid">
+    <button class="btn-special" onclick="clearAll()">AC</button>
+    <button class="btn-special" onclick="percentage()">%</button>
+    <button class="btn-special" onclick="sqrt()">√</button>
+    <button class="btn-op" onclick="appendOp('/')">÷</button>
+
+    <button class="btn-number" onclick="appendNum('7')">7</button>
+    <button class="btn-number" onclick="appendNum('8')">8</button>
+    <button class="btn-number" onclick="appendNum('9')">9</button>
+    <button class="btn-op" onclick="appendOp('*')">×</button>
+
+    <button class="btn-number" onclick="appendNum('4')">4</button>
+    <button class="btn-number" onclick="appendNum('5')">5</button>
+    <button class="btn-number" onclick="appendNum('6')">6</button>
+    <button class="btn-op" onclick="appendOp('-')">−</button>
+
+    <button class="btn-number" onclick="appendNum('1')">1</button>
+    <button class="btn-number" onclick="appendNum('2')">2</button>
+    <button class="btn-number" onclick="appendNum('3')">3</button>
+    <button class="btn-op" onclick="appendOp('+')">+</button>
+
+    <button class="btn-number btn-zero" onclick="appendNum('0')">0</button>
+    <button class="btn-number" onclick="appendNum('.')">.</button>
+    <button class="btn-op" onclick="calculate()">=</button>
+</div>
+</div>
+
+</body>
+</html>

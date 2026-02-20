@@ -1,0 +1,174 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <title>4-nji Derejeli Funksiýa Hasaplaýjy</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f0f2f5; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 20px; 
+        }
+        .container { 
+            background: white; 
+            padding: 25px; 
+            border-radius: 15px; 
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15); 
+            width: 100%; 
+            max-width: 800px; 
+            text-align: center;
+        }
+        .formula { font-size: 1.4em; margin-bottom: 15px; color: #1a2a6c; font-weight: bold; }
+        .inputs { 
+            display: flex; 
+            gap: 10px; 
+            justify-content: center; 
+            margin-bottom: 20px; 
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .input-group { display: flex; align-items: center; gap: 5px; }
+        input { 
+            padding: 8px; 
+            border: 1px solid #3498db; 
+            border-radius: 5px; 
+            width: 60px; 
+            text-align: center; 
+        }
+        button { 
+            padding: 10px 30px; 
+            background-color: #e74c3c; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover { background-color: #c0392b; transform: translateY(-2px); }
+        canvas { 
+            background: #ffffff; 
+            border: 2px solid #2c3e50; 
+            margin-top: 20px; 
+            border-radius: 8px;
+        }
+        .table-wrapper { margin-top: 25px; max-height: 300px; overflow-y: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background-color: #e74c3c; color: white; position: sticky; top: 0; }
+        table, th, td { border: 1px solid #ddd; text-align: center; padding: 10px; }
+        tr:nth-child(even) { background-color: #fef2f2; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>4-nji Derejeli Funksiýanyň Grafigi</h2>
+        <p class="formula">y = ax⁴ + bx³ + cx² + dx + e</p>
+    
+        <div class="inputs">
+            <div class="input-group"><label>a:</label> <input type="number" id="inputA" value="0.1" step="0.1"></div>
+            <div class="input-group"><label>b:</label> <input type="number" id="inputB" value="0" step="0.1"></div>
+            <div class="input-group"><label>c:</label> <input type="number" id="inputC" value="-2" step="0.1"></div>
+            <div class="input-group"><label>d:</label> <input type="number" id="inputD" value="0" step="0.1"></div>
+            <div class="input-group"><label>e:</label> <input type="number" id="inputE" value="1" step="0.1"></div>
+            <button onclick="hasapla()">Hasapla we Çyz</button>
+        </div>
+
+        <canvas id="graphCanvas" width="600" height="400"></canvas>
+        
+        <div class="table-wrapper" id="tableContainer"></div>
+    </div>
+
+    <script>
+        function hasapla() {
+            const a = parseFloat(document.getElementById('inputA').value) || 0;
+            const b = parseFloat(document.getElementById('inputB').value) || 0;
+            const c = parseFloat(document.getElementById('inputC').value) || 0;
+            const d = parseFloat(document.getElementById('inputD').value) || 0;
+            const e = parseFloat(document.getElementById('inputE').value) || 0;
+            
+            çyz(a, b, c, d, e);
+            tablisaDoret(a, b, c, d, e);
+        }
+
+        function çyz(a, b, c, d, e) {
+            const canvas = document.getElementById('graphCanvas');
+            const ctx = canvas.getContext('2d');
+            const merkezX = canvas.width / 2;
+            const merkezY = canvas.height / 2;
+            
+            // 4-nji derejeli funksiýalar çalt ulalýandygy üçin masstaby sazladyk
+            const masstabaX = 30; 
+            const masstabaY = 10; 
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Gözenekler
+            ctx.beginPath();
+            ctx.strokeStyle = "#eef";
+            for(let i=0; i<=canvas.width; i+=masstabaX) {
+                ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height);
+            }
+            for(let i=0; i<=canvas.height; i+=masstabaY) {
+                ctx.moveTo(0, i); ctx.lineTo(canvas.width, i);
+            }
+            ctx.stroke();
+
+            // Koordinata oklary
+            ctx.beginPath();
+            ctx.strokeStyle = "#34495e";
+            ctx.lineWidth = 2;
+            ctx.moveTo(0, merkezY); ctx.lineTo(canvas.width, merkezY);
+            ctx.moveTo(merkezX, 0); ctx.lineTo(merkezX, canvas.height);
+            ctx.stroke();
+
+            // Funksiýanyň grafigi: y = ax^4 + bx^3 + cx^2 + dx + e
+            ctx.beginPath();
+            ctx.strokeStyle = "#e74c3c";
+            ctx.lineWidth = 3;
+
+            let baslady = false;
+            for (let x = -10; x <= 10; x += 0.02) {
+                let y = a * Math.pow(x, 4) + b * Math.pow(x, 3) + c * Math.pow(x, 2) + d * x + e;
+                
+                let ekrX = merkezX + (x * masstabaX);
+                let ekrY = merkezY - (y * masstabaY);
+
+                if (ekrX >= 0 && ekrX <= canvas.width) {
+                    if (!baslady) {
+                        ctx.moveTo(ekrX, ekrY);
+                        baslady = true;
+                    } else {
+                        // Grafigiň ekrandan örän daşary çykmazlygy üçin kontrol
+                        if(ekrY >= -1000 && ekrY <= canvas.height + 1000) {
+                            ctx.lineTo(ekrX, ekrY);
+                        } else {
+                            ctx.moveTo(ekrX, ekrY);
+                        }
+                    }
+                }
+            }
+            ctx.stroke();
+        }
+
+        function tablisaDoret(a, b, c, d, e) {
+            let formulaStr = `y = ${a}x⁴ + ${b}x³ + ${c}x² + ${d}x + ${e}`;
+            let tableHtml = `<table><tr><th>x</th><th>${formulaStr}</th></tr>`;
+            for (let x = -5; x <= 5; x++) {
+                let y = a * Math.pow(x, 4) + b * Math.pow(x, 3) + c * Math.pow(x, 2) + d * x + e;
+                tableHtml += `<tr><td>${x}</td><td>${y.toFixed(2)}</td></tr>`;
+            }
+            tableHtml += '</table>';
+            document.getElementById('tableContainer').innerHTML = tableHtml;
+        }
+
+        window.onload = hasapla;
+    </script>
+
+</body>
+</html>

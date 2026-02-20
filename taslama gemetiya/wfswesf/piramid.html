@@ -1,0 +1,165 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piramida Hasaplaýjy</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        h2 { text-align: center; color: var(--primary-color); }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        input:focus { border-color: var(--accent-color); outline: none; }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover { background-color: #2980b9; }
+        #svg-container {
+            text-align: center;
+            margin: 20px 0;
+            background: #fff;
+            border: 1px dashed #ccc;
+        }
+        .result-box {
+            background: #eef2f3;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .val { font-weight: bold; color: #e74c3c; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>📐 Piramida Hasaplamalary</h2>
+    
+    <div class="input-group">
+        <label>Esasynyň tarapy (a):</label>
+        <input type="number" id="sideA" value="10" step="any">
+    </div>
+    
+    <div class="input-group">
+        <label>Beýikligi (h):</label>
+        <input type="number" id="heightH" value="15" step="any">
+    </div>
+
+    <button onclick="calculate()">Hasapla</button>
+
+    <div id="svg-container">
+        <svg id="pyramidSvg" width="200" height="200" viewBox="0 0 200 200"></svg>
+    </div>
+
+    <div id="results" class="result-box" style="display:none;">
+        <p>Esasynyň meýdany: <span id="baseArea" class="val"></span></p>
+        <p>Gapdal meýdany: <span id="lateralArea" class="val"></span></p>
+        <p>Doly meýdany: <span id="totalArea" class="val"></span></p>
+        <hr>
+        <p><strong>Göwrümi (V): <span id="volume" class="val"></span></strong></p>
+    </div>
+</div>
+
+<script>
+function calculate() {
+    const a = parseFloat(document.getElementById('sideA').value);
+    const h = parseFloat(document.getElementById('heightH').value);
+
+    if (a > 0 && h > 0) {
+        // Matematiki hasaplamalar
+        const baseArea = a * a;
+        const slantHeight = Math.sqrt(Math.pow(a / 2, 2) + Math.pow(h, 2)); // Apofema
+        const lateralArea = 2 * a * slantHeight;
+        const totalArea = baseArea + lateralArea;
+        const volume = (1/3) * baseArea * h;
+
+        // Netijeleri ekrana çykarmak
+        document.getElementById('baseArea').innerText = baseArea.toFixed(2);
+        document.getElementById('lateralArea').innerText = lateralArea.toFixed(2);
+        document.getElementById('totalArea').innerText = totalArea.toFixed(2);
+        document.getElementById('volume').innerText = volume.toFixed(2);
+        document.getElementById('results').style.display = 'block';
+
+        drawPyramid();
+    } else {
+        alert("Haýyş, noldan uly san giriziň!");
+    }
+}
+
+function drawPyramid() {
+    const svg = document.getElementById('pyramidSvg');
+    svg.innerHTML = ''; // Köne çyzgyny öçür
+
+    // Koordinatalar (Simwoliki)
+    const top = { x: 100, y: 30 };
+    const p1 = { x: 50, y: 150 };
+    const p2 = { x: 150, y: 150 };
+    const p3 = { x: 180, y: 120 };
+    const p4 = { x: 80, y: 120 };
+
+    // SVG elementlerini döretmek
+    const drawLine = (start, end, dash = false) => {
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", start.x); line.setAttribute("y1", start.y);
+        line.setAttribute("x2", end.x);   line.setAttribute("y2", end.y);
+        line.setAttribute("stroke", "#2c3e50");
+        line.setAttribute("stroke-width", "2");
+        if(dash) line.setAttribute("stroke-dasharray", "4");
+        svg.appendChild(line);
+    };
+
+    // Arka tarap (Görünmeýän çyzyklar)
+    drawLine(p4, p1, true);
+    drawLine(p4, p3, true);
+    drawLine(p4, top, true);
+
+    // Öň tarap
+    drawLine(p1, p2);
+    drawLine(p2, p3);
+    drawLine(top, p1);
+    drawLine(top, p2);
+    drawLine(top, p3);
+}
+
+// Sahypa açylanda bir gezek hasapla
+window.onload = calculate;
+</script>
+
+</body>
+</html>

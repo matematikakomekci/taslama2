@@ -1,0 +1,152 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <title>Çyzykly Funksiýa Hasaplaýjy</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f4f7f6; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 20px; 
+        }
+        .container { 
+            background: white; 
+            padding: 25px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            width: 100%; 
+            max-width: 600px; 
+            text-align: center;
+        }
+        .inputs { 
+            display: flex; 
+            gap: 10px; 
+            justify-content: center; 
+            margin-bottom: 20px; 
+            align-items: center;
+        }
+        input { 
+            padding: 10px; 
+            border: 1px solid #ddd; 
+            border-radius: 5px; 
+            width: 60px; 
+            text-align: center; 
+        }
+        button { 
+            padding: 10px 20px; 
+            background-color: #2ecc71; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-weight: bold;
+        }
+        button:hover { background-color: #27ae60; }
+        canvas { 
+            background: white; 
+            border: 2px solid #333; 
+            margin-top: 20px; 
+            border-radius: 8px;
+        }
+        table { 
+            width: 100%; 
+            margin-top: 20px; 
+            border-collapse: collapse; 
+            background: white;
+        }
+        table, th, td { border: 1px solid #ddd; text-align: center; padding: 8px; }
+        th { background-color: #3498db; color: white; }
+        .formula { font-size: 1.2em; margin-bottom: 15px; color: #555; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Çyzykly Funksiýanyň Grafigi</h2>
+        <p class="formula">Funksiýanyň görnüşi: <b>y = ax + b</b></p>
+    
+        <div class="inputs">
+            <label>a:</label>
+            <input type="number" id="inputA" value="2">
+            <label>b:</label>
+            <input type="number" id="inputB" value="3">
+            <button onclick="hasapla()">Çyz we Hasapla</button>
+        </div>
+
+        <canvas id="graphCanvas" width="400" height="400"></canvas>
+        
+        <div id="tableContainer"></div>
+    </div>
+
+    <script>
+        function hasapla() {
+            const a = parseFloat(document.getElementById('inputA').value);
+            const b = parseFloat(document.getElementById('inputB').value);
+            
+            // 1. Grafigi çyzmak
+            çyz(a, b);
+
+            // 2. Tablisany hasaplamak we döretmek
+            let tableHtml = '<table><tr><th>x</th><th>y = ' + a + 'x + ' + b + '</th></tr>';
+            for (let x = -5; x <= 5; x++) {
+                let y = a * x + b;
+                tableHtml += `<tr><td>${x}</td><td>${y.toFixed(2)}</td></tr>`;
+            }
+            tableHtml += '</table>';
+            document.getElementById('tableContainer').innerHTML = tableHtml;
+        }
+
+        function çyz(a, b) {
+            const canvas = document.getElementById('graphCanvas');
+            const ctx = canvas.getContext('2d');
+            const merkezX = canvas.width / 2;
+            const merkezY = canvas.height / 2;
+            const masstaba = 20; // Her birimiň ölçegi (piksel)
+
+            // Arassalamak
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Gözenekleri çyzmak
+            ctx.beginPath();
+            ctx.strokeStyle = "#eee";
+            for(let i=0; i<canvas.width; i+=masstaba) {
+                ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height);
+                ctx.moveTo(0, i); ctx.lineTo(canvas.width, i);
+            }
+            ctx.stroke();
+
+            // Esasy X we Y oklary
+            ctx.beginPath();
+            ctx.strokeStyle = "#333";
+            ctx.lineWidth = 2;
+            ctx.moveTo(0, merkezY); ctx.lineTo(canvas.width, merkezY); // X oky
+            ctx.moveTo(merkezX, 0); ctx.lineTo(merkezX, canvas.height); // Y oky
+            ctx.stroke();
+
+            // Funksiýanyň grafigini çyzmak (y = ax + b)
+            ctx.beginPath();
+            ctx.strokeStyle = "#e74c3c"; // Gyzyl reňk
+            ctx.lineWidth = 3;
+
+            for (let x = -10; x <= 10; x += 0.1) {
+                let y = a * x + b;
+                let ekrX = merkezX + (x * masstaba);
+                let ekrY = merkezY - (y * masstaba);
+
+                if (x === -10) ctx.moveTo(ekrX, ekrY);
+                else ctx.lineTo(ekrX, ekrY);
+            }
+            ctx.stroke();
+        }
+
+        // Sahypa açylanda ilkinji hasaplamany et
+        window.onload = hasapla;
+    </script>
+
+</body>
+</html>

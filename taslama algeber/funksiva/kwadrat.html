@@ -1,0 +1,169 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <title>Kwadrat Funksiýa Hasaplaýjy</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 700px;
+            text-align: center;
+        }
+        .inputs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 60px;
+            text-align: center;
+        }
+        button {
+            padding: 10px 25px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover { background-color: #2980b9; }
+        canvas {
+            background: #ffffff;
+            border: 2px solid #2c3e50;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        .formula { font-size: 1.3em; margin-bottom: 15px; color: #2c3e50; }
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+        th { background-color: #e67e22; color: white; }
+        table, th, td { border: 1px solid #ddd; text-align: center; padding: 10px; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Kwadrat Funksiýanyň Grafigi</h2>
+        <p class="formula">Parabolanyň deňlemesi: <b>y = ax² + bx + c</b></p>
+   
+        <div class="inputs">
+            <label>a:</label>
+            <input type="number" id="inputA" value="1" step="0.1">
+            <label>b:</label>
+            <input type="number" id="inputB" value="0" step="0.1">
+            <label>c:</label>
+            <input type="number" id="inputC" value="0" step="0.1">
+            <button onclick="hasapla()">Çyz we Hasapla</button>
+        </div>
+
+        <canvas id="graphCanvas" width="500" height="500"></canvas>
+       
+        <div id="tableContainer"></div>
+    </div>
+
+    <script>
+        function hasapla() {
+            const a = parseFloat(document.getElementById('inputA').value);
+            const b = parseFloat(document.getElementById('inputB').value);
+            const c = parseFloat(document.getElementById('inputC').value);
+           
+            çyz(a, b, c);
+            tablisaDoret(a, b, c);
+        }
+
+        function çyz(a, b, c) {
+            const canvas = document.getElementById('graphCanvas');
+            const ctx = canvas.getContext('2d');
+            const merkezX = canvas.width / 2;
+            const merkezY = canvas.height / 2;
+            const masstaba = 25; // Masstaby biraz ulaltdyk
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Gözenekler
+            ctx.beginPath();
+            ctx.strokeStyle = "#f0f0f0";
+            for(let i=0; i<=canvas.width; i+=masstaba) {
+                ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height);
+                ctx.moveTo(0, i); ctx.lineTo(canvas.width, i);
+            }
+            ctx.stroke();
+
+            // Olar (X we Y)
+            ctx.beginPath();
+            ctx.strokeStyle = "#000";
+            ctx.lineWidth = 2;
+            ctx.moveTo(0, merkezY); ctx.lineTo(canvas.width, merkezY);
+            ctx.moveTo(merkezX, 0); ctx.lineTo(merkezX, canvas.height);
+            ctx.stroke();
+
+            // Kwadrat funksiýanyň grafigi (Parabola)
+            ctx.beginPath();
+            ctx.strokeStyle = "#e67e22";
+            ctx.lineWidth = 3;
+
+            let baslady = false;
+            for (let x = -15; x <= 15; x += 0.1) {
+                // y = ax^2 + bx + c
+                let y = a * Math.pow(x, 2) + b * x + c;
+               
+                let ekrX = merkezX + (x * masstaba);
+                let ekrY = merkezY - (y * masstaba);
+
+                if (!baslady) {
+                    ctx.moveTo(ekrX, ekrY);
+                    baslady = true;
+                } else {
+                    // Diňe canvas-yň içinde bolsa çyz
+                    if(ekrY >= 0 && ekrY <= canvas.height) {
+                        ctx.lineTo(ekrX, ekrY);
+                    } else {
+                        ctx.moveTo(ekrX, ekrY);
+                    }
+                }
+            }
+            ctx.stroke();
+        }
+
+        function tablisaDoret(a, b, c) {
+            let tableHtml = `<table><tr><th>x</th><th>y = ${a}x² + ${b}x + ${c}</th></tr>`;
+            // Aralygy -5-den 5-e çenli alalyň
+            for (let x = -5; x <= 5; x++) {
+                let y = a * Math.pow(x, 2) + b * x + c;
+                tableHtml += `<tr><td>${x}</td><td>${y.toFixed(2)}</td></tr>`;
+            }
+            tableHtml += '</table>';
+            document.getElementById('tableContainer').innerHTML = tableHtml;
+        }
+
+        window.onload = hasapla;
+    </script>
+
+</body>
+</html>

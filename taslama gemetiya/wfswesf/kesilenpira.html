@@ -1,0 +1,171 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kesilen Piramida Hasaplaýjy</title>
+    <style>
+        :root {
+            --primary-color: #1565c0; /* Kesilen piramida üçin gök reňk */
+            --secondary-color: #d84315;
+            --bg-color: #e3f2fd;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #cfd8dc; display: flex; justify-content: center; padding: 20px; }
+        .container { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 100%; max-width: 600px; }
+        h2 { text-align: center; color: var(--primary-color); margin-bottom: 20px; }
+        
+        .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        .full-width { grid-column: span 2; }
+        .input-field { display: flex; flex-direction: column; }
+        label { margin-bottom: 5px; font-weight: bold; font-size: 13px; color: #555; }
+        input, select { padding: 10px; border: 2px solid #ddd; border-radius: 8px; font-size: 15px; outline: none; transition: 0.3s; }
+        input:focus, select:focus { border-color: var(--primary-color); }
+
+        #canvas-container { background: var(--bg-color); border-radius: 12px; margin-bottom: 20px; display: flex; justify-content: center; align-items: center; height: 280px; border: 1px solid #bbdefb; }
+        
+        .results { background: #f1f8e9; padding: 15px; border-radius: 10px; border-left: 5px solid var(--primary-color); }
+        .res-item { margin: 8px 0; font-size: 15px; display: flex; justify-content: space-between; }
+        .val { font-weight: bold; color: var(--secondary-color); }
+        hr { border: 0; border-top: 1px solid #ccc; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📐 Kesilen Piramida</h2>
+    
+    <div class="controls">
+        <div class="input-field full-width">
+            <label>Esasynyň görnüşi (n):</label>
+            <select id="sidesN" onchange="hasapla()">
+                <option value="3">3-burçly</option>
+                <option value="4" selected>4-burçly (Kwadrat)</option>
+                <option value="5">5-burçly</option>
+                <option value="6">6-burçly</option>
+            </select>
+        </div>
+        <div class="input-field">
+            <label>Aşaky tarapy (a):</label>
+            <input type="number" id="sideA" value="100" oninput="hasapla()">
+        </div>
+        <div class="input-field">
+            <label>Ýokarky tarapy (b):</label>
+            <input type="number" id="sideB" value="50" oninput="hasapla()">
+        </div>
+        <div class="input-field full-width">
+            <label>Beýikligi (h):</label>
+            <input type="number" id="heightH" value="80" oninput="hasapla()">
+        </div>
+    </div>
+
+    <div id="canvas-container">
+        <svg id="piramidaSvg" width="300" height="260" viewBox="0 0 300 260"></svg>
+    </div>
+
+    <div class="results">
+        <div class="res-item">Aşaky esas (S): <span id="baseArea1" class="val">0</span></div>
+        <div class="res-item">Ýokarky esas (S): <span id="baseArea2" class="val">0</span></div>
+        <div class="res-item">Gapdal meýdany (S): <span id="sideArea" class="val">0</span></div>
+        <hr>
+        <div class="res-item"><strong>Göwrümi (V): <span id="volume" class="val">0</span></strong></div>
+    </div>
+</div>
+
+<script>
+function hasapla() {
+    const n = parseInt(document.getElementById('sidesN').value);
+    const a = parseFloat(document.getElementById('sideA').value) || 0;
+    const b = parseFloat(document.getElementById('sideB').value) || 0;
+    const h = parseFloat(document.getElementById('heightH').value) || 0;
+
+    if (a > 0 && h > 0) {
+        // Esaslaryň meýdany: S = (n * a^2) / (4 * tan(PI/n))
+        const tanPiN = Math.tan(Math.PI / n);
+        const s1 = (n * Math.pow(a, 2)) / (4 * tanPiN);
+        const s2 = (n * Math.pow(b, 2)) / (4 * tanPiN);
+        
+        // Apofemany hasaplamak (gapdal ýüzüniň beýikligi)
+        const r1 = a / (2 * tanPiN);
+        const r2 = b / (2 * tanPiN);
+        const apofema = Math.sqrt(Math.pow(h, 2) + Math.pow(r1 - r2, 2));
+        
+        // Gapdal meýdany: S_g = ((P1 + P2) / 2) * apofema
+        const p1 = n * a;
+        const p2 = n * b;
+        const sSide = ((p1 + p2) / 2) * apofema;
+        
+        // Göwrümi: V = (h/3) * (S1 + S2 + sqrt(S1*S2))
+        const volume = (h / 3) * (s1 + s2 + Math.sqrt(s1 * s2));
+
+        document.getElementById('baseArea1').innerText = s1.toFixed(2);
+        document.getElementById('baseArea2').innerText = s2.toFixed(2);
+        document.getElementById('sideArea').innerText = sSide.toFixed(2);
+        document.getElementById('volume').innerText = volume.toFixed(2);
+
+        draw(n, a, b, h);
+    }
+}
+
+function draw(n, a, b, h) {
+    const svg = document.getElementById('piramidaSvg');
+    svg.innerHTML = '';
+
+    const scale = 120 / Math.max(a, h);
+    const sa = a * scale;
+    const sb = b * scale;
+    const sh = h * scale;
+    
+    const centerX = 150;
+    const centerYBase = 210;
+    const centerYTop = centerYBase - sh;
+
+    function getPoints(cx, cy, sideLen) {
+        let pts = [];
+        for (let i = 0; i < n; i++) {
+            let angle = (2 * Math.PI * i / n) - (Math.PI / 2) + 0.5;
+            pts.push({
+                x: cx + sideLen * Math.cos(angle),
+                y: cy + (sideLen/2.5) * Math.sin(angle)
+            });
+        }
+        return pts;
+    }
+
+    const basePts = getPoints(centerX, centerYBase, sa);
+    const topPts = getPoints(centerX, centerYTop, sb);
+
+    const drawLine = (p1, p2, color = "#1565c0", dash = false) => {
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", p1.x); line.setAttribute("y1", p1.y);
+        line.setAttribute("x2", p2.x); line.setAttribute("y2", p2.y);
+        line.setAttribute("stroke", color);
+        line.setAttribute("stroke-width", "2");
+        if(dash) line.setAttribute("stroke-dasharray", "4");
+        svg.appendChild(line);
+    };
+
+    // Aşaky we ýokarky esaslary we birleşdiriji gyrany çyzmak
+    for (let i = 0; i < n; i++) {
+        let next = (i + 1) % n;
+        
+        // Arka tarapdaky çyzyklary kesgitlemek (ýönekeý usul)
+        let isBackBase = (basePts[i].y < centerYBase && basePts[next].y < centerYBase);
+        let isBackTop = (topPts[i].y < centerYTop && topPts[next].y < centerYTop);
+        let isVerticalBack = basePts[i].y < centerYBase - 10;
+
+        // Aşaky esas
+        drawLine(basePts[i], basePts[next], isBackBase ? "#90caf9" : "#1565c0", isBackBase);
+        // Ýokarky esas
+        drawLine(topPts[i], topPts[next], isBackTop ? "#90caf9" : "#1565c0", isBackTop);
+        // Gapdal gyrtylar
+        drawLine(basePts[i], topPts[i], isVerticalBack ? "#90caf9" : "#1565c0", isVerticalBack);
+    }
+}
+
+window.onload = hasapla;
+</script>
+
+</body>
+</html>

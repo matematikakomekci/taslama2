@@ -1,0 +1,120 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <title>Görkezijili Funksiýa Grafigi</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .container { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 600px; margin-bottom: 20px; }
+        h2 { color: #2c3e50; text-align: center; }
+        .formula { font-style: italic; color: #555; text-align: center; margin-bottom: 15px; font-size: 1.2em; }
+        .inputs { display: flex; gap: 10px; justify-content: center; align-items: center; margin-bottom: 20px; }
+        input { padding: 10px; border: 1px solid #ddd; border-radius: 5px; width: 80px; text-align: center; }
+        button { padding: 10px 20px; background-color: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; transition: 0.3s; font-weight: bold; }
+        button:hover { background-color: #2980b9; }
+        canvas { background: white; border: 2px solid #333; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-radius: 8px; }
+        table { width: 100%; margin-top: 20px; border-collapse: collapse; background: white; }
+        table, th, td { border: 1px solid #ddd; text-align: center; padding: 8px; }
+        th { background-color: #3498db; color: white; }
+        .warning { color: red; font-size: 0.8em; text-align: center; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Görkezijili Funksiýa</h2>
+        <p class="formula">Funksiýanyň görnüşi: <b>y = a<sup>x</sup></b></p>
+    
+        <div class="inputs">
+            <label>Esasy (<b>a</b>):</label>
+            <input type="number" id="inpA" value="2" step="0.1" min="0.01">
+            <button onclick="cyz()">Grafigi Çyz</button>
+        </div>
+        <p class="warning">* Bellik: a > 0 we a ≠ 1 bolmaly.</p>
+        
+        <div id="tableContainer"></div>
+    </div>
+
+    <canvas id="graphCanvas" width="500" height="500"></canvas>
+
+    <script>
+        function cyz() {
+            const canvas = document.getElementById('graphCanvas');
+            const ctx = canvas.getContext('2d');
+            let a = parseFloat(document.getElementById('inpA').value);
+
+            // Esasy 0-dan uly bolmaly
+            if (a <= 0) { alert("Esasy (a) 0-dan uly bolmaly!"); return; }
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const merkezX = canvas.width / 2;
+            const merkezY = canvas.height / 2 + 100; // Grafigi has gowy görmek üçin merkezi birneme aşak süýşürdik
+            const masstaba = 40; // Masstab
+
+            // 1. Gözenekler
+            ctx.beginPath();
+            ctx.strokeStyle = "#eee";
+            for(let i=0; i<canvas.width; i+=masstaba) {
+                ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height);
+                ctx.moveTo(0, i); ctx.lineTo(canvas.width, i);
+            }
+            ctx.stroke();
+
+            // 2. Oklar
+            ctx.beginPath();
+            ctx.strokeStyle = "#333";
+            ctx.lineWidth = 2;
+            ctx.moveTo(0, merkezY); ctx.lineTo(canvas.width, merkezY); // X oky
+            ctx.moveTo(merkezX, 0); ctx.lineTo(merkezX, canvas.height); // Y oky
+            ctx.stroke();
+
+            // 3. Grafigi çyzmak (y = a^x)
+            ctx.beginPath();
+            ctx.strokeStyle = "#3498db";
+            ctx.lineWidth = 3;
+
+            let firstPoint = true;
+            for (let x = -10; x <= 10; x += 0.1) {
+                let y = Math.pow(a, x);
+                
+                let ekrX = merkezX + (x * masstaba);
+                let ekrY = merkezY - (y * masstaba);
+
+                if (ekrY < 0 || ekrY > canvas.height) {
+                    firstPoint = true;
+                    continue;
+                }
+
+                if (firstPoint) {
+                    ctx.moveTo(ekrX, ekrY);
+                    firstPoint = false;
+                } else {
+                    ctx.lineTo(ekrX, ekrY);
+                }
+            }
+            ctx.stroke();
+
+            generateTable(a);
+        }
+
+        function generateTable(a) {
+            let tableHtml = '<table><tr><th>x</th><th>y = ' + a + '<sup>x</sup></th></tr>';
+            const xPoints = [-2, -1, 0, 1, 2, 3];
+            
+            xPoints.forEach(x => {
+                let y = Math.pow(a, x);
+                tableHtml += `<tr><td>${x}</td><td>${y.toFixed(3)}</td></tr>`;
+            });
+            
+            tableHtml += '</table>';
+            document.getElementById('tableContainer').innerHTML = tableHtml;
+        }
+
+        window.onload = cyz;
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometriýa</title>
+    <style>
+        :root { 
+            --primary: #2563eb; 
+            --secondary: #f59e0b; 
+            --success: #10b981;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --bg: #f1f5f9; 
+            --card-bg: #ffffff;
+        }
+        
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--dark); margin: 0; padding: 20px; }
+        .container { max-width: 1100px; margin: auto; }
+
+        header {
+            text-align: center; padding: 30px;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white; border-radius: 15px; margin-bottom: 25px;
+        }
+
+        .section { 
+            background: var(--card-bg); margin-bottom: 25px; padding: 25px; 
+            border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex; flex-wrap: wrap; gap: 20px; border: 1px solid #e2e8f0;
+        }
+
+        .calc-part { flex: 1; min-width: 320px; }
+        .draw-part { 
+            flex: 0 0 250px; background: #f8fafc; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px dashed #cbd5e1; position: relative;
+        }
+
+        h3 { color: var(--primary); margin-top: 0; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; }
+        .formula { background: #fef3c7; padding: 8px 12px; border-radius: 6px; color: #92400e; font-weight: bold; font-size: 0.85rem; margin-bottom: 15px; display: inline-block; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px; margin: 15px 0; }
+        .input-box label { display: block; font-size: 11px; font-weight: bold; margin-bottom: 4px; color: #64748b; }
+        input { width: 100%; padding: 10px; border: 2px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; }
+        input:focus { border-color: var(--primary); outline: none; background: #eff6ff; }
+
+        button { 
+            width: 100%; background: var(--primary); color: white; border: none; padding: 12px; 
+            border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s;
+        }
+        button:hover { background: #1d4ed8; }
+
+        .result-area { 
+            margin-top: 15px; padding: 12px; border-radius: 8px; 
+            background: #f0fdf4; border-left: 5px solid var(--success); 
+            font-weight: bold; color: #166534; font-size: 0.9rem;
+        }
+
+        .label-svg { font-size: 14px; font-weight: bold; fill: #1e293b; font-family: serif; }
+        .conic-type { color: var(--secondary); font-size: 0.8rem; font-weight: bold; margin-bottom: 5px; display: block; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Geometriýa Hasaplaýjy</h1>
+        <p>Teoremalar we Üçburçluk häsiýetleri</p>
+    </header>
+    <div class="section">
+        <div class="calc-part">
+            <h3>Daşyndan çyzylan töwerek</h3>
+            <div class="formula">R = (a*b*c) / (4*S)</div>
+            <div class="grid">
+                <div class="input-box"><label>a tarap</label><input type="number" id="cir_a" placeholder="San"></div>
+                <div class="input-box"><label>b tarap</label><input type="number" id="cir_b" placeholder="San"></div>
+                <div class="input-box"><label>c tarap</label><input type="number" id="cir_c" placeholder="San"></div>
+            </div>
+            <button onclick="calculateCircumcircle()">R Radiusy Hasapla</button>
+            <div id="resCir" class="result-area">Netije: ...</div>
+        </div>
+        <div class="draw-part">
+            <svg width="200" height="200" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="80" fill="none" stroke="#2563eb" stroke-width="2"/>
+                <path d="M100 22 L45 155 L155 155 Z" fill="none" stroke="#64748b" stroke-width="2"/>
+                <text x="60" y="90" class="label-svg">c</text>
+                <text x="130" y="90" class="label-svg">b</text>
+                <text x="95" y="170" class="label-svg">a</text>
+                <line x1="100" y1="100" x2="180" y2="100" stroke="#f59e0b" stroke-dasharray="4"/>
+                <text x="140" y="95" class="label-svg" fill="#f59e0b">R</text>
+            </svg>
+        </div>
+    </div>
+    <div class="section">
+        <div class="calc-part">
+            <h3>Içinden çyzylan töwerek</h3>
+            <div class="formula">r = S / s</div>
+            <div class="grid">
+                <div class="input-box"><label>a tarap</label><input type="number" id="in_a"></div>
+                <div class="input-box"><label>b tarap</label><input type="number" id="in_b"></div>
+                <div class="input-box"><label>c tarap</label><input type="number" id="in_c"></div>
+            </div>
+            <button onclick="calculateIncircle()">Radiusy (r) Hasapla</button>
+            <div id="resIn" class="result-area">Netije...</div>
+        </div>
+        <div class="draw-part">
+            <svg width="180" height="180" viewBox="0 0 200 200">
+                <path d="M100 30 L40 157 L160 157 Z" fill="none" stroke="#64748b" stroke-width="2"/>
+                <circle cx="100" cy="120" r="37" fill="none" stroke="#10b981" stroke-width="2"/>
+                <text x="95" y="125" font-size="14" fill="#10b981">r</text> 
+                <text x="60" y="90" class="label-svg">c</text>
+                <text x="130" y="90" class="label-svg">b</text>
+                <text x="95" y="170" class="label-svg">a</text>
+            </svg>
+        </div>
+    </div>
+    <div class="section" style="background: #fafafa; border: 2px solid var(--primary);">
+        <div class="calc-part">
+            <span class="conic-type">KONUS KESIKLERI</span>
+            <h3>Ellips</h3>
+            <div class="formula">e = c / a = √(1 - b²/a²)</div>
+            <p style="font-size: 0.8rem; color: #64748b;">Ellipsyň uly (a) we kiçi (b) ýarym oklaryny giriziň.</p>
+            <div class="grid">
+                <div class="input-box"><label>Uly ok (a)</label><input type="number" id="con_a" placeholder="San"></div>
+                <div class="input-box"><label>Kiçi ok (b)</label><input type="number" id="con_b" placeholder="San"></div>
+            </div>
+            <button onclick="calculateConic()">Hasapla</button>
+            <div id="resConic" class="result-area">Netije: ...</div>
+        </div>
+        <div class="draw-part">
+            <svg width="200" height="150" viewBox="0 0 200 150">
+                <ellipse cx="100" cy="75" rx="80" ry="40" fill="none" stroke="#2563eb" stroke-width="2" />
+                <line x1="100" y1="75" x2="180" y2="75" stroke="#94a3b8" />
+                <line x1="100" y1="75" x2="100" y2="35" stroke="#94a3b8" />
+                <text x="135" y="70" class="label-svg">a</text>
+                <text x="105" y="55" class="label-svg">b</text>
+                <circle cx="150" cy="75" r="3" fill="red" />
+                <text x="145" y="95" class="label-svg" fill="red">F</text>
+            </svg>
+        </div>
+    </div>
+    <div class="section">
+        <div class="calc-part">
+            <h3>Mediana Uzunlygy</h3>
+            <div class="formula">m= 0.5 * √(2b² + 2c² - a²)</div>
+            <div class="grid">
+                <div class="input-box"><label>a esasy</label><input type="number" id="med_a"></div>
+                <div class="input-box"><label>b tarap</label><input type="number" id="med_b"></div>
+                <div class="input-box"><label>c tarap</label><input type="number" id="med_c"></div>
+            </div>
+            <button onclick="calculateMedian()">m Tap</button>
+            <div id="resMed" class="result-area">...</div>
+        </div>
+        <div class="draw-part">
+            <svg width="200" height="180" viewBox="0 0 200 180">
+                <path d="M100 20 L30 150 L170 150 Z" fill="none" stroke="#1e293b" stroke-width="2"/>
+                <line x1="100" y1="20" x2="100" y2="150" stroke="red" stroke-width="2"/>
+                <text x="105" y="80" class="label-svg" fill="red">m</text>
+                <text x="50" y="80" class="label-svg">c</text>
+                <text x="145" y="80" class="label-svg">b</text>
+                <text x="95" y="165" class="label-svg">a</text>
+            </svg>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function getVal(id) {
+        let v = document.getElementById(id).value;
+        return v === "" ? null : parseFloat(v);
+    }
+
+    // Daşyndan çyzylan töwerek
+    function calculateCircumcircle() {
+        let a = getVal('cir_a'), b = getVal('cir_b'), c = getVal('cir_c');
+        if (!a || !b || !c) return;
+        
+        let s = (a + b + c) / 2;
+        let areaSq = s * (s - a) * (s - b) * (s - c);
+        
+        if (areaSq <= 0) {
+            document.getElementById('resCir').innerText = "Mümkin däl üçburçluk!";
+            return;
+        }
+        
+        let area = Math.sqrt(areaSq);
+        let R = (a * b * c) / (4 * area);
+        document.getElementById('resCir').innerText = "Meýdan (S): " + area.toFixed(2) + " | Radiusy (R): " + R.toFixed(4);
+        
+    }
+    function calculateIncircle() {
+        let a = getVal('in_a'), b = getVal('in_b'), c = getVal('in_c');
+        if (!a || !b || !c) return;
+        let s = (a + b + c) / 2;
+        let area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
+        let r = area / s;
+        document.getElementById('resIn').innerText = "Inradius (r): " + r.toFixed(4);
+    }
+
+    // Konus kesikleri (Ellips)
+    function calculateConic() {
+        let a = getVal('con_a');
+        let b = getVal('con_b');
+
+        if (!a || !b) {
+            alert("Lütfen a we b ýarym oklaryny giriziň!");
+            return;
+        }
+
+        if (b > a) {
+            document.getElementById('resConic').innerText = "Hata: Uly ok (a) elmydama (b)-den uly bolmaly!";
+            return;
+        }
+
+        let c = Math.sqrt(a*a - b*b); // Fokus aralygy
+        let e = c / a; // Eksentrisitet
+        let area = Math.PI * a * b;
+
+        document.getElementById('resConic').innerHTML = 
+            
+            "Fokus aralygy (c): " + c.toFixed(2) + "<br>" +
+            "Ellips meýdany: " + area.toFixed(2);
+    }
+
+    // Mediana
+    function calculateMedian() {
+        let a = getVal('med_a'), b = getVal('med_b'), c = getVal('med_c');
+        if (!a || !b || !c) return;
+        
+        let vSq = (2*b*b + 2*c*c - a*a) / 4;
+        if (vSq <= 0) {
+            document.getElementById('resMed').innerText = "Geometrik hata!";
+            return;
+        }
+        document.getElementById('resMed').innerText = "m Uzunlygy: " + Math.sqrt(vSq).toFixed(4);
+    }
+</script>
+
+</body>
+</html>

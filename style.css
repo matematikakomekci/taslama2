@@ -1,0 +1,117 @@
+body{
+    background-color: rgb(185, 245, 245);
+    background-image: url("./Image\ Title\ \(3\)_124352.jpg");
+}
+.fre{
+    display:flex;
+justify-content:space-around;
+}
+.ikinji{
+        display:flex;
+    justify-content:space-around;
+}
+.ucunji{
+    display:flex;
+justify-content:space-around;
+}
+.oyun1{
+    display:flex;
+justify-content:space-around;
+}
+.al{
+    width: 400px;
+    height:70px;
+    font-size: 64px;
+    color: blue;
+    border: 5px solid red;
+    text-align: center;
+    border-radius: 20px;
+    background-color:aqua;
+}
+.ge{
+    width: 400px;
+    height:70px;
+    border: 5px solid red;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 64px;
+    color: cadetblue;
+    background-color:aqua;
+} 
+.kitap{
+    width: 400px;
+    height:70px;
+    text-align: center;
+    border: 5px solid red;
+    border-radius: 20px;
+    font-size: 64px;
+    color: cadetblue;
+    background-color:aqua;
+}
+.form{
+    width: 400px;
+    height:70px;
+    text-align: center;
+    border: 5px solid red;
+    border-radius: 20px;
+    font-size: 64px;
+    color: cadetblue;
+    background-color:aqua;
+}
+.wido{
+    width: 400px;
+    height:70px;
+    text-align: center;
+    border: 5px solid red;
+    border-radius: 20px;
+    font-size: 64px;
+    color: cadetblue;
+    background-color:aqua;
+}
+.prez{
+    width: 400px;
+    height:70px;
+    text-align: center;
+    border: 5px solid red;
+    border-radius: 20px;
+    font-size: 64px;
+    color: cadetblue;
+    background-color:aqua;
+}
+.prezz{
+    width: 400px;
+    height:70px;
+    text-align: center;
+    border: 5px solid red;
+    border-radius: 20px;
+    font-size: 55px;
+    color: cadetblue;
+    background-color:aqua;
+    margin: 0 auto;
+}
+.oyun{
+    width: 400px;
+    height:70px;
+    text-align: center;
+    border: 5px solid red;
+    border-radius: 20px;
+    font-size: 49.1px;
+    color: cadetblue;
+    background-color:aqua;
+    margin: 0 auto;;
+}
+a{
+    text-decoration: none;
+}
+.alg{
+    color: rgb(5, 5, 44);
+}
+.gem{
+    color: rgb(13, 3, 75);
+}
+.ki{
+    color: rgb(13, 3, 75);
+}
+a:hover{
+    color:rgb(252, 0, 0)
+} 

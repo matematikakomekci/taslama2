@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4-nji Derejeli Deňlemäni Çözüji</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 25px; background-color: #f4f7f6;background-image: url("bg-body.jpg"); }
+        h1 { color: #007bff; border-bottom: 2px solid #007bff; padding-bottom: 10px;text-align: center}
+        .equation-form { background-color: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 25px; }
+        input[type="number"] { width: 70px; padding: 8px; margin: 0 5px 10px 0; border: 1px solid #ccc; border-radius: 4px; }
+        button { background-color: #28a745; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; transition: background-color 0.3s; }
+        button:hover { background-color: #218838; }
+        .result-box { white-space: pre-wrap; background-color: #e9ecef; padding: 15px; border: 1px solid #ced4da; border-radius: 6px; min-height: 100px; }
+        .label-group { display: inline-block; margin-right: 15px; }
+        h2{
+            color: white;
+        }
+    </style>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <h1>4-nji Derejeli deňlemäni çözüji</h1>
+    
+    <div class="equation-form">
+        <p>Aşakdaky görnüşdäki deňlemäniň koeffisiýentlerini giriziň:</p>
+        <p>{ax^4 + bx^3 + cx^2 + dx + e = 0}</p>
+
+        <div class="label-group"><label>a:</label><input type="number" id="a" value="1"></div>
+        <div class="label-group"><label>b:</label><input type="number" id="b" value="0"></div>
+        <div class="label-group"><label>c:</label><input type="number" id="c" value="-10"></div>
+        <div class="label-group"><label>d:</label><input type="number" id="d" value="0"></div>
+        <div class="label-group"><label>e:</label><input type="number" id="e" value="9"></div>
+        
+        <button onclick="solveQuartic()">Deňlemäni Çöz</button>
+    </div>
+
+    <h2>Netijeler:</h2>
+    <pre id="result" class="result-box">Koeffisiýentleri girizip, "Deňlemäni çöz" düwmesine basyň.</pre>
+
+    <script>
+        // ... (JavaScript kody aşakda berilýär) ...
+        // Funksiýa f(x) = ax⁴ + bx³ + cx² + dx + e
+function f(x, a, b, c, d, e) {
+    return a * Math.pow(x, 4) + b * Math.pow(x, 3) + c * Math.pow(x, 2) + d * x + e;
+}
+
+// Funksiýanyň önümi (derivative) f'(x) = 4ax³ + 3bx² + 2cx + d
+function f_prime(x, a, b, c, d) {
+    return 4 * a * Math.pow(x, 3) + 3 * b * Math.pow(x, 2) + 2 * c * x + d;
+}
+
+// Newton usuly bilen kökleri tapmak
+function newtonMethod(a, b, c, d, e, initialGuess) {
+    let x = initialGuess;
+    const maxIterations = 50;
+    const tolerance = 1e-7; // Ýalňyşlyk çägi
+
+    for (let i = 0; i < maxIterations; i++) {
+        const fx = f(x, a, b, c, d, e);
+        const fpx = f_prime(x, a, b, c, d);
+
+        // Eger funksiýanyň bahasy nola gaty ýakyn bolsa, kök tapyldy.
+        if (Math.abs(fx) < tolerance) {
+            return x;
+        }
+
+        // Önüm nola golaý bolsa (ýalňyşlyk), iterasiýany bes et
+        if (Math.abs(fpx) < tolerance) {
+            return null;
+        }
+
+        // Newton formulasy: x_next = x - f(x) / f'(x)
+        x = x - fx / fpx;
+    }
+
+    return null; // Maksimal iterasiýa ýetildi, kök tapylmady
+}
+
+// Esasy çözüji funksiýa
+function solveQuartic() {
+    const a = parseFloat(document.getElementById('a').value);
+    const b = parseFloat(document.getElementById('b').value);
+    const c = parseFloat(document.getElementById('c').value);
+    const d = parseFloat(document.getElementById('d').value);
+    const e = parseFloat(document.getElementById('e').value);
+    
+    const resultElement = document.getElementById('result');
+    let output = "Deňleme: " + `${a}x⁴ + ${b}x³ + ${c}x² + ${d}x + ${e} = 0` + "\n";
+    output += "Usul: Newton Iteratiw Usuly (Hakyky kökler üçin)\n\n";
+
+    if (isNaN(a) || a === 0) {
+        resultElement.textContent = "Ýalňyşlyk: 'a' koeffisiýenti nola deň bolmaly däl!";
+        return;
+    }
+
+    let foundRoots = new Set();
+    let rootsArray = [];
+    
+    // Kökleri tapmak üçin giň aralykda başlangyç bahalary synag et (Brute-force)
+    // [-10, 10] aralykda 40 sany nokady synag edýäris.
+    const startRange = -10;
+    const endRange = 10;
+    const steps = 40;
+    const stepSize = (endRange - startRange) / steps;
+
+    for (let i = 0; i <= steps; i++) {
+        const initialGuess = startRange + i * stepSize;
+        const root = newtonMethod(a, b, c, d, e, initialGuess);
+        
+        if (root !== null) {
+            // Kökleri onluk sanyň 5-nji derejesine çenli tegeleklemek
+            const roundedRoot = parseFloat(root.toFixed(5));
+            
+            // Täze kök bolsa goş
+            if (!foundRoots.has(roundedRoot)) {
+                foundRoots.add(roundedRoot);
+                rootsArray.push(roundedRoot);
+            }
+        }
+    }
+    
+    // Netijeleri görkezmek
+    if (rootsArray.length > 0) {
+        output += `Tapylan Hakyky Kökleriň Sany: ${rootsArray.length}\n`;
+        rootsArray.forEach((root, index) => {
+            // Dogrulygyny barlamak
+            const check = f(root, a, b, c, d, e);
+            output += `x${index + 1} = ${root.toFixed(5)} `;
+        });
+        
+        // Kompleks kökler barada maglumat
+        const complexRootsCount = 4 - rootsArray.length;
+        if (complexRootsCount > 0) {
+            output += `\nBeýleki ${complexRootsCount} kök kompleks san bolup biler. Newton usuly diňe hakyky kökleri tapýar.`;
+        }
+        
+    } else {
+        output += "Hiç hili hakyky kök tapylmady. Ähli kökler kompleks bolup biler ýa-da synag aralygynda ýokdur.";
+    }
+
+    resultElement.textContent = output;
+}
+
+    </script>
+</body>
+</html>

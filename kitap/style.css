@@ -1,0 +1,49 @@
+body{
+    background-image: url("./surat.jpg");
+    background-repeat: no-repeat;
+    background-color: gray;
+    background-position: center;
+    background-size:cover;
+    height: 100vh;
+}
+a{
+    text-decoration: none;
+    color: black;
+}
+.content{
+    display: flex;
+    justify-content: space-around;
+    
+}
+.content1{
+    width: 400px;
+    height: 600px;
+    background-color: rgba(222, 184, 135, 0.526);
+    border-radius: 10px;
+}
+.content2{
+    width: 350px;
+    height: 500px;
+    background-color: rgba(222, 184, 135, 0.526);
+    border-radius: 10px;
+}
+.content3{
+
+    width: 350px;
+    height: 400px;
+    background-color: rgba(222, 184, 135, 0.526);
+    border-radius: 10px;
+}
+h2{
+    text-align: center;
+}
+.txt{
+    font-size: 32px;
+    text-align: center;
+
+}
+a:hover{
+    color: blue;
+    background-color: orange;
+    border-radius: 10px;
+}

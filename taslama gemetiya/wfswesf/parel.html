@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parallelepiped Hasaplaýjy</title>
+    <style>
+        :root {
+            --primary: #673ab7;
+            --bg: #f3e5f5;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background-color: #fcfcfc; display: flex; justify-content: center; padding: 20px; }
+        .container { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); width: 100%; max-width: 500px; }
+        h2 { text-align: center; color: var(--primary); }
+        .input-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+        input { width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        #canvas { 
+            text-align: center; 
+            margin: 20px 0; 
+            min-height: 250px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            background: var(--bg); 
+            border-radius: 12px; 
+            overflow: hidden;
+        }
+        .res-box { background: #f9f9f9; padding: 15px; border-radius: 8px; border-top: 4px solid var(--primary); }
+        .val { font-weight: bold; color: #d81b60; }
+        hr { border: 0; border-top: 1px solid #ddd; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📦 Parallelepiped Hasaplaýjy</h2>
+    
+    <div class="input-grid">
+        <div>
+            <label>Uzynlygy (a):</label>
+            <input type="number" id="lenA" value="100" oninput="hasapla()">
+        </div>
+        <div>
+            <label>Ini (b):</label>
+            <input type="number" id="widB" value="60" oninput="hasapla()">
+        </div>
+        <div>
+            <label>Beýikligi (h):</label>
+            <input type="number" id="heiH" value="80" oninput="hasapla()">
+        </div>
+    </div>
+
+    <div id="canvas">
+        <svg id="pSvg" width="300" height="250" viewBox="0 0 300 250"></svg>
+    </div>
+
+    <div class="res-box">
+        <p>Doly meýdany (S): <span id="sArea" class="val"></span></p>
+        <p>Gapdal meýdany: <span id="sSide" class="val"></span></p>
+        <hr>
+        <p><strong>Göwrümi (V): <span id="vVol" class="val"></span></strong></p>
+    </div>
+</div>
+
+<script>
+function hasapla() {
+    const a = parseFloat(document.getElementById('lenA').value) || 0;
+    const b = parseFloat(document.getElementById('widB').value) || 0;
+    const h = parseFloat(document.getElementById('heiH').value) || 0;
+
+    if (a > 0 && b > 0 && h > 0) {
+        // Matematiki formulalar
+        const sArea = 2 * (a * b + a * h + b * h);
+        const sSide = 2 * h * (a + b);
+        const volume = a * b * h;
+
+        // Netijeleri çykarmak
+        document.getElementById('sArea').innerText = sArea.toFixed(2);
+        document.getElementById('sSide').innerText = sSide.toFixed(2);
+        document.getElementById('vVol').innerText = volume.toFixed(2);
+
+        draw(a, b, h);
+    }
+}
+
+function draw(a, b, h) {
+    const svg = document.getElementById('pSvg');
+    svg.innerHTML = ''; 
+
+    // Massştaby sazlamak (SVG-niň içine sygdyrmak üçin)
+    // Perspektiwany hasaba alyp b (ini) 0.5 koeffisient bilen goşulýar
+    const maxDim = Math.max(a + b*0.5, h + b*0.5);
+    const scale = 180 / maxDim;
+
+    const sa = a * scale;
+    const sb = b * scale * 0.5; // Perspektiwa üçin gysgaltmak
+    const sh = h * scale;
+
+    const startX = 50;
+    const startY = 200;
+
+    // Koordinatalary hasaplamak
+    const p1 = { x: startX, y: startY }; // Çep aşak öň
+    const p2 = { x: startX + sa, y: startY }; // Sag aşak öň
+    const p3 = { x: startX + sa, y: startY - sh }; // Sag ýokary öň
+    const p4 = { x: startX, y: startY - sh }; // Çep ýokary öň
+    
+    const p5 = { x: p1.x + sb, y: p1.y - sb }; // Çep aşak arka
+    const p6 = { x: p2.x + sb, y: p2.y - sb }; // Sag aşak arka
+    const p7 = { x: p3.x + sb, y: p3.y - sb }; // Sag ýokary arka
+    const p8 = { x: p4.x + sb, y: p4.y - sb }; // Çep ýokary arka
+
+    const drawLine = (pA, pB, dash = false) => {
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", pA.x); line.setAttribute("y1", pA.y);
+        line.setAttribute("x2", pB.x); line.setAttribute("y2", pB.y);
+        line.setAttribute("stroke", dash ? "#ccc" : "#673ab7");
+        line.setAttribute("stroke-width", "2");
+        if(dash) line.setAttribute("stroke-dasharray", "4");
+        svg.appendChild(line);
+    };
+
+    // Arka tarap (punktir bilen)
+    drawLine(p5, p6, true); drawLine(p6, p7, true); 
+    drawLine(p7, p8, true); drawLine(p8, p5, true);
+    drawLine(p1, p5, true); drawLine(p2, p6, true); 
+    drawLine(p3, p7); drawLine(p4, p8);
+
+    // Öň tarap we galan gyralar
+    drawLine(p1, p2); drawLine(p2, p3); drawLine(p3, p4); drawLine(p4, p1);
+}
+
+window.onload = hasapla;
+</script>
+
+</body>
+</html>

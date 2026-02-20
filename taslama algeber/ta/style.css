@@ -1,0 +1,113 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    width: 100%;
+    background-image: url("../IMG_20251122_191425.png");
+    background-color:aqua;
+}
+.continer{
+    margin: 0 auto;
+    width: 600px;
+    height: 735px;
+    background-color: rgba(255, 255, 255, 0.542);
+    border-radius: 20px;
+}
+a{
+    text-shadow: 2px 0px 2px white;
+    text-decoration: none;
+    color: black;
+}
+.ikinji{
+    margin: 0 auto;
+    width: 350px;
+    height: 50px;
+    text-align: center;
+    line-height: 50px;
+    font-size: 24px;
+    background-color:cornflowerblue;
+    border: 10px solid blue;
+    border-radius: 50px;
+    box-shadow: 2px 2px 5px rgb(223, 223, 71),
+                -2px -2px 5px rgb(223, 223, 71),
+                inset 2px 2px 5px  rgb(223, 223, 71),
+      inset -2px -2px 5px  rgb(223, 223, 71);;
+}
+.ucunji{
+    margin: 0 auto;
+    width: 350px;
+    height: 50px;
+    text-align: center;
+    line-height: 50px;
+    font-size: 24px;
+    background-color:cornflowerblue;
+    border: 10px solid blue;
+    border-radius: 50px;
+    box-shadow: 2px 2px 5px rgb(223, 223, 71),
+    -2px -2px 5px rgb(223, 223, 71),inset 2px 2px 5px  rgb(223, 223, 71),
+    inset -2px -2px 5px  rgb(223, 223, 71);;
+}
+.dordunji{
+    margin: 0 auto;
+    width: 350px;
+    height: 50px;
+    text-align: center;
+    line-height: 50px;
+    font-size: 24px;
+    background-color:cornflowerblue;
+    border: 10px solid blue;
+    border-radius: 50px;
+    box-shadow: 2px 2px 5px rgb(223, 223, 71),
+    -2px -2px 5px rgb(223, 223, 71),
+    inset 2px 2px 5px  rgb(223, 223, 71),
+      inset -2px -2px 5px  rgb(223, 223, 71);;
+}
+.log{
+    margin: 0 auto;
+    width: 350px;
+    height: 50px;
+    text-align: center;
+    line-height: 50px;
+    font-size: 24px;
+    background-color:cornflowerblue;
+    border: 10px solid blue;
+    border-radius: 50px;
+    box-shadow: 2px 2px 5px rgb(223, 223, 71),
+    -2px -2px 5px rgb(223, 223, 71),
+    inset 2px 2px 5px  rgb(223, 223, 71),
+      inset -2px -2px 5px  rgb(223, 223, 71);;
+}
+.tir{
+    margin: 0 auto;
+    width: 350px;
+    height: 50px;
+    text-align: center;
+    line-height: 50px;
+    font-size: 24px;
+    background-color:cornflowerblue;
+    border: 10px solid blue;
+    border-radius: 50px;
+    box-shadow: 2px 2px 5px rgb(223, 223, 71),
+    -2px -2px 5px rgb(223, 223, 71),
+      inset 2px 2px 5px  rgb(223, 223, 71),
+      inset -2px -2px 5px  rgb(223, 223, 71);
+}
+.ikinji:hover{
+    background-color: rgb(7, 11, 93);
+}
+.ucunji:hover{
+    background-color: rgb(7, 11, 93);
+}
+.dordunji:hover{
+    background-color: rgb(7, 11, 93);
+}
+.log:hover{
+    background-color: rgb(7, 11, 93);
+}
+.tir:hover{
+    background-color: rgb(7, 11, 93);
+}
+a:hover{
+    color:rgb(93, 0, 255);
+}

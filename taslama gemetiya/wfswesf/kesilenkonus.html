@@ -1,0 +1,146 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kesilen Konus Hasaplaýjy</title>
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #c62828;
+            --bg-color: #f1f8e9;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #cfd8dc; display: flex; justify-content: center; padding: 20px; }
+        .container { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 100%; max-width: 500px; }
+        h2 { text-align: center; color: var(--primary-color); margin-top: 0; }
+        
+        .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        .full-width { grid-column: span 2; }
+        .input-field { display: flex; flex-direction: column; }
+        label { margin-bottom: 5px; font-weight: bold; font-size: 13px; color: #555; }
+        input { padding: 10px; border: 2px solid #ddd; border-radius: 8px; font-size: 15px; outline: none; transition: 0.3s; }
+        input:focus { border-color: var(--primary-color); }
+
+        #canvas-container { background: var(--bg-color); border-radius: 12px; margin-bottom: 20px; display: flex; justify-content: center; align-items: center; height: 280px; border: 1px solid #c5e1a5; overflow: hidden; }
+        
+        .results { background: #fff3e0; padding: 15px; border-radius: 10px; border-left: 5px solid var(--primary-color); }
+        .res-item { margin: 8px 0; font-size: 15px; display: flex; justify-content: space-between; }
+        .val { font-weight: bold; color: var(--secondary-color); }
+        hr { border: 0; border-top: 1px solid #ccc; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📐 Kesilen Konus</h2>
+    
+    <div class="controls">
+        <div class="input-field">
+            <label>Aşaky radius (R):</label>
+            <input type="number" id="radiusR" value="80" min="0" oninput="hasapla()">
+        </div>
+        <div class="input-field">
+            <label>Ýokarky radius (r):</label>
+            <input type="number" id="radiusr" value="40" min="0" oninput="hasapla()">
+        </div>
+        <div class="input-field full-width">
+            <label>Beýikligi (h):</label>
+            <input type="number" id="heightH" value="100" min="1" oninput="hasapla()">
+        </div>
+    </div>
+
+    <div id="canvas-container">
+        <svg id="konusSvg" width="300" height="260" viewBox="0 0 300 260"></svg>
+    </div>
+
+    <div class="results">
+        <div class="res-item">Aşaky esas meýdany (S₁): <span id="baseArea1" class="val">0</span></div>
+        <div class="res-item">Ýokarky esas meýdany (S₂): <span id="baseArea2" class="val">0</span></div>
+        <div class="res-item">Gapdal meýdany (Sₚ): <span id="sideArea" class="val">0</span></div>
+        <hr>
+        <div class="res-item"><strong>Göwrümi (V): <span id="volume" class="val">0</span></strong></div>
+    </div>
+</div>
+
+<script>
+function hasapla() {
+    const R = parseFloat(document.getElementById('radiusR').value) || 0;
+    const r = parseFloat(document.getElementById('radiusr').value) || 0;
+    const h = parseFloat(document.getElementById('heightH').value) || 0;
+
+    const PI = Math.PI;
+    const s1 = PI * Math.pow(R, 2);
+    const s2 = PI * Math.pow(r, 2);
+    const L = Math.sqrt(Math.pow(h, 2) + Math.pow(R - r, 2));
+    const sSide = PI * (R + r) * L;
+    const volume = (1/3) * PI * h * (Math.pow(R, 2) + R * r + Math.pow(r, 2));
+
+    document.getElementById('baseArea1').innerText = s1.toFixed(2);
+    document.getElementById('baseArea2').innerText = s2.toFixed(2);
+    document.getElementById('sideArea').innerText = sSide.toFixed(2);
+    document.getElementById('volume').innerText = volume.toFixed(2);
+
+    draw(R, r, h);
+}
+
+function draw(R, r, h) {
+    const svg = document.getElementById('konusSvg');
+    svg.innerHTML = '';
+    const ns = "http://www.w3.org/2000/svg";
+
+    // Masştaby awtomatik sazlamak
+    const maxDim = Math.max(R, r, h, 1);
+    const scale = 110 / maxDim;
+    
+    const sR = R * scale;
+    const sr = r * scale;
+    const sh = h * scale;
+    
+    const cx = 150;
+    const cyBase = 210;
+    const cyTop = cyBase - sh;
+    const ryScale = 0.25; // Perspektiwa
+
+    // Gapdal çyzyklar (Çep we Sag)
+    const createLine = (x1, y1, x2, y2, color, dash = "0") => {
+        const line = document.createElementNS(ns, "line");
+        line.setAttribute("x1", x1); line.setAttribute("y1", y1);
+        line.setAttribute("x2", x2); line.setAttribute("y2", y2);
+        line.setAttribute("stroke", color);
+        line.setAttribute("stroke-width", "2");
+        if(dash !== "0") line.setAttribute("stroke-dasharray", dash);
+        return line;
+    };
+
+    // Esaslar (Ellipsler)
+    const createEllipse = (x, y, rad, isDash) => {
+        const ellipse = document.createElementNS(ns, "ellipse");
+        ellipse.setAttribute("cx", x);
+        ellipse.setAttribute("cy", y);
+        ellipse.setAttribute("rx", rad);
+        ellipse.setAttribute("ry", rad * ryScale);
+        ellipse.setAttribute("fill", "rgba(46, 125, 50, 0.1)");
+        ellipse.setAttribute("stroke", "#2e7d32");
+        ellipse.setAttribute("stroke-width", "2");
+        if(isDash) ellipse.setAttribute("stroke-dasharray", "4");
+        return ellipse;
+    };
+
+    // Çyzmak gezegi
+    svg.appendChild(createEllipse(cx, cyBase, sR, false));
+    svg.appendChild(createEllipse(cx, cyTop, sr, false));
+    svg.appendChild(createLine(cx - sR, cyBase, cx - sr, cyTop, "#2e7d32"));
+    svg.appendChild(createLine(cx + sR, cyBase, cx + sr, cyTop, "#2e7d32"));
+    
+    // Beýiklik (h) merkezi çyzyk
+    svg.appendChild(createLine(cx, cyBase, cx, cyTop, "#c62828", "4"));
+}
+
+// Sahypa açylanda ilkinji hasaplama
+window.onload = hasapla;
+</script>
+
+</body>
+</html>

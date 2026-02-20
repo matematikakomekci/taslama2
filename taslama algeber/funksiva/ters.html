@@ -1,0 +1,127 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <title>Ters Proporsional Funksiýa Grafigi</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .container { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 600px; margin-bottom: 20px; }
+        h2 { color: #333; text-align: center; }
+        .formula { font-style: italic; color: #555; text-align: center; margin-bottom: 15px; font-size: 1.2em; }
+        .inputs { display: flex; gap: 10px; justify-content: center; align-items: center; margin-bottom: 20px; }
+        input { padding: 10px; border: 1px solid #ddd; border-radius: 5px; width: 80px; text-align: center; }
+        button { padding: 10px 20px; background-color: #e67e22; color: white; border: none; border-radius: 5px; cursor: pointer; transition: 0.3s; font-weight: bold; }
+        button:hover { background-color: #d35400; }
+        canvas { background: white; border: 2px solid #333; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-radius: 8px; }
+        table { width: 100%; margin-top: 20px; border-collapse: collapse; background: white; }
+        table, th, td { border: 1px solid #ddd; text-align: center; padding: 8px; }
+        th { background-color: #e67e22; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Ters Proporsional Funksiýa</h2>
+        <p class="formula">Funksiýanyň görnüşi: <b>y = k / x</b></p>
+    
+        <div class="inputs">
+            <label><b>k</b> koeffisiyenti:</label>
+            <input type="number" id="inpK" value="4" step="any">
+            <button onclick="cyz()">Grafigi Çyz</button>
+        </div>
+        
+        <div id="tableContainer"></div>
+    </div>
+
+    <canvas id="graphCanvas" width="500" height="500"></canvas>
+
+    <script>
+        function cyz() {
+            const canvas = document.getElementById('graphCanvas');
+            const ctx = canvas.getContext('2d');
+            const k = parseFloat(document.getElementById('inpK').value);
+
+            // Arassalamak
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const merkezX = canvas.width / 2;
+            const merkezY = canvas.height / 2;
+            const masstaba = 30; // Birimiň ölçegi (ulaldyldy)
+
+            // 1. Gözenekleri we oklary çyzmak
+            ctx.beginPath();
+            ctx.strokeStyle = "#eee";
+            for(let i=0; i<canvas.width; i+=masstaba) {
+                ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height);
+                ctx.moveTo(0, i); ctx.lineTo(canvas.width, i);
+            }
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.strokeStyle = "#333";
+            ctx.lineWidth = 2;
+            ctx.moveTo(0, merkezY); ctx.lineTo(canvas.width, merkezY); // X oky
+            ctx.moveTo(merkezX, 0); ctx.lineTo(merkezX, canvas.height); // Y oky
+            ctx.stroke();
+
+            // 2. Grafigi çyzmak (y = k / x)
+            ctx.beginPath();
+            ctx.strokeStyle = "#e67e22";
+            ctx.lineWidth = 3;
+
+            // Grafigi iki bölekde çyzmaly: x < 0 we x > 0
+            const drawBranch = (start, end) => {
+                let firstPoint = true;
+                for (let x = start; x <= end; x += 0.05) {
+                    if (Math.abs(x) < 0.1) continue; // 0-a golaýlaşanda çyzmazlyk
+                    
+                    let y = k / x;
+                    let ekrX = merkezX + (x * masstaba);
+                    let ekrY = merkezY - (y * masstaba);
+
+                    // Ekranyň daşyna çykanda çyzmagy saklamaly
+                    if (ekrY < 0 || ekrY > canvas.height) {
+                        firstPoint = true;
+                        continue;
+                    }
+
+                    if (firstPoint) {
+                        ctx.moveTo(ekrX, ekrY);
+                        firstPoint = false;
+                    } else {
+                        ctx.lineTo(ekrX, ekrY);
+                    }
+                }
+            };
+
+            drawBranch(-10, -0.1); // Çep tarap
+            ctx.stroke();
+            ctx.beginPath();       // Täze bölek üçin
+            drawBranch(0.1, 10);   // Sag tarap
+            ctx.stroke();
+
+            // 3. Tablisany döretmek
+            generateTable(k);
+        }
+
+        function generateTable(k) {
+            let tableHtml = '<table><tr><th>x</th><th>y = ' + k + ' / x</th></tr>';
+            const xPoints = [-4, -2, -1, -0.5, 0.5, 1, 2, 4];
+            
+            xPoints.forEach(x => {
+                let y = k / x;
+                tableHtml += `<tr><td>${x}</td><td>${y.toFixed(2)}</td></tr>`;
+            });
+            
+            tableHtml += '</table>';
+            document.getElementById('tableContainer').innerHTML = tableHtml;
+        }
+
+        // Sahypa açylanda awtomatiki çyz
+        window.onload = cyz;
+    </script>
+
+</body>
+</html>

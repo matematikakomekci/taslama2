@@ -1,0 +1,31 @@
+body{
+    background-color: rgba(0, 76, 239, 0.877)
+}
+table{
+    background-color:rgba(221, 218, 44, 0.648)
+}
+.vido{
+    display: flex;
+    justify-content: space-around;
+}
+h2{
+    text-align: center;
+}
+.biragza {
+    padding: 20px;
+}
+.goterim{
+    padding: 20px;
+}
+.gysga{
+    padding: 20px;
+}
+.algebrik{
+    padding: 20px;
+}
+.kwadrat{
+    padding: 20px;
+}
+.geme{
+    padding: 20px;
+}

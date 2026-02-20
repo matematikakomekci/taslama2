@@ -1,0 +1,186 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rombyň Hasaplamasy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #9090ea;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 95%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #e9ecef;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        img {
+            display: block;
+            margin: 20px auto;
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Rombyň Hasaplamalary</h2>
+
+    
+    <p style="text-align: center; font-style: italic;">Rombyň tarapy we diagonallary.</p>
+
+    <label for="side">Rombyň tarapy:</label>
+    <input type="number" id="side" placeholder="Tarapyny giriziň (m.ü.)">
+
+    <label for="diagonal1">Birinji diagonal :</label>
+    <input type="number" id="diagonal1" placeholder="Diagonaly giriziň (m.ü.)">
+
+    <button onclick="calculateRhombus()">Hasapla</button>
+
+    <p id="error-message" class="error"></p>
+
+    <div id="results" class="result" style="display:none;">
+        <h3>Netijeler:</h3>
+        <p><strong>Beýleki diagonal :</strong> <span id="d2_result"></span></p>
+        <p><strong>Perimetr :</strong> <span id="perimeter_result"></span></p>
+        <p><strong>Meýdany :</strong> <span id="area_result"></span></p>
+        <p><strong>Beýikligi :</strong> <span id="height_result"></span></p>
+        <p><strong>Kiçi burç :</strong> <span id="angle_alpha_result"></span></p>
+        <p><strong>Uly burç :</strong> <span id="angle_beta_result"></span></p>
+    </div>
+</div>
+
+<script>
+    function calculateRhombus() {
+        const a = parseFloat(document.getElementById('side').value);
+        const d1 = parseFloat(document.getElementById('diagonal1').value);
+        const errorMessage = document.getElementById('error-message');
+        const resultsDiv = document.getElementById('results');
+
+        // Netijeleri arassalamak
+        errorMessage.textContent = '';
+        resultsDiv.style.display = 'none';
+
+        // Maglumatlary barlamak
+        if (isNaN(a) || isNaN(d1) || a <= 0 || d1 <= 0) {
+            errorMessage.textContent = "Ýalňyşlyk: Tarap we diagonal noldan uly san bolamly.";
+            return;
+        }
+
+        // Rombyň häsiýeti: d1 < 2a bolmaly (diagonal islendik tarapyň iki esseläneninden kiçi bolmaly)
+        if (d1 >= 2 * a) {
+            errorMessage.textContent = "Ýalňyşlyk: Diagonal tarapyň iki esselesine golaý ýa-da uly bolup bilmez. Rombyň tarapy diagonalynyň ýarysyndan (d1/2) uly bolmaly.";
+            return;
+        }
+
+        // 1. Beýleki diagonal ($d_2$) tapmak
+        // Rombyň diagonallary biri-birine perpendikulýar we biri-birini deň ýarpa bölýär.
+        // Pifagoryň teoremasy: (d1/2)^2 + (d2/2)^2 = a^2
+        // d2^2 / 4 = a^2 - d1^2 / 4
+        // d2^2 = 4 * a^2 - d1^2
+        const d2_squared = 4 * a * a - d1 * d1;
+        
+        // Bu barlagy ýokardaky bilen birikdirilse-de, matematiki taýdan täzeden barlamak
+        if (d2_squared <= 0) { 
+             errorMessage.textContent = "Ýalňyşlyk: Berlen ululyklar romby emele getirip bilmez. d1 < 2a bolmaly.";
+            return;
+        }
+
+        const d2 = Math.sqrt(d2_squared);
+
+        // 2. Perimetr ($P$)
+        // Rombyň ähli taraplary deň: P = 4a
+        const P = 4 * a;
+
+        // 3. Meýdany ($S$)
+        // Diagonallaryň kömegi bilen meýdany: S = (d1 * d2) / 2
+        const S = (d1 * d2) / 2;
+
+        // 4. Beýikligi ($h$)
+        // Meýdany we tarapyň kömegi bilen: S = a * h => h = S / a
+        const h = S / a;
+        
+        // 5. Burçlar ($\alpha, \beta$)
+        // Rombyň diagonaly burçlary deň ýarpa bölýär. Diagonallaryň ýarymlary bilen tarapy ($a$) üçburçluk emele getirýär.
+        // Kiçi burç ($\alpha$): $\sin(\alpha/2) = (d_2/2) / a$  ýa-da $\cos(\alpha/2) = (d_1/2) / a$
+        // Men kosinusy ulanýaryn:
+        const cos_half_alpha = (d1 / 2) / a;
+        
+        // $\alpha/2 = \arccos((d_1/2) / a)$ (radianlarda)
+        const half_alpha_rad = Math.acos(cos_half_alpha);
+
+        // $\alpha = 2 * (\alpha/2)$ (radianlarda)
+        const alpha_rad = 2 * half_alpha_rad;
+        
+        // $\alpha$ graduslarda: $\alpha = \alpha_{rad} * (180 / \pi)$
+        const alpha_deg = alpha_rad * (180 / Math.PI);
+
+        // Uly burç ($\beta$): $\alpha + \beta = 180^{\circ}$
+        const beta_deg = 180 - alpha_deg;
+
+
+        // Netijeleri görkezmek
+        document.getElementById('d2_result').textContent = d2.toFixed(3) + " m.ü.";
+        document.getElementById('perimeter_result').textContent = P.toFixed(3) + " m.ü.";
+        document.getElementById('area_result').textContent = S.toFixed(3) + " kw. m.ü.";
+        document.getElementById('height_result').textContent = h.toFixed(3) + " m.ü.";
+        document.getElementById('angle_alpha_result').textContent = alpha_deg.toFixed(2) + "° ýiti burç";
+        document.getElementById('angle_beta_result').textContent = beta_deg.toFixed(2) + "° kütek burç";
+
+        resultsDiv.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>

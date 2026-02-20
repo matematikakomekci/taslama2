@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Üçburçlugyň Hasaplaýjysy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        input[type="number"] {
+            padding: 8px;
+            margin-bottom: 10px;
+            width: 150px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #netije {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📐 Üçburçlugyň perimetri we meýdany</h1>
+
+    <p>Üçburçlugyň üç sany tarapynyň uzynlygyny giriziň:</p>
+
+    <div>
+        <label for="tarapA">Tarap A:</label>
+        <input type="number" id="tarapA" placeholder="Tarap A" min="0" value="3">
+    </div>
+
+    <div>
+        <label for="tarapB">Tarap B:</label>
+        <input type="number" id="tarapB" placeholder="Tarap B" min="0" value="4">
+    </div>
+
+    <div>
+        <label for="tarapC">Tarap C:</label>
+        <input type="number" id="tarapC" placeholder="Tarap C" min="0" value="5">
+    </div>
+
+    <button onclick="hasapla()">Hasapla</button>
+
+    <div id="netije">
+        Netijeler şu ýerde görkeziler.
+    </div>
+
+    <script>
+        function hasapla() {
+            // Girizilen bahalary almak
+            const a = parseFloat(document.getElementById('tarapA').value);
+            const b = parseFloat(document.getElementById('tarapB').value);
+            const c = parseFloat(document.getElementById('tarapC').value);
+
+            const netijeDiv = document.getElementById('netije');
+
+            // Barlamak
+            if (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0 || b <= 0 || c <= 0) {
+                netijeDiv.innerHTML = `<p style="color: red;">⚠️ Haýyş, ähli taraplar üçin dogry (noldan uly) sanlary giriziň.</p>`;
+                return;
+            }
+
+            // Üçburçluk barada barlag (üçburçlugyň deňsizligi)
+            if (a + b <= c || a + c <= b || b + c <= a) {
+                netijeDiv.innerHTML = `<p style="color: red;">⚠️ Girizilen taraplar bilen üçburçluk düzmek mümkin däl (Üçburçlugyň deňsizligini barlap görüň: A+B > C).</p>`;
+                return;
+            }
+
+            // 1. Perimetri hasaplamak (P)
+            const perimetr = a + b + c;
+
+            // 2. Meýdany hasaplamak (Geronyň formulasy bilen)
+            // Ýarym-perimetr
+            const s = perimetr / 2;
+
+            // Geronyň formulasy
+            const meydany = Math.sqrt(s * (s - a) * (s - b) * (s - c));
+
+            // Netijeleri görkezmek
+            netijeDiv.innerHTML = `
+                <h2>Hasaplamanyň Netijeleri:</h2>
+                <p><strong>Taraplar:</strong> A=${a}, B=${b}, C=${c}</p>
+                <p><strong>Perimetr (P):</strong> ${perimetr.toFixed(2)}</p>
+                <p><strong>Meýdany (S):</strong> ${meydany.toFixed(2)}</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
+
+</body>
+</html>

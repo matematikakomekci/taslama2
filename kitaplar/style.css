@@ -1,0 +1,19 @@
+body{
+    background-color:rgba(21, 238, 216, 0.685);
+}
+a{
+    font-size: 32px;
+    text-decoration: none;
+    color: black;
+}
+h2{
+    font-size: 32px;
+}
+.esasy{
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+a:hover{
+    color: rgb(55, 0, 255);
+}

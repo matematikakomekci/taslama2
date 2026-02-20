@@ -1,0 +1,235 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trigonometriýa</title>
+    
+    <style>
+        /* Esasy Görnüş */
+        body {
+            width: 1920;
+            height: 1020;
+            background-image: url("bg-body.jpg");
+            font-family: 'Arial', sans-serif;
+        
+            color: #343a40;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Kalkulýator Karty */
+        .calculator-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #17a2b8; /* Mawy reňk (Açyk) */
+            margin-bottom: 5px;
+        }
+
+        .description {
+            color: #6c757d;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+        }
+
+        /* Giriş Alanlary */
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #495057;
+        }
+
+        #angle {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+
+        /* Düwme */
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #17a2b8; /* Mawy reňk */
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 25px;
+        }
+
+        button:hover {
+            background-color: #138496;
+        }
+
+        /* Netijeler Bölümi */
+        .results-container {
+            margin-top: 20px;
+            text-align: left;
+            border-top: 2px solid #ced4da; /* Has galyň çyzyk */
+            padding-top: 20px;
+        }
+
+        .results-container h2 {
+            color: #17a2b8;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 5px;
+            border-bottom: 1px dashed #e9ecef;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .function-name {
+            font-weight: bold;
+            color: #343a40;
+        }
+
+        .result-value {
+            font-weight: bold;
+            color: #dc3545; /* Netijäni gyzyl reňkde görkezmek */
+            font-size: 1.1em;
+        }
+
+        .footer-note {
+            font-size: 0.8em;
+            color: #adb5bd;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator-card">
+        <h1>📐 Trigonometriýa burçlary tapyjy</h1>
+        <p class="description">Islän burçuňyzy (gradusda) giriziň we Sinus, Kosinus, Tangens, Kotangens bahalaryny hasaplaň.</p>
+        
+        <div class="input-group">
+            <label for="angle">Burç (Gradusda):</label>
+            <input type="number" id="angle" value="45" placeholder="Meselem: 45, 90, 180">
+        </div>
+
+        <button onclick="calculateTrigonometry()">Hasapla</button>
+
+        <div class="results-container">
+            <h2>Netijeler</h2>
+            
+            <div class="result-item">
+                <span class="function-name">Sin (Sinus)</span>
+                <span class="result-value" id="sinResult"></span>
+            </div>
+
+            <div class="result-item">
+                <span class="function-name">Cos (Kosinus)</span>
+                <span class="result-value" id="cosResult"></span>
+            </div>
+
+            <div class="result-item">
+                <span class="function-name">Tan (Tangens)</span>
+                <span class="result-value" id="tanResult"></span>
+            </div>
+
+            <div class="result-item">
+                <span class="function-name">Cot (Katangens)</span>
+                <span class="result-value" id="cotResult"></span>
+            </div>
+        </div>
+        
+        <p class="footer-note">**Hasaplamalar 4 sany onluk belgi bilen görkezilýär.</p>
+    </div>
+
+    <script>
+        // Gradusy Radýana Çevirmek Üçin Koeffisiýent
+        const DEGREE_TO_RADIAN = Math.PI / 180;
+
+        // Esasy Hasaplama Funksiýasy
+        function calculateTrigonometry() {
+            // 1. Girişdäki burç bahasyny alyň
+            // parseFloat ulanyp, teksti san görnüşine öwürýäris
+            const degreeAngle = parseFloat(document.getElementById('angle').value);
+
+            // Eger girizilen baha san däl bolsa ýa-da boş bolsa, hasaplamany bes et
+            if (isNaN(degreeAngle)) {
+                document.getElementById('sinResult').textContent = "Ýalňyş Giriş";
+                document.getElementById('cosResult').textContent = "Ýalňyş Giriş";
+                document.getElementById('tanResult').textContent = "Ýalňyş Giriş";
+                document.getElementById('cotResult').textContent = "Ýalňyş Giriş";
+                return;
+            }
+
+            // 2. Burç bahasyny radýana öwüriň
+            const radianAngle = degreeAngle * DEGREE_TO_RADIAN;
+
+            // 3. Trigonometrik Hasaplamalary Ýerine Ýetiriň
+            const sinValue = Math.sin(radianAngle);
+            const cosValue = Math.cos(radianAngle);
+            const tanValue = Math.tan(radianAngle);
+
+            // 4. Kotanjensi hasaplaň
+            let cotValue;
+            
+            // Burçuň 90, 270, -90, ... gradus bolmagyny barlamak (Tanjens sonsuz, Kotanjens 0)
+            const angleMod180 = Math.abs(degreeAngle % 180);
+
+            if (angleMod180 === 90 || angleMod180 === 270) {
+                 // 90, 270, ... (cos = 0)
+                document.getElementById('tanResult').textContent = "±tukeniksiz";
+                cotValue = 0; 
+            } else if (angleMod180 === 0) {
+                // 0, 180, 360, ... (sin = 0)
+                document.getElementById('tanResult').textContent = tanValue.toFixed(4);
+                cotValue = "±tukeniksiz";
+            } else {
+                // Adaty ýagdaý
+                document.getElementById('tanResult').textContent = tanValue.toFixed(4);
+                cotValue = 1 / tanValue;
+            }
+            
+            // 5. Netijeleri HTML sahypasyna ýazdyryň (4 onluk belgi bilen)
+            document.getElementById('sinResult').textContent = sinValue.toFixed(4);
+            document.getElementById('cosResult').textContent = cosValue.toFixed(4);
+            
+            // Kotanjens netijesini ýazdyryň
+            if (typeof cotValue === 'string') {
+                document.getElementById('cotResult').textContent = cotValue;
+            } else {
+                document.getElementById('cotResult').textContent = cotValue.toFixed(4);
+            }
+        }
+
+        // Sahypa ilkinji açylanda hasaplamany ýerine ýetirmek
+        document.addEventListener('DOMContentLoaded', calculateTrigonometry);
+    </script>
+    </body>
+</html>

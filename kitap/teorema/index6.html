@@ -1,0 +1,179 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometriýa Çözüji</title>
+    <style>
+        :root { --primary: #2563eb; --secondary: #f59e0b; --bg: #f8fafc; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: #1e293b; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        h1 { text-align: center; color: var(--primary); font-size: 2rem; margin-bottom: 30px; border-bottom: 3px solid #e2e8f0; padding-bottom: 15px; }
+        .section { margin-bottom: 35px; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0; transition: 0.3s; display: flex; flex-wrap: wrap; gap: 20px; }
+        .section:hover { border-color: var(--primary); box-shadow: 0 5px 15px rgba(37, 99, 235, 0.1); }
+        .calc-part { flex: 1; min-width: 300px; }
+        .draw-part { flex: 0 0 250px; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 10px; border: 1px dashed #cbd5e1; }
+        h3 { color: var(--secondary); margin-top: 0; display: flex; justify-content: space-between; width: 100%; }
+        p { font-size: 0.95rem; color: #64748b; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 10px; margin: 20px 0; }
+        .input-box label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 5px; }
+        input { width: 100%; padding: 8px; border: 2px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 14px; }
+        input:focus { border-color: var(--primary); outline: none; background: #eff6ff; }
+        button { width: 100%; background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        button:hover { background: #1d4ed8; transform: translateY(-1px); }
+        .result-area { margin-top: 15px; padding: 12px; border-radius: 8px; background: #f1f5f9; border-left: 6px solid var(--primary); font-weight: 600; }
+        svg { max-width: 100%; height: auto; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Geometriýa Teoremalary Guraly</h1>
+    <p style="text-align: center;"><i>Görkezme: Tapmak isleýän öýjügiňizi <b>boş goýuň</b> we hasaplaň.</i></p>
+
+    <div class="section">
+        <div class="calc-part">
+            <h3>Çewa Teoremasy</h3>
+            <p>Formula: (AF/FB) · (BD/DC) · (CE/EA) = 1</p>
+            <div class="grid">
+                <div class="input-box"><label>AF</label><input type="number" id="c_af" placeholder="?"></div>
+                <div class="input-box"><label>FB</label><input type="number" id="c_fb" placeholder="n"></div>
+                <div class="input-box"><label>BD</label><input type="number" id="c_bd" placeholder="n"></div>
+                <div class="input-box"><label>DC</label><input type="number" id="c_dc" placeholder="n"></div>
+                <div class="input-box"><label>CE</label><input type="number" id="c_ce" placeholder="n"></div>
+                <div class="input-box"><label>EA</label><input type="number" id="c_ea" placeholder="n"></div>
+            </div>
+            <button onclick="calculateCeva()">Hasapla</button>
+            <div id="resCeva" class="result-area">Netije...</div>
+        </div>
+        <div class="draw-part">
+            <svg width="200" height="180" viewBox="0 0 200 180">
+                <path d="M100 20 L20 150 L180 150 Z" fill="none" stroke="#2563eb" stroke-width="2"/>
+                <line x1="100" y1="20" x2="100" y2="150" stroke="#f59e0b" stroke-dasharray="4"/>
+                <line x1="20" y1="150" x2="140" y2="85" stroke="#f59e0b" stroke-dasharray="4"/>
+                <line x1="180" y1="150" x2="60" y2="85" stroke="#f59e0b" stroke-dasharray="4"/>
+                <text x="95" y="15" font-size="12">A</text><text x="10" y="160" font-size="12">B</text><text x="185" y="160" font-size="12">C</text>
+                <text x="50" y="80" font-size="10" fill="red">F</text><text x="105" y="165" font-size="10" fill="red">D</text><text x="145" y="80" font-size="10" fill="red">E</text>
+            </svg>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="calc-part">
+            <h3>Menelaý Teoremasy </h3>
+            <p>Formula: (AF/FB) · (BC/CD) · (DE/EA) = 1</p>
+            <div class="grid">
+                <div class="input-box"><label>AF</label><input type="number" id="m_af" placeholder="?"></div>
+                <div class="input-box"><label>FB</label><input type="number" id="m_fb" placeholder="n"></div>
+                <div class="input-box"><label>BC</label><input type="number" id="m_bc" placeholder="n"></div>
+                <div class="input-box"><label>CD</label><input type="number" id="m_cd" placeholder="n"></div>
+                <div class="input-box"><label>DE</label><input type="number" id="m_de" placeholder="n"></div>
+                <div class="input-box"><label>EA</label><input type="number" id="m_ea" placeholder="n"></div>
+            </div>
+            <button onclick="calculateMenelaus()">Hasapla</button>
+            <div id="resMen" class="result-area">Netije...</div>
+        </div>
+        <div class="draw-part">
+            <svg width="200" height="180" viewBox="0 0 200 180">
+                <path d="M60 30 L20 120 L140 120 Z" fill="none" stroke="#2563eb" stroke-width="2"/>
+                <line x1="20" y1="120" x2="180" y2="120" stroke="#2563eb" stroke-width="2"/>
+                <line x1="180" y1="120" x2="40" y2="75" stroke="#f59e0b" stroke-width="2"/>
+                <text x="55" y="25" font-size="12">A</text><text x="10" y="135" font-size="12">B</text><text x="135" y="135" font-size="12">C</text>
+                <text x="180" y="135" font-size="12" fill="red">D</text><text x="35" y="70" font-size="10" fill="red">F</text><text x="125" y="100" font-size="10" fill="red">E</text>
+            </svg>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="calc-part">
+            <h3>Simmediana Teoremasy</h3>
+            <p>Formula: b²m + c²n = a(d² + mn)</p>
+            <div class="grid">
+                <div class="input-box"><label>b (sag)</label><input type="number" id="s_b" placeholder="n"></div>
+                <div class="input-box"><label>c (çep)</label><input type="number" id="s_c" placeholder="n"></div>
+                <div class="input-box"><label>d (çewian)</label><input type="number" id="s_d" placeholder="?"></div>
+                <div class="input-box"><label>m (çep)</label><input type="number" id="s_m" placeholder="n"></div>
+                <div class="input-box"><label>n (sag)</label><input type="number" id="s_n" placeholder="n"></div>
+            </div>
+            <button onclick="calculateStewart()">Hasapla</button>
+            <div id="resStew" class="result-area">Netije...</div>
+        </div>
+        <div class="draw-part">
+            <svg width="200" height="180" viewBox="0 0 200 180">
+                <path d="M100 30 L40 140 L160 140 Z" fill="none" stroke="#2563eb" stroke-width="2"/>
+                <line x1="100" y1="30" x2="120" y2="140" stroke="#f59e0b" stroke-width="2"/>
+                <text x="65" y="80" font-size="12">c</text><text x="135" y="80" font-size="12">b</text>
+                <text x="115" y="90" font-size="12" fill="red">d</text>
+                <text x="75" y="155" font-size="12">m</text><text x="140" y="155" font-size="12">n</text>
+            </svg>
+        </div>
+    </div>
+</div>
+
+<script>
+    function getVal(id) {
+        let v = document.getElementById(id).value;
+        return v === "" ? null : parseFloat(v);
+    }
+
+    function calculateCeva() {
+        let ids = ['c_af', 'c_fb', 'c_bd', 'c_dc', 'c_ce', 'c_ea'];
+        let vals = ids.map(id => getVal(id));
+        if (vals.filter(v => v === null).length !== 1) {
+            document.getElementById('resCeva').innerText = "Diňe 1 sany boş goýuň!";
+            return;
+        }
+        let [af, fb, bd, dc, ce, ea] = vals;
+        let res = 0;
+        if(af===null) res = (fb * dc * ea) / (bd * ce);
+        else if(fb===null) res = (af * bd * ce) / (dc * ea);
+        else if(bd===null) res = (dc * fb * ea) / (ce * af);
+        else if(dc===null) res = (bd * af * ce) / (fb * ea);
+        else if(ce===null) res = (ea * fb * dc) / (af * bd);
+        else if(ea===null) res = (ce * af * bd) / (fb * dc);
+        document.getElementById('resCeva').innerText = "Jogap: " + res.toFixed(4);
+    }
+
+    function calculateMenelaus() {
+        let ids = ['m_af', 'm_fb', 'm_bc', 'm_cd', 'm_de', 'm_ea'];
+        let vals = ids.map(id => getVal(id));
+        if (vals.filter(v => v === null).length !== 1) {
+            document.getElementById('resMen').innerText = "Diňe 1 sany boş goýuň!";
+            return;
+        }
+        let [af, fb, bc, cd, de, ea] = vals;
+        let res = 0;
+        if(af===null) res = (fb * cd * ea) / (bc * de);
+        else if(fb===null) res = (af * bc * de) / (cd * ea);
+        else if(bc===null) res = (cd * fb * ea) / (de * af);
+        else if(cd===null) res = (bc * de * af) / (fb * ea);
+        else if(de===null) res = (ea * fb * cd) / (af * bc);
+        else if(ea===null) res = (de * af * bc) / (fb * cd);
+        document.getElementById('resMen').innerText = "Jogap: " + res.toFixed(4);
+    }
+
+    function calculateStewart() {
+        let b = getVal('s_b'), c = getVal('s_c'), d = getVal('s_d'), m = getVal('s_m'), n = getVal('s_n');
+        let a = m + n;
+        let resDiv = document.getElementById('resStew');
+        let res = 0;
+        if (d === null) {
+            let dSq = ((b*b*m + c*c*n) / a) - (m*n);
+            if (dSq < 0) { resDiv.innerText = "Mümkin däl!"; return; }
+            res = Math.sqrt(dSq);
+        } else if (b === null) {
+            res = Math.sqrt(((a * (d*d + m*n)) - (c*c*n)) / m);
+        } else if (c === null) {
+            res = Math.sqrt(((a * (d*d + m*n)) - (b*b*m)) / n);
+        } else {
+            resDiv.innerText = "b, c ýa-da d boş bolmaly!";
+            return;
+        }
+        resDiv.innerText = "Jogap: " + res.toFixed(4);
+    }
+</script>
+
+</body>
+</html>

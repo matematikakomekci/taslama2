@@ -1,0 +1,133 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <title>2048 Oýny - Peýkamjyklary bilen</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; background-color: #faf8ef; }
+        .score-container { font-size: 24px; font-weight: bold; margin: 10px; }
+        #game-board { 
+            width: 320px; height: 320px; background-color: #bbada0; 
+            border-radius: 6px; display: grid; grid-template-columns: repeat(4, 1fr); 
+            gap: 10px; padding: 10px; position: relative;
+        }
+        .cell { 
+            width: 72.5px; height: 72.5px; background-color: rgba(238, 228, 218, 0.35); 
+            border-radius: 3px; display: flex; justify-content: center; 
+            align-items: center; font-size: 25px; font-weight: bold; color: #776e65; 
+        }
+        /* Sanlaryň reňkleri */
+        .tile-2 { background: #eee4da; }
+        .tile-4 { background: #ede0c8; }
+        .tile-8 { background: #f2b179; color: white; }
+        .tile-16 { background: #f59563; color: white; }
+        .tile-32 { background: #f67c5f; color: white; }
+        .tile-64 { background: #f65e3b; color: white; }
+        .tile-128 { background: #edcf72; color: white; font-size: 20px; }
+
+        .controls { margin-top: 20px; display: grid; grid-template-areas: ". up ." "left down right"; gap: 10px; }
+        .btn { 
+            width: 60px; height: 60px; background: #8f7a66; color: white; 
+            border: none; border-radius: 5px; font-size: 24px; cursor: pointer; 
+        }
+        .btn:active { background: #776e65; }
+        .up { grid-area: up; }
+        .left { grid-area: left; }
+        .down { grid-area: down; }
+        .right { grid-area: right; }
+    </style>
+</head>
+<body>
+
+    <h1>2048 Oýny</h1>
+    <div class="score-container">Ball: <span id="score">0</span></div>
+    
+    <div id="game-board"></div>
+
+    <div class="controls">
+        <button class="btn up" onclick="move('up')">↑</button>
+        <button class="btn left" onclick="move('left')">←</button>
+        <button class="btn down" onclick="move('down')">↓</button>
+        <button class="btn right" onclick="move('right')">→</button>
+    </div>
+
+    <script>
+        const boardElement = document.getElementById('game-board');
+        const scoreElement = document.getElementById('score');
+        let board = Array(16).fill(0);
+        let score = 0;
+
+        function initGame() {
+            addTile();
+            addTile();
+            drawBoard();
+        }
+
+        function addTile() {
+            let emptyCells = board.map((v, i) => v === 0 ? i : null).filter(v => v !== null);
+            if (emptyCells.length > 0) {
+                let randomCell = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+                board[randomCell] = Math.random() > 0.1 ? 2 : 4;
+            }
+        }
+
+        function drawBoard() {
+            boardElement.innerHTML = '';
+            board.forEach(value => {
+                let cell = document.createElement('div');
+                cell.className = 'cell' + (value ? ` tile-${value}` : '');
+                cell.innerText = value || '';
+                boardElement.appendChild(cell);
+            });
+            scoreElement.innerText = score;
+        }
+
+        function move(direction) {
+            let oldBoard = [...board];
+            for (let i = 0; i < 4; i++) {
+                let row = [];
+                for (let j = 0; j < 4; j++) {
+                    if (direction === 'left' || direction === 'right') row.push(board[i * 4 + j]);
+                    else row.push(board[j * 4 + i]);
+                }
+
+                if (direction === 'right' || direction === 'down') row.reverse();
+                
+                let filteredRow = row.filter(v => v !== 0);
+                for (let j = 0; j < filteredRow.length - 1; j++) {
+                    if (filteredRow[j] === filteredRow[j+1]) {
+                        filteredRow[j] *= 2;
+                        score += filteredRow[j];
+                        filteredRow.splice(j + 1, 1);
+                    }
+                }
+                while (filteredRow.length < 4) filteredRow.push(0);
+                
+                if (direction === 'right' || direction === 'down') filteredRow.reverse();
+
+                for (let j = 0; j < 4; j++) {
+                    if (direction === 'left' || direction === 'right') board[i * 4 + j] = filteredRow[j];
+                    else board[j * 4 + i] = filteredRow[j];
+                }
+            }
+
+            if (JSON.stringify(oldBoard) !== JSON.stringify(board)) {
+                addTile();
+                drawBoard();
+            }
+        }
+
+        // Klawiatura arkaly hem oýnap bolýar
+        window.addEventListener('keydown', (e) => {
+            if (e.key === "ArrowUp") move('up');
+            if (e.key === "ArrowDown") move('down');
+            if (e.key === "ArrowLeft") move('left');
+            if (e.key === "ArrowRight") move('right');
+        });
+
+        initGame();
+    </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Göniburçlugyň Hasaplamalary we Şekili</title>
+    <style>
+        /* CSS Dizaýn Görnüşi */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 600px; /* ini giňeltmek */
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #007bff;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        
+        /* Netijeleri we şekili gaplaýjy */
+        .gornus-bolumi {
+            display: flex; /* Yanyma-ýan goýmak üçin */
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .netije {
+            flex: 1; /* Ýarym ýer tutýar */
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #e9ecef;
+        }
+        .netije p {
+            margin: 5px 0;
+        }
+
+        /* Göniburçluk şekili üçin stil */
+        .sekil-bolumi {
+            flex: 1; /* Ýarym ýer tutýar */
+            display: flex;
+            align-items: center; /* Şekili merkezde goýýar */
+            justify-content: center;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            min-height: 200px; /* Minimal beýiklik */
+            overflow: hidden; /* Ulagyň çykmazlygy üçin */
+        }
+        
+        #goniburcluk {
+            background-color: #007bff40; /* Açyk gök reňk */
+            border: 2px solid #007bff;
+            transition: width 0.5s, height 0.5s; /* Ýumşak geçiş effekti */
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Göniburçlugyň hasaplamalary we şekili</h1>
+
+    <div>
+        <label for="uzynlyk">ini (a):</label>
+        <input type="number" id="uzynlyk" placeholder="inini giriziň (meselem: 5)" required>
+    </div>
+
+    <div>
+        <label for="in">uzynlygy (b):</label>
+        <input type="number" id="in" placeholder="uzynlygyny giriziň (meselem: 10)" required>
+    </div>
+
+    <button onclick="hasapla()">Hasapla we Şekil Çykar</button>
+
+    <div class="gornus-bolumi">
+        <div class="netije" id="netije-gorkez">
+            <p>Netijeler şu ýerde görkeziler.</p>
+        </div>
+        
+        <div class="sekil-bolumi">
+            <div id="goniburcluk" style="width: 0px; height: 0px;">
+                </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // JavaScript Hasaplama we Şekil Çykarma Funksiýasy
+    function hasapla() {
+        const uzynlykInput = document.getElementById('uzynlyk');
+        const inInput = document.getElementById('in');
+        
+        const a = parseFloat(uzynlykInput.value);
+        const b = parseFloat(inInput.value);
+        
+        const netijeDiv = document.getElementById('netije-gorkez');
+        const goniburclukDiv = document.getElementById('goniburcluk');
+        const sekilBolumi = document.querySelector('.sekil-bolumi');
+
+        // Girdileri barlamak
+        if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) {
+            netijeDiv.innerHTML = '<p style="color: red;">Ýalňyşlyk, noldan uly sanlary giriziň.</p>';
+            goniburclukDiv.style.width = '0px';
+            goniburclukDiv.style.height = '0px';
+            return;
+        }
+
+        // HASAPLAMALAR
+        const meýdany = a * b;
+        const perimetri = 2 * (a + b);
+        const diagonal_kwadrat = Math.pow(a, 2) + Math.pow(b, 2);
+        const diagonaly = Math.sqrt(diagonal_kwadrat);
+
+        // NETIJELERI ÇYKARMASY
+        netijeDiv.innerHTML = `
+            <p><strong>Uzynlygy (a):</strong> ${a}</p>
+            <p><strong>Ini (b):</strong> ${b}</p>
+            <hr>
+            <p>📐 <strong>Meýdany:</strong> ${meýdany.toFixed(2)}</p>
+            <p>📏 <strong>Perimetri:</strong> ${perimetri.toFixed(2)}</p>
+            <p>🔗 <strong>Diagonaly:</strong> ${diagonaly.toFixed(2)}</p>
+        `;
+
+        // ŞEKILI ÇYKARMAK
+        
+        // Şekiliň iň uly ini we beýikligi: 200 piksel
+        const maxOlceg = 200; 
+
+        // Iň uly tarapy (a ýa-da b) maxOlceg-e deňlemek üçin koeffisiýent tapýarys.
+        const ululykKoeff = maxOlceg / Math.max(a, b); 
+
+        // Piksel hasabyna öwürmek
+        const şekilIni = b * ululykKoeff;
+        const şekilUzynlygy = a * ululykKoeff;
+
+        // Göniburçlugyň stilini üýtgedýäris (CSS ulanyp)
+        goniburclukDiv.style.width = `${şekilIni}px`;
+        goniburclukDiv.style.height = `${şekilUzynlygy}px`;
+        
+        // Ýatlatma: HTML-de "height" (beýiklik) adatça "uzynlyk" (a) bilen, 
+        // "width" (ini) bolsa "in" (b) bilen baglanyşyklydyr.
+    }
+</script>
+
+</body>
+</html>

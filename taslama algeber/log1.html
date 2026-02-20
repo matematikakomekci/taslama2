@@ -1,0 +1,403 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logarifm Çözüji (Offline)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-image: url("bg-body.jpg");
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 500px;
+        }
+        h2 { text-align: center; color: #1a73e8; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: #444; }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover { background-color: #1557b0; }
+        #solution-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 5px solid #1a73e8;
+            display: none;
+        }
+        .step { margin-bottom: 12px; font-size: 15px; line-height: 1.5; }
+        .step-title { font-weight: bold; color: #1a73e8; }
+        .formula { background: #eee; padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Logarifm: log<sub>b</sub>(x) = y</h2>
+    <p style="font-size: 0.85em; color: #666; text-align: center;">Tapmak isleýän meýdançanyňyzy boş goýuň.</p>
+
+    <div class="input-group">
+        <label>Esas (b):</label>
+        <input type="number" id="baseB" step="any">
+    </div>
+
+    <div class="input-group">
+        <label>Logarifmiň içi (x):</label>
+        <input type="number" id="valueX" step="any">
+    </div>
+
+    <div class="input-group">
+        <label>Netije (y):</label>
+        <input type="number" id="resultY" step="any">
+    </div>
+
+    <button onclick="solve()">Hasapla we Ädimleri Görkez</button>
+
+    <div id="solution-box">
+        <div id="steps-container"></div>
+    </div>
+</div>
+
+<script>
+    function solve() {
+        const bInput = document.getElementById('baseB').value;
+        const xInput = document.getElementById('valueX').value;
+        const yInput = document.getElementById('resultY').value;
+        const container = document.getElementById('steps-container');
+        const box = document.getElementById('solution-box');
+
+        container.innerHTML = "";
+        box.style.display = "block";
+
+        // Boş meýdançalary sanamak
+        let emptyCount = 0;
+        if (bInput === "") emptyCount++;
+        if (xInput === "") emptyCount++;
+        if (yInput === "") emptyCount++;
+
+        if (emptyCount !== 1) {
+            container.innerHTML = "<b style='color:red;'>Ýalňyşlyk: Diňe bir öýjügi boş goýuň!</b>";
+            return;
+        }
+
+        let resHtml = "";
+
+        // X TAPMAK
+        if (xInput === "") {
+            const b = parseFloat(bInput);
+            const y = parseFloat(yInput);
+            const x = Math.pow(b, y);
+
+            resHtml += addStep(1, "Kesgitleme", `log<sub>${b}</sub>(x) = ${y} deňlemesini x = b<sup>y</sup> görnüşine geçireliň.`);
+            resHtml += addStep(2, "Hasaplama", `x = ${b}<sup>${y}</sup>`);
+            resHtml += addStep(3, "Netije", `<b>x = ${x.toFixed(4).replace(/\.?0+$/, "")}</b>`);
+        } 
+        // B TAPMAK
+        else if (bInput === "") {
+            const x = parseFloat(xInput);
+            const y = parseFloat(yInput);
+            const b = Math.pow(x, 1/y);
+
+            resHtml += addStep(1, "Kesgitleme", `b<sup>${y}</sup> = ${x} deňlemesinden b-ni tapalyň.`);
+            resHtml += addStep(2, "Kök almak", `b = ${x}<sup>1/${y}</sup>`);
+            resHtml += addStep(3, "Netije", `<b>b = ${b.toFixed(4).replace(/\.?0+$/, "")}</b>`);
+        }
+        // Y TAPMAK
+        else {
+            const b = parseFloat(bInput);
+            const x = parseFloat(xInput);
+            const y = Math.log(x) / Math.log(b);
+
+            resHtml += addStep(1, "Formula", `y = log<sub>${b}</sub>(${x}) hasaplamak üçin natural logarifm (ln) ulanalyň.`);
+            resHtml += addStep(2, "Bölmek", `y = ln(${x}) / ln(${b})`);
+            resHtml += addStep(3, "Netije", `<b>y = ${y.toFixed(4).replace(/\.?0+$/, "")}</b>`);
+        }
+
+        container.innerHTML = resHtml;
+    }
+
+    function addStep(num, title, text) {
+        return `<div class="step"><span class="step-title">${num}. ${title}:</span><br>${text}</div>`;
+    }
+</script>
+<style>
+    :root {
+        --primary-color: #ff9500; /* Apple stili mäkiş */
+        --bg-dark: #1c1c1e;
+        --btn-gray: #505050;
+        --text-white: #ffffff;
+    }
+
+    /* Galkýan tegelek düwme */
+    #calc-launcher {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 65px;
+        height: 65px;
+        /* background: linear-gradient(135deg, #007bff, #00c6ff); */
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(0,123,255,0.4);
+        z-index: 1000;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    #calc-launcher:hover { transform: scale(1.1) rotate(10deg); }
+
+    /* Esasy Kalkulýator Penjiresi */
+    #calc-container {
+        display: none;
+        position: fixed;
+        bottom: 110px;
+        right: 30px;
+        width: 320px;
+        background: var(--bg-dark);
+        border-radius: 25px;
+        padding: 20px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        z-index: 1001;
+        user-select: none;
+        animation: slideUp 0.4s ease-out;
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(50px) scale(0.9); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Ekran (Display) */
+    .display-area {
+        margin-bottom: 20px;
+        text-align: right;
+        padding: 10px;
+    }
+
+    #upper-display {
+        color: #888;
+        font-size: 14px;
+        min-height: 20px;
+        margin-bottom: 5px;
+    }
+
+    #display {
+        width: 100%;
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 40px;
+        text-align: right;
+        outline: none;
+        font-weight: 300;
+    }
+
+    /* Düwmeler */
+    .buttons-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    button {
+        height: 60px;
+        width: 60px;
+        border-radius: 50%;
+        border: none;
+        font-size: 1.4rem;
+        cursor: pointer;
+        transition: filter 0.2s, transform 0.1s;
+        font-weight: 500;
+    }
+
+    button:active { transform: scale(0.9); }
+
+    .btn-number { background-color: var(--btn-gray); color: white; }
+    .btn-op { background-color: var(--primary-color); color: white; }
+    .btn-special { background-color: #a5a5a5; color: black; }
+    
+    .btn-zero {
+        grid-column: span 2;
+        width: 132px;
+        border-radius: 30px;
+        text-align: left;
+        padding-left: 25px;
+    }
+
+    /* X Düwmesi */
+    .close-header {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: -10px;
+        margin-bottom: 10px;
+    }
+    .close-circle {
+        width: 15px; height: 15px; background: #ff5f56;
+        border-radius: 50%; cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<div id="calc-launcher" onclick="toggleCalc()">
+<span style="color: white; font-size: 24px; font-weight: bold;">=</span>
+</div>
+
+<div id="calc-container">
+<div class="close-header">
+    <div class="close-circle" onclick="toggleCalc()"></div>
+</div>
+
+<div class="display-area">
+    <div id="upper-display"></div>
+    <input type="text" id="display" value="0" readonly>
+</div>
+
+<div class="buttons-grid">
+    <button class="btn-special" onclick="clearAll()">AC</button>
+    <button class="btn-special" onclick="percentage()">%</button>
+    <button class="btn-special" onclick="sqrt()">√</button>
+    <button class="btn-op" onclick="appendOp('/')">÷</button>
+
+    <button class="btn-number" onclick="appendNum('7')">7</button>
+    <button class="btn-number" onclick="appendNum('8')">8</button>
+    <button class="btn-number" onclick="appendNum('9')">9</button>
+    <button class="btn-op" onclick="appendOp('*')">×</button>
+
+    <button class="btn-number" onclick="appendNum('4')">4</button>
+    <button class="btn-number" onclick="appendNum('5')">5</button>
+    <button class="btn-number" onclick="appendNum('6')">6</button>
+    <button class="btn-op" onclick="appendOp('-')">−</button>
+
+    <button class="btn-number" onclick="appendNum('1')">1</button>
+    <button class="btn-number" onclick="appendNum('2')">2</button>
+    <button class="btn-number" onclick="appendNum('3')">3</button>
+    <button class="btn-op" onclick="appendOp('+')">+</button>
+
+    <button class="btn-number btn-zero" onclick="appendNum('0')">0</button>
+    <button class="btn-number" onclick="appendNum('.')">.</button>
+    <button class="btn-op" onclick="calculate()">=</button>
+</div>
+</div>
+
+<script>
+let currentInput = "0";
+let previousInput = "";
+let operator = null;
+let shouldResetScreen = false;
+
+const display = document.getElementById('display');
+const upperDisplay = document.getElementById('upper-display');
+
+function toggleCalc() {
+    const container = document.getElementById('calc-container');
+    container.style.display = (container.style.display === "block") ? "none" : "block";
+}
+
+function appendNum(num) {
+    if (currentInput === "0" || shouldResetScreen) {
+        currentInput = num;
+        shouldResetScreen = false;
+    } else {
+        currentInput += num;
+    }
+    updateScreen();
+}
+
+function appendOp(op) {
+    if (operator !== null) calculate();
+    previousInput = currentInput;
+    operator = op;
+    shouldResetScreen = true;
+    upperDisplay.innerText = `${previousInput} ${op}`;
+}
+
+function calculate() {
+    if (operator === null || shouldResetScreen) return;
+    let result;
+    const prev = parseFloat(previousInput);
+    const current = parseFloat(currentInput);
+
+    switch (operator) {
+        case '+': result = prev + current; break;
+        case '-': result = prev - current; break;
+        case '*': result = prev * current; break;
+        case '/': result = prev / current; break;
+    }
+
+    upperDisplay.innerText = `${previousInput} ${operator} ${currentInput} =`;
+    currentInput = result.toString();
+    operator = null;
+    updateScreen();
+}
+
+function clearAll() {
+    currentInput = "0";
+    previousInput = "";
+    operator = null;
+    upperDisplay.innerText = "";
+    updateScreen();
+}
+
+function percentage() {
+    currentInput = (parseFloat(currentInput) / 100).toString();
+    updateScreen();
+}
+
+function sqrt() {
+    currentInput = Math.sqrt(parseFloat(currentInput)).toString();
+    updateScreen();
+}
+
+function updateScreen() {
+    display.value = currentInput.substring(0, 10); // Ekrandan çykmaz ýaly
+}
+
+// Klawiatura goldawy
+document.addEventListener('keydown', (e) => {
+    if (e.key >= 0 && e.key <= 9) appendNum(e.key);
+    if (e.key === '+') appendOp('+');
+    if (e.key === '-') appendOp('-');
+    if (e.key === '*') appendOp('*');
+    if (e.key === '/') appendOp('/');
+    if (e.key === 'Enter' || e.key === '=') calculate();
+    if (e.key === 'Escape') clearAll();
+});
+</script>
+
+
+</body>
+</html>

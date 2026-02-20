@@ -1,0 +1,25 @@
+body{
+    background-image: url("./Рисунок4.jpg");
+    background-repeat: no-repeat;
+    background-color: gray;
+    background-position: center;
+    background-size:cover;
+    height: 100vh;
+
+}
+a{
+    font-size: 32px;
+          text-decoration: none;
+          color: rgb(255, 255, 255);   
+  }
+      h2{
+          font-size: 32px;
+          color: white;
+      }
+      .esasy{
+
+          text-align: center;
+      }
+      a:hover{
+          color: rgb(55, 0, 255);
+      }

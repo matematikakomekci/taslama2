@@ -1,0 +1,155 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <title>Matematiki Basketbol </title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background: #2c3e50; color: white; text-align: center; }
+        
+        #game-container { margin-top: 20px; }
+        
+        #score-board { font-size: 24px; margin-bottom: 10px; background: #e67e22; display: inline-block; padding: 10px 20px; border-radius: 10px; box-shadow: 0 4px #d35400; }
+
+        #equation { font-size: 48px; font-weight: bold; margin-bottom: 20px; text-shadow: 2px 2px #000; }
+
+        #gameArea { 
+            width: 400px; 
+            height: 500px; 
+            border: 5px solid #ecf0f1; 
+            position: relative; 
+            margin: 0 auto; 
+            overflow: hidden; 
+            background: linear-gradient(to bottom, #87CEEB 70%, #d35400 30%); /* Gök asman we meýdança */
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: background 0.3s;
+        }
+
+        /* Pökgi dizaýny */
+        .ball { 
+            width: 60px; 
+            height: 60px; 
+            background: radial-gradient(circle at 20px 20px, #ff8533, #e67e22);
+            border: 2px solid #000;
+            border-radius: 50%; 
+            position: absolute; 
+            text-align: center; 
+            line-height: 60px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            user-select: none;
+            transition: transform 0.1s;
+        }
+        
+        .ball:active { transform: scale(0.9); }
+
+        /* Toruň (setkanyň) şekili */
+        .hoop {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 10px;
+            background: red;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-container">
+        <div id="score-board">Hasap: <span id="score">0</span></div>
+        <div id="equation">Ýüklenýär...</div>
+        
+        <div id="gameArea">
+            <div class="hoop"></div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        let speed = 2; // Başlangyç tizlik
+        let correctAnswer;
+        let gameActive = true;
+
+        function createGame() {
+            if (!gameActive) return;
+
+            let a = Math.floor(Math.random() * 15) + 1;
+            let b = Math.floor(Math.random() * 15) + 1;
+            correctAnswer = a + b;
+            document.getElementById("equation").innerText = `${a} + ${b} = ?`;
+            
+            let area = document.getElementById("gameArea");
+            // Diňe pökgüleri arassalamak (tor galmaly)
+            let balls = document.querySelectorAll(".ball");
+            balls.forEach(b => b.remove());
+            
+            // 3 sany mümkinçilik döretmek
+            let answers = [correctAnswer, correctAnswer + Math.floor(Math.random()*5)+1, correctAnswer - Math.floor(Math.random()*3)-1];
+            answers = answers.sort(() => Math.random() - 0.5);
+
+            answers.forEach((val, index) => {
+                let ball = document.createElement("div");
+                ball.className = "ball";
+                ball.innerText = val;
+                ball.style.left = (index * 130 + 40) + "px";
+                ball.style.top = "-70px"; // Ekrandan ýokarda başlasyn
+                
+                ball.onclick = function() {
+                    checkAnswer(val, ball);
+                };
+                
+                area.appendChild(ball);
+                animateBall(ball);
+            });
+        }
+
+        function checkAnswer(val, ballElement) {
+            let area = document.getElementById("gameArea");
+            if(val == correctAnswer) {
+                score += 10;
+                speed += 0.2; // Her gezek çaltlanýar
+                document.getElementById("score").innerText = score;
+                area.style.background = "#2ecc71"; // Dogry bolsa ýaşyl
+                setTimeout(() => { area.style.background = ""; }, 300);
+                createGame();
+            } else {
+                area.style.background = "#e74c3c"; // Ýalňyş bolsa gyzyl
+                score = Math.max(0, score - 5); // Utuk aýyr
+                document.getElementById("score").innerText = score;
+                alert("Ýalňyş! Dogry jogap: " + correctAnswer);
+                speed = 2; // Tizligi nollandyr
+                createGame();
+            }
+        }
+
+        function animateBall(ball) {
+            let pos = -70;
+            let interval = setInterval(() => {
+                if (pos >= 440) {
+                    clearInterval(interval);
+                    // Eger pökgi ýere degse we entek täze oýun başlanmadyk bolsa
+                    if (ball.parentNode) {
+                        createGame();
+                    }
+                } else {
+                    pos += speed;
+                    ball.style.top = pos + "px";
+                }
+            }, 30);
+            
+            // Täze oýun başlanda köne intervaly duruzmak üçin ball obýektine baglaýarys
+            ball.dataset.interval = interval;
+        }
+
+        createGame();
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+body{
+    background-image: url("./Рисунок1.jpg");
+    background-repeat: no-repeat;
+    background-color: gray;
+    background-position: center;
+    background-size:cover;
+    height: 100vh;
+
+}
+a{
+    font-size: 32px;
+          text-decoration: none;
+          color: rgb(0, 0, 0);   
+  }
+      h2{
+        padding-top: 50px;
+          font-size: 32px;
+          color: rgb(0, 0, 0);
+      }
+      .esasy{
+        margin: 0 auto;
+        width: 600px;
+        height: 500px;
+        background-color: rgba(255, 255, 255, 0.542);
+        border-radius: 20px;
+          text-align: center;
+      }
+      a:hover{
+          color: rgb(55, 0, 255);
+      }

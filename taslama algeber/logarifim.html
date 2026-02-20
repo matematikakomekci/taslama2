@@ -1,0 +1,228 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logarifmik Deňleme Çözüji</title>
+    <style>
+        /* CSS: Görnüş we stili gowulandyrmak */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #e9eef7;
+            background-image: url("bg-body.jpg");
+            color: #333;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            margin: 30px auto;
+        }
+        h2 {
+            text-align: center;
+            color: #0056b3;
+            border-bottom: 2px solid #0056b3;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        label, .radio-group label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+        input[type="number"] {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 18px;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #netije {
+            margin-top: 25px;
+            padding: 15px;
+            border: 1px solid #4CAF50;
+            background-color: #e8f5e9;
+            border-radius: 6px;
+            font-weight: bold;
+            color: #2e7d32;
+            min-height: 40px;
+        }
+        .radio-group {
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Logarifmik deňleme çözüji <br>
+         log_b(x) = y</h2>
+    
+    <div class="radio-group">
+        <p style="font-size: 1.1em; margin-bottom: 10px;">Haýsy üýtgeýjini tapmaly?</p>
+        
+        <label>
+            <input type="radio" name="tapylmaly" value="x" checked onchange="düwmeleriUytget()"> Logarifmiň içi (x)
+        </label>
+        <label>
+            <input type="radio" name="tapylmaly" value="b" onchange="düwmeleriUytget()"> Esas (b)
+        </label>
+        <label>
+            <input type="radio" name="tapylmaly" value="y" onchange="düwmeleriUytget()"> Netije (y)
+        </label>
+    </div>
+    
+    <label for="inputX">x (Logarifmiň içi):</label>
+    <input type="number" id="inputX" value="" step="any">
+    
+    <label for="inputB">b (Esas):</label>
+    <input type="number" id="inputB" value="" step="any">
+    
+    <label for="inputY">y (Netije):</label>
+    <input type="number" id="inputY" value="" step="any">
+    
+    <button onclick="hasapla()">Çözüwi Tap</button>
+    
+    <div id="netije">
+        Çözüw: Bu ýerde görkeziler.
+    </div>
+</div>
+
+<script>
+    // Haýsy meýdanyň boş bolmalydygyny görkezýär
+    function düwmeleriUytget() {
+        const tapylmaly = document.querySelector('input[name="tapylmaly"]:checked').value;
+        
+        // Hemme meýdançalary işjeňleşdirýär
+        document.getElementById('inputX').disabled = false;
+        document.getElementById('inputB').disabled = false;
+        document.getElementById('inputY').disabled = false;
+        
+        // Tapylmaly üýtgeýjiniň meýdançasyny boşadýar we işjeň däl edýär
+        if (tapylmaly === 'x') {
+            document.getElementById('inputX').value = "";
+            document.getElementById('inputX').disabled = true;
+        } else if (tapylmaly === 'b') {
+            document.getElementById('inputB').value = "";
+            document.getElementById('inputB').disabled = true;
+        } else if (tapylmaly === 'y') {
+            document.getElementById('inputY').value = "";
+            document.getElementById('inputY').disabled = true;
+        }
+        
+        // Netijäni arassala
+        document.getElementById('netije').innerHTML = "Çözüw: Täze maglumatlar üçin 'Çözüwi Tap' düwmesine basyň.";
+    }
+
+    // Hasaplamany ýerine ýetirýän esasy funksiýa
+    function hasapla() {
+        const tapylmaly = document.querySelector('input[name="tapylmaly"]:checked').value;
+        const netijeDiv = document.getElementById('netije');
+        
+        // Girizilen bahalary alýarys
+        const xStr = document.getElementById('inputX').value;
+        const bStr = document.getElementById('inputB').value;
+        const yStr = document.getElementById('inputY').value;
+
+        // Eger tapylmaly meýdança boş bolsa, beýleki ikisini alýarys (tapylmaly däl)
+        const x = tapylmaly === 'x' ? null : parseFloat(xStr);
+        const b = tapylmaly === 'b' ? null : parseFloat(bStr);
+        const y = tapylmaly === 'y' ? null : parseFloat(yStr);
+
+        let çözüw = null;
+        let formula = "";
+
+        // *** Girizilen Barlaglar (Logarifmiň Esasy Düzgünleri) ***
+        // x (logarifmiň içi) 0-dan uly bolmaly
+        if (x !== null && x <= 0) {
+            netijeDiv.innerHTML = "<strong>Ýalňyşlyk:</strong> Logarifmiň içi (x) 0-dan uly bolmaly.";
+            return;
+        }
+        // b (esas) 0-dan uly we 1-e deň bolmaly däl
+        if (b !== null && (b <= 0 || b === 1)) {
+            netijeDiv.innerHTML = "<strong>Ýalňyşlyk:</strong> Logarifm esasy (b) 0-dan uly we 1-e deň bolmaly däl.";
+            return;
+        }
+        
+        // *** Logarifmik Deňlemäni Çözmek ***
+        
+        if (tapylmaly === 'x') {
+            // Log_b(x) = y -> x = b^y
+            if (isNaN(b) || isNaN(y)) {
+                netijeDiv.innerHTML = "<strong>Ýalňyşlyk:</strong> Esasy (b) we Netijäni (y) giriziň.";
+                return;
+            }
+            çözüw = Math.pow(b, y);
+            formula = `x = b^y <small> x = ${b}^${y}</small>`;
+            
+        } else if (tapylmaly === 'b') {
+            // Log_b(x) = y -> b^y = x -> b = x^(1/y)
+            if (isNaN(x) || isNaN(y)) {
+                netijeDiv.innerHTML = "<strong>Ýalňyşlyk:</strong> Logarifmiň içini (x) we Netijäni (y) giriziň.";
+                return;
+            }
+            if (y === 0) {
+                 netijeDiv.innerHTML = "<strong>Ýalňyşlyk:</strong> Eger y=0 bolsa, \log_b(x)=0 \implies x=1 bolýar, ýöne b bahasyny tapmak üçin y \neq 0 bolmaly.";
+                 return;
+            }
+            
+            çözüw = Math.pow(x, 1 / y);
+            formula = `b = x^{1/y} <small> b = ${x}^{1/${y}}</small>`;
+
+        } else if (tapylmaly === 'y') {
+            // Log_b(x) = y -> y = log_b(x)
+            if (isNaN(x) || isNaN(b)) {
+                netijeDiv.innerHTML = "<strong>Ýalňyşlyk:</strong> Logarifmiň içini (x) we Esasy (b) giriziň.";
+                return;
+            }
+            // Math.log(x) tebigy logarifmi (ln) hasaplaýar. Log_b(x) = ln(x) / ln(b)
+            çözüw = Math.log(x) / Math.log(b);
+           
+        }
+        
+        // Netijäni görkezmek
+        if (çözüw !== null && !isNaN(çözüw) && isFinite(çözüw)) {
+            let üýtgeýji = tapylmaly.toUpperCase();
+            netijeDiv.innerHTML = `
+                <p style="margin:0;">Tapylmaly üýtgeýji: <strong>${üýtgeýji}</strong></p>
+                <p style="margin:5px 0 0;"><strong>${üýtgeýji} ≈ ${çözüw.toFixed(5)}</strong></p>
+                <hr>
+
+            `;
+        } else {
+            netijeDiv.innerHTML = "<strong>Ýalňyşlyk:</strong> Hasaplamada kynçylyk ýüze çykdy. Girizilen sanlary barlap görüň (meselem, 0 ýa-da otrisatel sanlar).";
+        }
+    }
+    
+    // Sahypa ýüklenende ilkinji statusy sazla
+    document.addEventListener('DOMContentLoaded', düwmeleriUytget);
+
+</script>
+
+</body>
+</html>

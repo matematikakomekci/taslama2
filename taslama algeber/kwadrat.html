@@ -1,0 +1,392 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kwadrat Deňlemesini Çözüji</title>
+    <style>
+        /* 2. CSS aşakda */
+        body {
+            background-image: url("bg-body.jpg");
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color:white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label, input, button {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        input[type="number"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #netije {
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #e9ecef;
+            white-space: pre-wrap; /* Netijeleriň formatyny saklamak üçin */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>ax^2 + bx + c = 0 Kwadrat deňlemesini çözüji</h2>
+
+    <label for="a">a (koeffisiýenti giriziň):</label>
+    <input type="number" id="a" value="1" placeholder="a-ny giriziň">
+
+    <label for="b">b (koeffisiýenti giriziň):</label>
+    <input type="number" id="b" value="-3" placeholder="b-ni giriziň">
+
+    <label for="c">c (koeffisiýenti giriziň):</label>
+    <input type="number" id="c" value="2" placeholder="c-ni giriziň">
+
+    <button onclick="coz()">Çöz</button>
+
+    <h3>Netije:</h3>
+    <div id="netije">
+        Netije şu ýerde görkeziler.
+    </div>
+</div>
+
+<script>
+    
+
+function coz() {
+    const a = parseFloat(document.getElementById('a').value);
+    const b = parseFloat(document.getElementById('b').value);
+    const c = parseFloat(document.getElementById('c').value);
+    const netijeElement = document.getElementById('netije');
+
+    if (isNaN(a) || isNaN(b) || isNaN(c)) {
+        netijeElement.innerHTML = "Ähli meýdanlary dolduryň!";
+        return;
+    }
+
+    if (a === 0) {
+        netijeElement.innerHTML = "<b>a=0</b> bolup bilmez, sebäbi bu kwadrat deňleme däl.";
+        return;
+    }
+
+    // 1. Ädim: Diskriminanty hasaplamak
+    const D = b * b - 4 * a * c;
+    let yazgy = `<b>Deňleme:</b> ${a}x² + (${b})x + (${c}) = 0<br><br>`;
+    
+    yazgy += `<b>1. Ädim: Diskriminanty (D) tapalyň:</b><br>`;
+    yazgy += `D = b² - 4ac<br>`;
+    yazgy += `D = (${b})² - 4 * (${a}) * (${c})<br>`;
+    yazgy += `D = ${b*b} - ${4*a*c}<br>`;
+    yazgy += `<b>D = ${D}</b><br><br>`;
+
+    // 2. Ädim: Kökleri seljermek
+    yazgy += `<b>2. Ädim: Kökleri hasaplamaly:</b><br>`;
+
+    if (D > 0) {
+        const x1 = (-b + Math.sqrt(D)) / (2 * a);
+        const x2 = (-b - Math.sqrt(D)) / (2 * a);
+        
+        yazgy += `D > 0 bolany üçin, 2 sany hakyky kök bar.<br>`;
+        yazgy += `x = (-b ± √D) / 2a<br>`;
+        yazgy += `x₁ = (-(${b}) + √${D}) / (2 * ${a}) = <b>${x1.toFixed(2)}</b><br>`;
+        yazgy += `x₂ = (-(${b}) - √${D}) / (2 * ${a}) = <b>${x2.toFixed(2)}</b>`;
+    } 
+    else if (D === 0) {
+        const x = -b / (2 * a);
+        yazgy += `D = 0 bolany üçin, 1 sany gaýtalanýan kök bar.<br>`;
+        yazgy += `x = -b / 2a<br>`;
+        yazgy += `x = -(${b}) / (2 * ${a}) = <b>${x.toFixed(2)}</b>`;
+    } 
+    else {
+        const hakyky = (-b / (2 * a)).toFixed(2);
+        const hyally = (Math.sqrt(-D) / (2 * a)).toFixed(2);
+        yazgy += `D < 0 bolany üçin, kökler kompleks sanlardyr.<br>`;
+        yazgy += `x₁ = ${hakyky} + ${hyally}i<br>`;
+        yazgy += `x₂ = ${hakyky} - ${hyally}i`;
+    }
+
+    netijeElement.innerHTML = yazgy;
+}
+
+</script>
+<style>
+    :root {
+        --primary-color: #ff9500; /* Apple stili mäkiş */
+        --bg-dark: #1c1c1e;
+        --btn-gray: #505050;
+        --text-white: #ffffff;
+    }
+
+    /* Galkýan tegelek düwme */
+    #calc-launcher {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 65px;
+        height: 65px;
+        background: linear-gradient(135deg, #007bff, #00c6ff);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(0,123,255,0.4);
+        z-index: 1000;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    #calc-launcher:hover { transform: scale(1.1) rotate(10deg); }
+
+    /* Esasy Kalkulýator Penjiresi */
+    #calc-container {
+        display: none;
+        position: fixed;
+        bottom: 110px;
+        right: 30px;
+        width: 320px;
+        background: var(--bg-dark);
+        border-radius: 25px;
+        padding: 20px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        z-index: 1001;
+        user-select: none;
+        animation: slideUp 0.4s ease-out;
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(50px) scale(0.9); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Ekran (Display) */
+    .display-area {
+        margin-bottom: 20px;
+        text-align: right;
+        padding: 10px;
+    }
+
+    #upper-display {
+        color: #888;
+        font-size: 14px;
+        min-height: 20px;
+        margin-bottom: 5px;
+    }
+
+    #display {
+        width: 100%;
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 40px;
+        text-align: right;
+        outline: none;
+        font-weight: 300;
+    }
+
+    /* Düwmeler */
+    .buttons-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    button {
+        height: 60px;
+        width: 60px;
+        border-radius: 50%;
+        border: none;
+        font-size: 1.4rem;
+        cursor: pointer;
+        transition: filter 0.2s, transform 0.1s;
+        font-weight: 500;
+    }
+
+    button:active { transform: scale(0.9); }
+
+    .btn-number { background-color: var(--btn-gray); color: white; }
+    .btn-op { background-color: var(--primary-color); color: white; }
+    .btn-special { background-color: #a5a5a5; color: black; }
+    
+    .btn-zero {
+        grid-column: span 2;
+        width: 132px;
+        border-radius: 30px;
+        text-align: left;
+        padding-left: 25px;
+    }
+
+    /* X Düwmesi */
+    .close-header {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: -10px;
+        margin-bottom: 10px;
+    }
+    .close-circle {
+        width: 15px; height: 15px; background: #ff5f56;
+        border-radius: 50%; cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<div id="calc-launcher" onclick="toggleCalc()">
+<span style="color: white; font-size: 24px; font-weight: bold;">=</span>
+</div>
+
+<div id="calc-container">
+<div class="close-header">
+    <div class="close-circle" onclick="toggleCalc()"></div>
+</div>
+
+<div class="display-area">
+    <div id="upper-display"></div>
+    <input type="text" id="display" value="0" readonly>
+</div>
+
+<div class="buttons-grid">
+    <button class="btn-special" onclick="clearAll()">AC</button>
+    <button class="btn-special" onclick="percentage()">%</button>
+    <button class="btn-special" onclick="sqrt()">√</button>
+    <button class="btn-op" onclick="appendOp('/')">÷</button>
+
+    <button class="btn-number" onclick="appendNum('7')">7</button>
+    <button class="btn-number" onclick="appendNum('8')">8</button>
+    <button class="btn-number" onclick="appendNum('9')">9</button>
+    <button class="btn-op" onclick="appendOp('*')">×</button>
+
+    <button class="btn-number" onclick="appendNum('4')">4</button>
+    <button class="btn-number" onclick="appendNum('5')">5</button>
+    <button class="btn-number" onclick="appendNum('6')">6</button>
+    <button class="btn-op" onclick="appendOp('-')">−</button>
+
+    <button class="btn-number" onclick="appendNum('1')">1</button>
+    <button class="btn-number" onclick="appendNum('2')">2</button>
+    <button class="btn-number" onclick="appendNum('3')">3</button>
+    <button class="btn-op" onclick="appendOp('+')">+</button>
+
+    <button class="btn-number btn-zero" onclick="appendNum('0')">0</button>
+    <button class="btn-number" onclick="appendNum('.')">.</button>
+    <button class="btn-op" onclick="calculate()">=</button>
+</div>
+</div>
+
+<script>
+let currentInput = "0";
+let previousInput = "";
+let operator = null;
+let shouldResetScreen = false;
+
+const display = document.getElementById('display');
+const upperDisplay = document.getElementById('upper-display');
+
+function toggleCalc() {
+    const container = document.getElementById('calc-container');
+    container.style.display = (container.style.display === "block") ? "none" : "block";
+}
+
+function appendNum(num) {
+    if (currentInput === "0" || shouldResetScreen) {
+        currentInput = num;
+        shouldResetScreen = false;
+    } else {
+        currentInput += num;
+    }
+    updateScreen();
+}
+
+function appendOp(op) {
+    if (operator !== null) calculate();
+    previousInput = currentInput;
+    operator = op;
+    shouldResetScreen = true;
+    upperDisplay.innerText = `${previousInput} ${op}`;
+}
+
+function calculate() {
+    if (operator === null || shouldResetScreen) return;
+    let result;
+    const prev = parseFloat(previousInput);
+    const current = parseFloat(currentInput);
+
+    switch (operator) {
+        case '+': result = prev + current; break;
+        case '-': result = prev - current; break;
+        case '*': result = prev * current; break;
+        case '/': result = prev / current; break;
+    }
+
+    upperDisplay.innerText = `${previousInput} ${operator} ${currentInput} =`;
+    currentInput = result.toString();
+    operator = null;
+    updateScreen();
+}
+
+function clearAll() {
+    currentInput = "0";
+    previousInput = "";
+    operator = null;
+    upperDisplay.innerText = "";
+    updateScreen();
+}
+
+function percentage() {
+    currentInput = (parseFloat(currentInput) / 100).toString();
+    updateScreen();
+}
+
+function sqrt() {
+    currentInput = Math.sqrt(parseFloat(currentInput)).toString();
+    updateScreen();
+}
+
+function updateScreen() {
+    display.value = currentInput.substring(0, 10); // Ekrandan çykmaz ýaly
+}
+
+// Klawiatura goldawy
+document.addEventListener('keydown', (e) => {
+    if (e.key >= 0 && e.key <= 9) appendNum(e.key);
+    if (e.key === '+') appendOp('+');
+    if (e.key === '-') appendOp('-');
+    if (e.key === '*') appendOp('*');
+    if (e.key === '/') appendOp('/');
+    if (e.key === 'Enter' || e.key === '=') calculate();
+    if (e.key === 'Escape') clearAll();
+});
+</script>
+
+
+</body>
+</html>

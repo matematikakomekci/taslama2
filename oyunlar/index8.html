@@ -1,0 +1,182 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San Zehin Oýny</title>
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --bg: #eef2f3;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        h2 { color: #333; margin-bottom: 10px; }
+        
+        .stats { display: flex; justify-content: space-between; margin-bottom: 20px; font-weight: bold; color: #666; }
+
+        .sequence-container {
+            font-size: 28px;
+            letter-spacing: 5px;
+            margin: 20px 0;
+            color: var(--primary);
+            min-height: 40px;
+        }
+
+        input { 
+            padding: 12px; 
+            width: 80px; 
+            font-size: 20px; 
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+            text-align: center;
+        }
+
+        input:focus { border-color: var(--primary); }
+
+        button { 
+            padding: 12px 25px; 
+            margin-top: 15px;
+            cursor: pointer; 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            border-radius: 10px;
+            font-size: 16px;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        button:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        #result { margin-top: 15px; font-weight: bold; min-height: 24px; }
+
+        /* Timer Bar */
+        .timer-bg { width: 100%; height: 6px; background: #eee; border-radius: 3px; margin-top: 10px; overflow: hidden; }
+        #timer-fill { width: 100%; height: 100%; background: var(--success); transition: width 0.1s linear; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="stats">
+            <span>Dereje: <span id="level">1</span></span>
+            <span>Utuk: <span id="score">0</span></span>
+        </div>
+        
+        <h2>Indiki sany tap!</h2>
+        
+        <div class="timer-bg">
+            <div id="timer-fill"></div>
+        </div>
+
+        <div class="sequence-container" id="sequence"></div>
+        
+        <input type="number" id="userGuess" placeholder="?" autocomplete="off">
+        <button onclick="checkAnswer()">Barla</button>
+        
+        <p id="result"></p>
+    </div>
+
+    <script>
+        let hiddenValue, score = 0, level = 1, timeLeft, timerInterval;
+
+        function startLevel() {
+            clearInterval(timerInterval);
+            document.getElementById("userGuess").value = "";
+            document.getElementById("userGuess").focus();
+            
+            // Kynlyk derejesine görä sanlary döretmek
+            let start = Math.floor(Math.random() * (10 * level)) + 1;
+            let step = Math.floor(Math.random() * (5 + level)) + 2;
+            let seq = [];
+            
+            // Derejä görä dürli logikalar
+            let logicType = level > 3 ? Math.floor(Math.random() * 3) : 0;
+
+            for(let i=0; i<5; i++) {
+                if(logicType === 1) seq.push(start + (i * i)); // Kwadratik
+                else if(logicType === 2) seq.push(start * Math.pow(2, i)); // Geometrik
+                else seq.push(start + (i * step)); // Arifmetik
+            }
+            
+            let randomIndex = Math.floor(Math.random() * 5);
+            hiddenValue = seq[randomIndex];
+            seq[randomIndex] = "?";
+            
+            document.getElementById("sequence").innerText = seq.join(", ");
+            document.getElementById("level").innerText = level;
+            document.getElementById("score").innerText = score;
+            
+            startTimer();
+        }
+
+        function startTimer() {
+            timeLeft = 100;
+            const bar = document.getElementById("timer-fill");
+            timerInterval = setInterval(() => {
+                timeLeft -= 0.4;
+                bar.style.width = timeLeft + "%";
+                if(timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    gameOver();
+                }
+            }, 100);
+        }
+
+        function checkAnswer() {
+            let guess = document.getElementById("userGuess").value;
+            let resDisplay = document.getElementById("result");
+
+            if(guess == hiddenValue) {
+                score += 10 + Math.floor(timeLeft / 10);
+                level++;
+                resDisplay.innerText = "Gaty gowy! 🌟";
+                resDisplay.style.color = "var(--success)";
+                setTimeout(startLevel, 1000);
+            } else {
+                resDisplay.innerText = "Ýalňyş! Ýene synanyş.";
+                resDisplay.style.color = "var(--danger)";
+            }
+        }
+
+        function gameOver() {
+            alert("Wagt gutardy! Jemi utugyňyz: " + score);
+            score = 0;
+            level = 1;
+            startLevel();
+        }
+
+        // Enter basanda barlamaly
+        document.getElementById("userGuess").addEventListener("keyup", function(event) {
+            if (event.key === "Enter") checkAnswer();
+        });
+
+        startLevel();
+    </script>
+</body>
+</html>

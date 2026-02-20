@@ -1,0 +1,123 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <title>Töweregi Hasaplaýyş</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Padding içki ölçegiň içinde galar */
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #netije {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #e9ecef;
+            min-height: 80px;
+        }
+        .result-item {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Töweregi Hasaplaýyş</h2>
+
+        <div style="text-align: center; margin-bottom: 20px;">
+            Töweregiň görkezilişi: Merkezi, Radiusy (r), Diametri (d)
+        </div>
+
+        <label for="radius">Töweregiň radiusyny (r) giriziň:</label>
+        <input type="number" id="radius" placeholder="Meselem: 5.5" min="0">
+
+        <button onclick="hasapla()">Hasapla</button>
+
+        <h3>Netijeler:</h3>
+        <div id="netije">
+            <p>Radiusy girizeniňizden soň, netijeler bu ýerde görkeziler.</p>
+        </div>
+    </div>
+
+    <script>
+        // Hasaplamalary ýerine ýetirýän JavaScript funksiýasy
+        function hasapla() {
+            // Girizilen radiusy alýarys
+            const radiusInput = document.getElementById('radius').value;
+            const r = parseFloat(radiusInput);
+            const netijeDiv = document.getElementById('netije');
+
+            // Nädogry ýa-da boş girizileni barlaýarys
+            if (isNaN(r) || r <= 0) {
+                netijeDiv.innerHTML = '<p style="color: red; font-weight: bold;">Nädörgy radius girizildi. San giriziň we 0-dan uly bolmaly.</p>';
+                return; // Funksiýany duruzýarys
+            }
+
+            // Esasy hasaplamalar
+            const pi = Math.PI; // π sany (3.14159...)
+            
+            // 1. Diametri (Diagonal däl)
+            const diametr = 2 * r;
+            
+            // 2. Perimetri (Töweregiň uzynlygy - C)
+            const perimetr = 2 * pi * r; // ýa-da pi * diametr
+            
+            // 3. Meýdany (S)
+            const meydany = pi * r * r; // ýa-da pi * Math.pow(r, 2)
+
+            // Netijeleri HTML sahypada görkezmek
+            netijeDiv.innerHTML = `
+                <div class="result-item"><strong>Radius (r):</strong> ${r.toFixed(2)}</div>
+                <div class="result-item"><strong>Diametr (d = 2r):</strong> ${diametr.toFixed(2)}</div>
+                <div class="result-item"><strong>Perimetr (P= 2πr):</strong> ${perimetr.toFixed(2)}</div>
+                <div class="result-item"><strong>Meýdany (S = πr²):</strong> ${meydany.toFixed(2)}</div>
+                <p style="font-size: smaller; margin-top: 10px;">(Netijeler 2 onluk birlige çenli tegeleklenendir.)</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>

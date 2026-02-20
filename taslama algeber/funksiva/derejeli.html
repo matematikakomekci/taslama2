@@ -1,0 +1,108 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <title>Polinom Funksiýa Grafigi</title>
+    <style>
+        :root { --primary: #4a90e2; --secondary: #2c3e50; --accent: #e74c3c; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 700px; }
+        h2 { color: var(--secondary); margin-bottom: 10px; }
+        .input-box { margin: 20px 0; }
+        input { width: 80%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; outline: none; transition: 0.3s; }
+        input:focus { border-color: var(--primary); }
+        button { padding: 12px 25px; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #357abd; }
+        #canvas-container { margin-top: 20px; position: relative; }
+        canvas { border: 1px solid #eee; border-radius: 10px; background: #fff; width: 100%; }
+        .info { font-size: 0.9em; color: #666; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Polinom Grafigi Gurujy</h2>
+    <p>Koeffisientleri uly derejeden başlap, aralaryna boşluk goýup ýazyň:</p>
+    
+    <div class="input-box">
+        <input type="text" id="coeffs" value="1 0 -2 0 1" placeholder="Meselim: 1 0 -5 2">
+        <button onclick="draw()">Çyz</button>
+    </div>
+
+    <div id="formula-display" style="font-style: italic; color: var(--accent); font-weight: bold;"></div>
+
+    <div id="canvas-container">
+        <canvas id="graph" width="600" height="400"></canvas>
+    </div>
+    
+    <p class="info">💡 <b>1 0 -2 0 1</b> ýazgy $x^4 - 2x^2 + 1$ funksiýasyny aňladýar.</p>
+</div>
+
+<script>
+    function draw() {
+        const canvas = document.getElementById('graph');
+        const ctx = canvas.getContext('2d');
+        const input = document.getElementById('coeffs').value;
+        const coeffs = input.trim().split(/\s+/).map(Number);
+        
+        const w = canvas.width;
+        const h = canvas.height;
+        const scaleX = 40; // 1 birlik = 40 piksel
+        const scaleY = 20; 
+        const originX = w / 2;
+        const originY = h / 2;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Arka tarapdaky gözenekler
+        ctx.strokeStyle = '#f0f0f0';
+        ctx.beginPath();
+        for(let x = 0; x <= w; x += scaleX) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+        for(let y = 0; y <= h; y += scaleY) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
+        ctx.stroke();
+
+        // Oklar (X we Y)
+        ctx.strokeStyle = '#333';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, originY); ctx.lineTo(w, originY); // X oky
+        ctx.moveTo(originX, 0); ctx.lineTo(originX, h); // Y oky
+        ctx.stroke();
+
+        // Funksiýany çyzmak
+        ctx.strokeStyle = '#e74c3c';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+
+        let first = true;
+        for(let x = -10; x <= 10; x += 0.05) {
+            // Polinom hasaplamasy: a*x^n + b*x^n-1...
+            let y = 0;
+            let n = coeffs.length - 1;
+            for(let i = 0; i < coeffs.length; i++) {
+                y += coeffs[i] * Math.pow(x, n - i);
+            }
+
+            let canvasX = originX + x * scaleX;
+            let canvasY = originY - y * scaleY;
+
+            if(first) {
+                ctx.moveTo(canvasX, canvasY);
+                first = false;
+            } else {
+                if(canvasY > -500 && canvasY < h + 500) { // Ekrandan gaty daşlaşsa çyzmazlyk
+                    ctx.lineTo(canvasX, canvasY);
+                }
+            }
+        }
+        ctx.stroke();
+    }
+
+    // Sahypa açylanda ilkinji grafigi çyz
+    window.onload = draw;
+</script>
+
+</body>
+</html>

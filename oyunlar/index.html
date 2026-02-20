@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oýunlar</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <br><br><br>
+    <div class="contenir">
+      <br><br><br><br><br><br><br><div class="txt1"> <a href="./index4.html">2048 Oýun</a></div> <br>
+        <div class="txt2"><a href="./index5.html">Tiz hasapla</a></div><br>
+        <div class="txt3"><a href="./index7.html">Sudoku</a></div><br>
+        <div class="txt4"><a href="./index8.html">Zehin oýun</a></div>   
+    </div>
+    <style>
+        :root {
+            --primary-color: #ff9500; /* Apple stili mäkiş */
+            --bg-dark: #1c1c1e;
+            --btn-gray: #505050;
+            --text-white: #ffffff;
+        }
+
+        /* Galkýan tegelek düwme */
+        #calc-launcher {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #007bff, #00c6ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,123,255,0.4);
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #calc-launcher:hover { transform: scale(1.1) rotate(10deg); }
+
+        /* Esasy Kalkulýator Penjiresi */
+        #calc-container {
+            display: none;
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 320px;
+            background: var(--bg-dark);
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            z-index: 1001;
+            user-select: none;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Ekran (Display) */
+        .display-area {
+            margin-bottom: 20px;
+            text-align: right;
+            padding: 10px;
+        }
+
+        #upper-display {
+            color: #888;
+            font-size: 14px;
+            min-height: 20px;
+            margin-bottom: 5px;
+        }
+
+        #display {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 40px;
+            text-align: right;
+            outline: none;
+            font-weight: 300;
+        }
+
+        /* Düwmeler */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            height: 60px;
+            width: 60px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: filter 0.2s, transform 0.1s;
+            font-weight: 500;
+        }
+
+        button:active { transform: scale(0.9); }
+
+        .btn-number { background-color: var(--btn-gray); color: white; }
+        .btn-op { background-color: var(--primary-color); color: white; }
+        .btn-special { background-color: #a5a5a5; color: black; }
+        
+        .btn-zero {
+            grid-column: span 2;
+            width: 132px;
+            border-radius: 30px;
+            text-align: left;
+            padding-left: 25px;
+        }
+
+        /* X Düwmesi */
+        .close-header {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+        .close-circle {
+            width: 15px; height: 15px; background: #ff5f56;
+            border-radius: 50%; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div id="calc-launcher" onclick="toggleCalc()">
+    <span style="color: white; font-size: 24px; font-weight: bold;">=</span>
+</div>
+
+<div id="calc-container">
+    <div class="close-header">
+        <div class="close-circle" onclick="toggleCalc()"></div>
+    </div>
+    
+    <div class="display-area">
+        <div id="upper-display"></div>
+        <input type="text" id="display" value="0" readonly>
+    </div>
+
+    <div class="buttons-grid">
+        <button class="btn-special" onclick="clearAll()">AC</button>
+        <button class="btn-special" onclick="percentage()">%</button>
+        <button class="btn-special" onclick="sqrt()">√</button>
+        <button class="btn-op" onclick="appendOp('/')">÷</button>
+
+        <button class="btn-number" onclick="appendNum('7')">7</button>
+        <button class="btn-number" onclick="appendNum('8')">8</button>
+        <button class="btn-number" onclick="appendNum('9')">9</button>
+        <button class="btn-op" onclick="appendOp('*')">×</button>
+
+        <button class="btn-number" onclick="appendNum('4')">4</button>
+        <button class="btn-number" onclick="appendNum('5')">5</button>
+        <button class="btn-number" onclick="appendNum('6')">6</button>
+        <button class="btn-op" onclick="appendOp('-')">−</button>
+
+        <button class="btn-number" onclick="appendNum('1')">1</button>
+        <button class="btn-number" onclick="appendNum('2')">2</button>
+        <button class="btn-number" onclick="appendNum('3')">3</button>
+        <button class="btn-op" onclick="appendOp('+')">+</button>
+
+        <button class="btn-number btn-zero" onclick="appendNum('0')">0</button>
+        <button class="btn-number" onclick="appendNum('.')">.</button>
+        <button class="btn-op" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    let currentInput = "0";
+    let previousInput = "";
+    let operator = null;
+    let shouldResetScreen = false;
+
+    const display = document.getElementById('display');
+    const upperDisplay = document.getElementById('upper-display');
+
+    function toggleCalc() {
+        const container = document.getElementById('calc-container');
+        container.style.display = (container.style.display === "block") ? "none" : "block";
+    }
+
+    function appendNum(num) {
+        if (currentInput === "0" || shouldResetScreen) {
+            currentInput = num;
+            shouldResetScreen = false;
+        } else {
+            currentInput += num;
+        }
+        updateScreen();
+    }
+
+    function appendOp(op) {
+        if (operator !== null) calculate();
+        previousInput = currentInput;
+        operator = op;
+        shouldResetScreen = true;
+        upperDisplay.innerText = `${previousInput} ${op}`;
+    }
+
+    function calculate() {
+        if (operator === null || shouldResetScreen) return;
+        let result;
+        const prev = parseFloat(previousInput);
+        const current = parseFloat(currentInput);
+
+        switch (operator) {
+            case '+': result = prev + current; break;
+            case '-': result = prev - current; break;
+            case '*': result = prev * current; break;
+            case '/': result = prev / current; break;
+        }
+
+        upperDisplay.innerText = `${previousInput} ${operator} ${currentInput} =`;
+        currentInput = result.toString();
+        operator = null;
+        updateScreen();
+    }
+
+    function clearAll() {
+        currentInput = "0";
+        previousInput = "";
+        operator = null;
+        upperDisplay.innerText = "";
+        updateScreen();
+    }
+
+    function percentage() {
+        currentInput = (parseFloat(currentInput) / 100).toString();
+        updateScreen();
+    }
+
+    function sqrt() {
+        currentInput = Math.sqrt(parseFloat(currentInput)).toString();
+        updateScreen();
+    }
+
+    function updateScreen() {
+        display.value = currentInput.substring(0, 10); // Ekrandan çykmaz ýaly
+    }
+
+    // Klawiatura goldawy
+    document.addEventListener('keydown', (e) => {
+        if (e.key >= 0 && e.key <= 9) appendNum(e.key);
+        if (e.key === '+') appendOp('+');
+        if (e.key === '-') appendOp('-');
+        if (e.key === '*') appendOp('*');
+        if (e.key === '/') appendOp('/');
+        if (e.key === 'Enter' || e.key === '=') calculate();
+        if (e.key === 'Escape') clearAll();
+    });
+</script>
+
+
+</body>
+</html>

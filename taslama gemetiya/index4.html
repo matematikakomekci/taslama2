@@ -1,0 +1,196 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gönüburçly Üçburçlyk Hasaplaýjy (Gipotenuzaly)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        input[type="number"] {
+            padding: 8px;
+            margin: 5px 0 15px 0;
+            display: block; /* Her input täze setirden başlar */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 200px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            border-top: 2px solid #eee;
+            padding-top: 15px;
+        }
+        .result p {
+            line-height: 1.5;
+        }
+        .warning {
+            color: orange;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📐 Gönüburçly Üçburçlyk Hasaplaýjy</h2>
+    
+    <p>Üçburçlugy hasaplamak üçin iki sany bahasyny giriziň. Boş goýlan tarap hasaplanar.</p>
+    <p class="warning">
+        ❗ Meselem:Iki kateti (a, b) ýa-da bir kateti (a) we gipotenuzany (c) giriziň.
+    </p>
+    
+    <label for="katetA">Katet **a**:</label>
+    <input type="number" id="katetA" placeholder="Meselem: 3" min="0" step="0.1">
+    
+    <label for="katetB">Katet **b**:</label>
+    <input type="number" id="katetB" placeholder="Meselem: 4" min="0" step="0.1">
+    
+    <label for="gipotenuzaC">Gipotenuza **c**:</label>
+    <input type="number" id="gipotenuzaC" placeholder="Meselem: 5" min="0" step="0.1">
+    
+    <button onclick="hasapla()">Hasapla</button>
+    
+    <div class="result" id="netijeler">
+        </div>
+    
+    <h3>Diagramma</h3>
+    <svg width="200" height="150" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+        <line x1="10" y1="140" x2="10" y2="10" stroke="black" stroke-width="2" />
+        <line x1="10" y1="140" x2="190" y2="140" stroke="black" stroke-width="2" />
+        <line x1="10" y1="10" x2="190" y2="140" stroke="red" stroke-width="2" />
+        
+        <text x="5" y="75" font-size="12" fill="black">a</text>
+        <text x="100" y="148" font-size="12" fill="black">b</text>
+        <text x="100" y="70" font-size="12" fill="red">c (gipotenuza)</text>
+        
+        <rect x="10" y="130" width="10" height="10" fill="black" />
+    </svg>
+
+</div>
+
+<script>
+    function hasapla() {
+        // Giriş maglumatlary almak we 0-dan uly bolmasa 'null' goýmak
+        const a_input = parseFloat(document.getElementById('katetA').value) || null;
+        const b_input = parseFloat(document.getElementById('katetB').value) || null;
+        const c_input = parseFloat(document.getElementById('gipotenuzaC').value) || null;
+        
+        const netijelerDiv = document.getElementById('netijeler');
+        let a, b, c; // Hasaplanan taraplar üçin
+
+        // Görkezilen maglumatlaryň sanyny hasaplamak
+        const girilen_san = [a_input, b_input, c_input].filter(val => val !== null && val > 0).length;
+
+        // **Barlag 1: Giriş sany**
+        if (girilen_san !== 2) {
+            netijelerDiv.innerHTML = '<p style="color: red;">❌ Ýalňyşlyk: Takyk hasaplamak üçin diňe iki sany oňyn bahany giriziň!</p>';
+            return;
+        }
+
+        // **Barlag 2: Gipotenuzanyň iň uly bolmagy**
+        if (c_input !== null && a_input !== null && c_input <= a_input) {
+             netijelerDiv.innerHTML = '<p style="color: red;">❌ Ýalňyşlyk: Gipotenuza (c) katetlerden (a) hökman uly bolmalydyr!</p>';
+             return;
+        }
+        if (c_input !== null && b_input !== null && c_input <= b_input) {
+             netijelerDiv.innerHTML = '<p style="color: red;">❌ Ýalňyşlyk: Gipotenuza (c) katetlerden (b) hökman uly bolmalydyr!</p>';
+             return;
+        }
+        
+        // **I. Ýagdaý: A we B katetleri girizilende**
+        if (a_input !== null && b_input !== null) {
+            a = a_input;
+            b = b_input;
+            // Gipotenuzany hasaplamak: c² = a² + b²
+            c = Math.sqrt(a * a + b * b);
+            var hasaplan_tarap = "Gipotenuza (c)";
+        } 
+        // **II. Ýagdaý: A katet we Gipotenuza C girizilende**
+        else if (a_input !== null && c_input !== null) {
+            a = a_input;
+            c = c_input;
+            // Katet B-ni hasaplamak: b² = c² - a²
+            b = Math.sqrt(c * c - a * a);
+            var hasaplan_tarap = "Katet (b)";
+        } 
+        // **III. Ýagdaý: B katet we Gipotenuza C girizilende**
+        else if (b_input !== null && c_input !== null) {
+            b = b_input;
+            c = c_input;
+            // Katet A-ny hasaplamak: a² = c² - b²
+            a = Math.sqrt(c * c - b * b);
+            var hasaplan_tarap = "Katet (a)";
+        } 
+        else {
+             // Bu ýagdaý girilen_san barlagy sebäpli bolmaly däl, ýöne howpsuzlyk üçin goýduk.
+             netijelerDiv.innerHTML = '<p style="color: red;">❌ Ýalňyşlyk: Zerur maglumatlar ýok ýa-da nädogry girizildi.</p>';
+             return;
+        }
+
+        // 1. Meýdany hasaplamak (Meýdan = (a * b) / 2)
+        const meydany = (a * b) / 2;
+
+        // 2. Perimetri hasaplamak (Perimetr = a + b + c)
+        const perimetr = a + b + c;
+        
+        // 3. Gipotenuzasy boýunça beýikligi hasaplamak (Beýiklik = (a * b) / c)
+        const beyiklik_h = (a * b) / c;
+        
+        // Netijeleri formatlamak (2 onluk belgisine çenli)
+        const a_f = a.toFixed(2);
+        const b_f = b.toFixed(2);
+        const c_f = c.toFixed(2);
+        const M_f = meydany.toFixed(2);
+        const P_f = perimetr.toFixed(2);
+        const h_f = beyiklik_h.toFixed(2);
+
+        // Netijeleri HTML-de görkezmek
+        netijelerDiv.innerHTML = `
+            <h3>✅ Hasaplamanyň Netijeleri:</h3>
+            <p style="color: green;"><strong>Hasaplanan tarap:</strong> ${hasaplan_tarap}</p>
+            <hr>
+            <p><strong>1. Katet a:</strong> ${a_f} birlik</p>
+            <p><strong>2. Katet b:</strong> ${b_f} birlik</p>
+            <p><strong>3. Gipetenuza (c):</strong> ${c_f} birlik</p>
+            <hr>
+            <p><strong>4. Perimetr (P):</strong> ${P_f} birlik</p>
+            <p><strong>5. Meýdan (M):</strong> ${M_f} kw. birlik</p>
+            <p><strong>6. Gipotenuzanyň beýikligi (h):</strong> ${h_f} birlik</p>
+            <blockquote>
+
+            </blockquote>
+        `;
+    }
+    
+</script>
+
+</body>
+</html>

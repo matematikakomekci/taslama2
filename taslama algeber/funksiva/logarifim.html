@@ -1,0 +1,125 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <title>Logarifmik Funksiýa Grafigi</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .container { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 600px; margin-bottom: 20px; }
+        h2 { color: #2c3e50; text-align: center; }
+        .formula { font-style: italic; color: #e67e22; text-align: center; margin-bottom: 15px; font-size: 1.2em; }
+        .inputs { display: flex; gap: 10px; justify-content: center; align-items: center; margin-bottom: 20px; }
+        input { padding: 10px; border: 1px solid #ddd; border-radius: 5px; width: 80px; text-align: center; }
+        button { padding: 10px 20px; background-color: #e67e22; color: white; border: none; border-radius: 5px; cursor: pointer; transition: 0.3s; font-weight: bold; }
+        button:hover { background-color: #d35400; }
+        canvas { background: white; border: 2px solid #333; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-radius: 8px; }
+        table { width: 100%; margin-top: 20px; border-collapse: collapse; background: white; }
+        table, th, td { border: 1px solid #ddd; text-align: center; padding: 8px; }
+        th { background-color: #e67e22; color: white; }
+        .warning { color: #c0392b; font-size: 0.85em; text-align: center; margin-top: 5px; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Logarifmik Funksiýa</h2>
+        <p class="formula">Funksiýanyň görnüşi: <b>y = log<sub>a</sub>(x)</b></p>
+    
+        <div class="inputs">
+            <label>Esasy (<b>a</b>):</label>
+            <input type="number" id="inpA" value="2" step="0.1" min="0.1">
+            <button onclick="cyz()">Grafigi Çyz</button>
+        </div>
+        <p class="warning">* Logarifmde: a > 0, a ≠ 1 we x > 0 bolmaly.</p>
+        
+        <div id="tableContainer"></div>
+    </div>
+
+    <canvas id="graphCanvas" width="500" height="500"></canvas>
+
+    <script>
+        function cyz() {
+            const canvas = document.getElementById('graphCanvas');
+            const ctx = canvas.getContext('2d');
+            let a = parseFloat(document.getElementById('inpA').value);
+
+            // Esasy barada barlag
+            if (a <= 0 || a === 1) { 
+                alert("Esasy (a) 0-dan uly we 1-e deň däl bolmaly!"); 
+                return; 
+            }
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const merkezX = 100; // X oky başynda has köp ýer bolmagy üçin
+            const merkezY = canvas.height / 2;
+            const masstaba = 50; 
+
+            // 1. Gözenekler
+            ctx.beginPath();
+            ctx.strokeStyle = "#f0f0f0";
+            for(let i=0; i<canvas.width; i+=masstaba) {
+                ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height);
+                ctx.moveTo(0, i); ctx.lineTo(canvas.width, i);
+            }
+            ctx.stroke();
+
+            // 2. Oklar (X we Y)
+            ctx.beginPath();
+            ctx.strokeStyle = "#333";
+            ctx.lineWidth = 2;
+            ctx.moveTo(0, merkezY); ctx.lineTo(canvas.width, merkezY); 
+            ctx.moveTo(merkezX, 0); ctx.lineTo(merkezX, canvas.height);
+            ctx.stroke();
+
+            // 3. Grafigi çyzmak (y = log_a(x))
+            ctx.beginPath();
+            ctx.strokeStyle = "#e67e22";
+            ctx.lineWidth = 3;
+
+            let firstPoint = true;
+            // x diňe 0-dan uly bolup biler
+            for (let x = 0.01; x <= 15; x += 0.05) {
+                // Logarifm formulasy: log_a(x) = ln(x) / ln(a)
+                let y = Math.log(x) / Math.log(a);
+                
+                let ekrX = merkezX + (x * masstaba);
+                let ekrY = merkezY - (y * masstaba);
+
+                if (ekrY < 0 || ekrY > canvas.height || ekrX > canvas.width) {
+                    firstPoint = true;
+                    continue;
+                }
+
+                if (firstPoint) {
+                    ctx.moveTo(ekrX, ekrY);
+                    firstPoint = false;
+                } else {
+                    ctx.lineTo(ekrX, ekrY);
+                }
+            }
+            ctx.stroke();
+
+            generateTable(a);
+        }
+
+        function generateTable(a) {
+            let tableHtml = '<table><tr><th>x</th><th>y = log<sub>' + a + '</sub>(x)</th></tr>';
+            const xPoints = [0.25, 0.5, 1, 2, 4, 8];
+            
+            xPoints.forEach(x => {
+                let y = Math.log(x) / Math.log(a);
+                tableHtml += `<tr><td>${x}</td><td>${y.toFixed(3)}</td></tr>`;
+            });
+            
+            tableHtml += '</table>';
+            document.getElementById('tableContainer').innerHTML = tableHtml;
+        }
+
+        window.onload = cyz;
+    </script>
+
+</body>
+</html>

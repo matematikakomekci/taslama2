@@ -1,0 +1,214 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trapesiýanyň Hasaplamasy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 95%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #e9ecef;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        /* Trapesiýanyň şekilini döretmek üçin CSS */
+        .trapezoid-diagram {
+            position: relative;
+            width: 250px;
+            height: 100px;
+            margin: 30px auto 10px;
+            border: 2px solid #333;
+            border-bottom: none; 
+            background: linear-gradient(to bottom, #f0f8ff, #add8e6);
+            /* Trapesiýa şekilini üpjün etmek */
+            clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+        }
+        .label {
+            position: absolute;
+            font-weight: bold;
+            font-style: italic;
+            color: #000;
+            background-color: #fff;
+            padding: 0 4px;
+            border-radius: 3px;
+        }
+        .a-label { bottom: -20px; left: 50%; transform: translateX(-50%); color: #007bff; }
+        .b-label { top: -20px; left: 50%; transform: translateX(-50%); color: #007bff; }
+        .c-label { top: 50%; left: -15px; transform: translateY(-50%) rotate(-30deg); color: #28a745; }
+        .d-label { top: 50%; right: -15px; transform: translateY(-50%) rotate(30deg); color: #dc3545; }
+        .h-label { top: 50%; left: 10%; color: #6c757d; font-size: 0.8em; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📐 Trapesiýanyň Hasaplamalary</h2>
+
+    <div class="trapezoid-diagram">
+        <span class="label b-label">b</span>
+        <span class="label a-label">a</span>
+        <span class="label c-label">c</span>
+        <span class="label d-label">d</span>
+    </div>
+    <p style="text-align: center; font-style: italic;">Uly esasy , kiçi esasy , gapdal taraplaryny giriziň .</p>
+
+
+    <label for="baseA">Uly esasy :</label>
+    <input type="number" id="baseA" placeholder="Uly esasy giriziň">
+
+    <label for="baseB">Kiçi esasy :</label>
+    <input type="number" id="baseB" placeholder="Kiçi esasy giriziň">
+
+    <label for="sideC">Gapdal tarapy :</label>
+    <input type="number" id="sideC" placeholder="Gapdal tarapy c giriziň">
+
+    <label for="sideD">Gapdal tarapy :</label>
+    <input type="number" id="sideD" placeholder="Gapdal tarapy d giriziň">
+
+    <button onclick="calculateTrapezoid()">Hasapla</button>
+
+    <p id="error-message" class="error"></p>
+
+    <div id="results" class="result" style="display:none;">
+        <h3>Netijeler:</h3>
+        <p><strong>Perimetr :</strong> <span id="perimeter_result"></span></p>
+        <p><strong>Beýikligi :</strong> <span id="height_result"></span></p>
+        <p><strong>Meýdany :</strong> <span id="area_result"></span></p>
+        <p><strong>Diagonaly  (çep):</strong> <span id="diagonal1_result"></span></p>
+        <p><strong>Diagonaly (sag):</strong> <span id="diagonal2_result"></span></p>
+    </div>
+</div>
+
+<script>
+    function calculateTrapezoid() {
+        const a = parseFloat(document.getElementById('baseA').value); // Uly esasy
+        const b = parseFloat(document.getElementById('baseB').value); // Kiçi esasy
+        const c = parseFloat(document.getElementById('sideC').value); // Çep gapdal tarap
+        const d = parseFloat(document.getElementById('sideD').value); // Sag gapdal tarap
+        const errorMessage = document.getElementById('error-message');
+        const resultsDiv = document.getElementById('results');
+
+        errorMessage.textContent = '';
+        resultsDiv.style.display = 'none';
+
+        // Maglumatlaryň barlagy (4 tarap hem pozitiw bolmaly)
+        if (isNaN(a) || isNaN(b) || isNaN(c) || isNaN(d) || a <= 0 || b <= 0 || c <= 0 || d <= 0) {
+            errorMessage.textContent = "⚠️ Ýalňyşlyk: Ähli dört tarap (a, b, c, d) noldan uly san bolmaly.";
+            return;
+        }
+
+        // Trapesiýanyň geometrik şerti: $a > b$ bolmaly
+        if (a <= b) {
+            errorMessage.textContent = "⚠️ Ýalňyşlyk: Uly esasy (a) kiçi esasdan (b) uly bolmaly.";
+            return;
+        }
+
+        // 1. Perimetr ($P$)
+        const P = a + b + c + d;
+
+        // 2. Beýikligi ($h$)
+        // $x$ we $y$ kiçi esasyň uly esasdan aýratynlygy: $a - b$.
+        // Beýikligi tapmak üçin geronyň formulasyndan gelip çykýan formulany ulanýarys.
+        const diff = a - b;
+        
+        // Trapesiýanyň gapdal böleklerinden we $c, d$ taraplaryndan emele gelen kömekçi üçburçluk
+        // Bu kömekçi üçburçlugyň taraplary: $c$, $d$, we $a-b$.
+
+        // $K$ kömekçi ululyk (bu formula hasaplamany ýönekeýleşdirýär)
+        const K_numerator = diff * diff + c * c - d * d;
+        const K_denominator = 2 * diff;
+        
+        // $x$ ululyk (çep gapdal tarapyň aşagynyň uzynlygy)
+        const x = K_numerator / K_denominator;
+
+        // $h^2 = c^2 - x^2$ bolmaly
+        const h_squared = c * c - x * x;
+
+        // Hakykylyk barlagy: $h^2$ položitel bolmaly
+        if (h_squared <= 0) {
+            errorMessage.textContent = "⚠️ Ýalňyşlyk: Berlen taraplar bilen trapesiýa gurmak mümkin däl. Belki, bir gapdal tarap gaty kiçi.";
+            return;
+        }
+
+        const h = Math.sqrt(h_squared);
+
+        // 3. Meýdany ($S$): $S = \frac{a+b}{2} \cdot h$
+        const S = ((a + b) / 2) * h;
+
+        // 4. Diagonallary ($d_1, d_2$)
+        // Diagonalyň formulasy: $d^2 = c^2 + a \cdot b - x \cdot (a-b)$ (çep diagonal üçin)
+        // Çep diagonal ($d_1$)
+        const d1_squared = c * c + a * b - x * diff;
+        const d1 = Math.sqrt(d1_squared);
+
+        // Sag diagonal ($d_2$): $y$ ululygy tapmaly ($y = (a-b) - x$)
+        const y = diff - x;
+        // Sag diagonal formulasy: $d_2^2 = d^2 + a \cdot b - y \cdot (a-b)$
+        const d2_squared = d * d + a * b - y * diff;
+        const d2 = Math.sqrt(d2_squared);
+
+
+        // Netijeleri görkezmek
+        document.getElementById('perimeter_result').textContent = P.toFixed(3) + " m.ü.";
+        document.getElementById('height_result').textContent = h.toFixed(3) + " m.ü.";
+        document.getElementById('area_result').textContent = S.toFixed(3) + " kw. m.ü.";
+        document.getElementById('diagonal1_result').textContent = d1.toFixed(3) + " m.ü.";
+        document.getElementById('diagonal2_result').textContent = d2.toFixed(3) + " m.ü.";
+
+        resultsDiv.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>

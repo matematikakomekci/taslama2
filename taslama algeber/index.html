@@ -1,0 +1,155 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kwadrat Deňlemesini Çözüji</title>
+    <style>
+        /* 2. CSS aşakda */
+        body {
+            background-image: url("bg-body.jpg");
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color:white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label, input, button {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        input[type="number"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #netije {
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #e9ecef;
+            white-space: pre-wrap; /* Netijeleriň formatyny saklamak üçin */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>ax^2 + bx + c = 0 Kwadrat deňlemesini çözüji</h2>
+
+    <label for="a">a (koeffisiýenti giriziň):</label>
+    <input type="number" id="a" value="1" placeholder="a-ny giriziň">
+
+    <label for="b">b (koeffisiýenti giriziň):</label>
+    <input type="number" id="b" value="-3" placeholder="b-ni giriziň">
+
+    <label for="c">c (koeffisiýenti giriziň):</label>
+    <input type="number" id="c" value="2" placeholder="c-ni giriziň">
+
+    <button onclick="coz()">Çöz</button>
+
+    <h3>Netije:</h3>
+    <div id="netije">
+        Netije şu ýerde görkeziler.
+    </div>
+</div>
+
+<script>
+    // 3. JavaScript aşakda
+    function coz() {
+        // 'a', 'b', 'c' bahalaryny almak
+        const a = parseFloat(document.getElementById('a').value);
+        const b = parseFloat(document.getElementById('b').value);
+        const c = parseFloat(document.getElementById('c').value);
+        const netijeElement = document.getElementById('netije');
+
+        // Girişleri barlamak
+        if (isNaN(a) || isNaN(b) || isNaN(c)) {
+            netijeElement.innerHTML = "Ähli meýdanlary dolduryň!";
+            return;
+        }
+
+        // a=0 bolsa, kwadrat deňlemesi bolmaz
+        if (a === 0) {
+            if (b !== 0) {
+                // Çyzykly deňleme
+                const x = -c / b;
+                netijeElement.innerHTML = `a=0. Bu çyzykly deňleme. $x = ${x.toFixed(4)}$`;
+            } else if (c !== 0) {
+                netijeElement.innerHTML = "Nädogry deňleme (0=c), köki ýok.";
+            } else {
+                netijeElement.innerHTML = "Ähli sanlar çözüw (0=0).";
+            }
+            return;
+        }
+
+        // Diskriminanty hasaplamak
+        // $D = b^2 - 4ac$
+        const diskriminant = b * b - 4 * a * c;
+
+        let netije = `Deňleme: ${a}x² + ${b}x + ${c} = 0\n`;
+        netije += `Diskriminant (D): ${diskriminant.toFixed(4)}\n\n`;
+
+        if (diskriminant > 0) {
+            // Iki sany hakyky kök bar
+            // $x_{1,2} = \frac{-b \pm \sqrt{D}}{2a}$
+            const x1 = (-b + Math.sqrt(diskriminant)) / (2 * a);
+            const x2 = (-b - Math.sqrt(diskriminant)) / (2 * a);
+
+            netije += "**Iki sany hakyky kök bar:**\n";
+            netije += `x₁ = ${x1.toFixed(4)}\n`;
+            netije += `x₂ = ${x2.toFixed(4)}`;
+
+        } else if (diskriminant === 0) {
+            // Bir sany hakyky kök (gaýtalanýan)
+            // $x = \frac{-b}{2a}$
+            const x = -b / (2 * a);
+
+            netije += "**Bir sany hakyky kök bar (gaýtalanýan):**\n";
+            netije += `x = ${x.toFixed(4)}`;
+
+        } else {
+            // Iki sany kompleks kök bar
+            // $x_{1,2} = \frac{-b}{2a} \pm \frac{\sqrt{|D|}}{2a}i$
+            const hakyky_bolek = (-b / (2 * a)).toFixed(4);
+            const hayally_bolek = (Math.sqrt(-diskriminant) / (2 * a)).toFixed(4);
+
+            netije += "**Iki sany kompleks (hayally) kök bar:**\n";
+            netije += `x₁ = ${hakyky_bolek} + ${hayally_bolek}i\n`;
+            netije += `x₂ = ${hakyky_bolek} - ${hayally_bolek}i`;
+        }
+
+        // Netijäni görkezmek
+        netijeElement.innerHTML = netije;
+    }
+</script>
+
+</body>
+</html>

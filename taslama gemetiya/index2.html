@@ -1,0 +1,242 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Üçburçlugyň Burçlaryny we Şekilini Tapmak</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        input[type="number"] {
+            padding: 8px;
+            margin-bottom: 10px;
+            width: 150px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #008CBA;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        button:hover {
+            background-color: #007bb5;
+        }
+        #netije, #cizgiAlany {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            background-color: #e6f7ff;
+        }
+        #cizgiAlany {
+            text-align: center;
+            /* SVG-niň içinde görkezilýän ululyk */
+            width: 100%; 
+            box-sizing: border-box;
+        }
+        /* SVG-däki teksti we çyzyklary formatlamak */
+        .tarap-text {
+            font-size: 14px;
+            fill: #333;
+        }
+        .burc-text {
+            font-size: 12px;
+            fill: #008CBA;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📐 Üçburçlugyň burçlaryny we şekilini hasapla</h1>
+
+    <p>Üçburçlugyň üç sany tarapynyň uzynlygyny giriziň:</p>
+
+    <div>
+        <label for="tarapA">Tarap A:</label>
+        <input type="number" id="tarapA" placeholder="Tarap A" min="0" value="5">
+    </div>
+
+    <div>
+        <label for="tarapB">Tarap B:</label>
+        <input type="number" id="tarapB" placeholder="Tarap B" min="0" value="6">
+    </div>
+
+    <div>
+        <label for="tarapC">Tarap C:</label>
+        <input type="number" id="tarapC" placeholder="Tarap C" min="0" value="7">
+    </div>
+
+    <button onclick="hasaplaBurclary()">Burçlary we şekili hasapla</button>
+
+    <div id="cizgiAlany">
+        <h3>Üçburçlugyň Şekili</h3>
+        <svg id="uchburc-svg" width="400" height="300" style="border: 1px solid #aaa;"></svg>
+    </div>
+
+    <div id="netije">
+        Netijeler şu ýerde görkeziler.
+    </div>
+
+    <script>
+        // Kosinuslar teoremany ulanyp burçy hasaplaýan funksiýa
+        function hasaplaBurc(a, b, c) {
+            // Kosinus formulasy: cos(C) = (a² + b² - c²) / 2ab
+            const kosinus = (a * a + b * b - c * c) / (2 * a * b);
+
+            // Barlag
+            if (kosinus > 1 || kosinus < -1) { return NaN; }
+
+            // Burçy radianlarda tapýarys
+            const burcRadian = Math.acos(kosinus);
+            
+            return burcRadian; // Radianlarda gaýdyp berýäris, hasaplamada ulanmak üçin
+        }
+
+        function hasaplaBurclary() {
+            const a = parseFloat(document.getElementById('tarapA').value);
+            const b = parseFloat(document.getElementById('tarapB').value);
+            const c = parseFloat(document.getElementById('tarapC').value);
+
+            const netijeDiv = document.getElementById('netije');
+            const svgElement = document.getElementById('uchburc-svg');
+            
+            svgElement.innerHTML = ''; // Öňki çyzygy arassalamak
+
+            // 1. Esasy barlaglar
+            if (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0 || b <= 0 || c <= 0) {
+                netijeDiv.innerHTML = `<p style="color: red;">⚠️ Haýyş, ähli taraplar üçin dogry (noldan uly) sanlary giriziň.</p>`;
+                return;
+            }
+
+            // 2. Üçburçluk barada barlag (üçburçlugyň deňsizligi)
+            if (a + b <= c || a + c <= b || b + c <= a) {
+                netijeDiv.innerHTML = `<p style="color: red;">⚠️ Girizilen taraplar bilen üçburçluk düzmek mümkin däl (A+B > C bolmaly).</p>`;
+                svgElement.innerHTML = ''; 
+                return;
+            }
+
+            // 3. Burçlary radianlarda hasaplamak:
+            const burcCRadian = hasaplaBurc(a, b, c); // C burçy (c tarapynyň garşysynda)
+            const burcBRadian = hasaplaBurc(a, c, b); // B burçy (b tarapynyň garşysynda)
+            
+            const burcARadian = Math.PI - burcBRadian - burcCRadian; // A burçy (180° = π radian)
+
+            // 4. Burçlary derejä (gradus) öwürmek
+            const toDereje = (radian) => radian * (180 / Math.PI);
+
+            const burcA_deg = toDereje(burcARadian);
+            const burcB_deg = toDereje(burcBRadian);
+            const burcC_deg = toDereje(burcCRadian);
+
+            // 5. SVG üçin nokat koordinatalaryny hasaplamak
+            const SVG_WIDTH = 400;
+            const SVG_HEIGHT = 300;
+            const PADDING = 20;
+
+            // Taraplaryň iň ulusyna görä massştaby tapmak
+            const maxSide = Math.max(a, b, c);
+            const scaleFactor = (Math.min(SVG_WIDTH, SVG_HEIGHT) - 2 * PADDING) / maxSide;
+            
+            // a, b, c taraplaryny ekrana laýyk massştablaşdyrmak
+            const sa = a * scaleFactor; 
+            const sb = b * scaleFactor;
+            const sc = c * scaleFactor;
+
+            // Nokat C-ni (başlangyç) aşaky çepde goýarys (koordinat ulgamyny aşak ýöredýäris)
+            const Cx = PADDING;
+            const Cy = SVG_HEIGHT - PADDING;
+
+            // Nokat B, C-den horizontal uzynlykda
+            const Bx = Cx + sa; 
+            const By = Cy;
+
+            // Nokat A-ny trigonometriýa arkaly hasaplaýarys (C burçy ulanyp)
+            // sb uzynlygy we C burçy bilen A-nyň koordinatalary:
+            const Ax = Cx + sb * Math.cos(burcCRadian);
+            const Ay = Cy - sb * Math.sin(burcCRadian); // SVG-de y-okary galýar, şonuň üçin 'minus'
+
+            // 6. SVG elementlerini döretmek
+            const points = `${Ax},${Ay} ${Bx},${By} ${Cx},${Cy}`;
+            
+            // Üçburçlugyň şekilini (poligon) goşmak
+            const polygon = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+            polygon.setAttribute("points", points);
+            polygon.setAttribute("style", "fill: #c6e0ff; stroke: #008CBA; stroke-width: 2");
+            svgElement.appendChild(polygon);
+
+            // Tarap uzynlygynyň tekstlerini goşmak
+            // Tarap A (B-C arasy)
+            let textBC = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            textBC.setAttribute("x", (Bx + Cx) / 2);
+            textBC.setAttribute("y", Cy - 5);
+            textBC.setAttribute("class", "tarap-text");
+            textBC.textContent = `A (${a})`;
+            svgElement.appendChild(textBC);
+            
+            // Tarap B (A-C arasy)
+            let textAC = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            textAC.setAttribute("x", (Ax + Cx) / 2 - 5);
+            textAC.setAttribute("y", (Ay + Cy) / 2 + 5);
+            textAC.setAttribute("transform", `rotate(${-toDereje(burcCRadian)}, ${textAC.getAttribute('x')}, ${textAC.getAttribute('y')})`);
+            textAC.setAttribute("class", "tarap-text");
+            textAC.textContent = `B (${b})`;
+            svgElement.appendChild(textAC);
+
+            // Tarap C (A-B arasy)
+            let textAB = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            textAB.setAttribute("x", (Ax + Bx) / 2);
+            textAB.setAttribute("y", (Ay + By) / 2 - 5);
+            textAB.setAttribute("class", "tarap-text");
+            textAB.textContent = `C (${c})`;
+            svgElement.appendChild(textAB);
+
+            // Burçlaryň tekstlerini goşmak
+            // Burç A
+            let textBurcA = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            textBurcA.setAttribute("x", Ax - 5);
+            textBurcA.setAttribute("y", Ay - 5);
+            textBurcA.setAttribute("class", "burc-text");
+            textBurcA.textContent = `${burcA_deg.toFixed(1)}° (A)`;
+            svgElement.appendChild(textBurcA);
+
+            // Burç B
+            let textBurcB = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            textBurcB.setAttribute("x", Bx - 30);
+            textBurcB.setAttribute("y", By - 5);
+            textBurcB.setAttribute("class", "burc-text");
+            textBurcB.textContent = `${burcB_deg.toFixed(1)}° (B)`;
+            svgElement.appendChild(textBurcB);
+
+            // Burç C
+            let textBurcC = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            textBurcC.setAttribute("x", Cx + 5);
+            textBurcC.setAttribute("y", Cy - 5);
+            textBurcC.setAttribute("class", "burc-text");
+            textBurcC.textContent = `${burcC_deg.toFixed(1)}° (C)`;
+            svgElement.appendChild(textBurcC);
+
+
+            // 7. San hasaplamalaryny görkezmek
+            const jemi = burcA_deg + burcB_deg + burcC_deg;
+
+            netijeDiv.innerHTML = `
+                <h2>Hasaplamanyň Netijeleri:</h2>
+                <p><strong>Taraplar:</strong> A=${a}, B=${b}, C=${c}</p>
+                <hr>
+                <p><strong>Burç A:</strong> ${burcA_deg.toFixed(2)}° (Tarap A-nyň garşysynda)</p>
+                <p><strong>Burç B:</strong> ${burcB_deg.toFixed(2)}° (Tarap B-niň garşysynda)</p>
+                <p><strong>Burç C:</strong> ${burcC_deg.toFixed(2)}° (Tarap C-niň garşysynda)</p>
+                <hr>
+                <p><strong>Jemi:</strong> ${jemi.toFixed(2)}° (180° golaý bolmaly)</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>

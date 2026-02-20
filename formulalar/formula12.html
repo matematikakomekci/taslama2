@@ -1,0 +1,469 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <title>Matematika Formulalar Ýygyndysy - Doly Sanaw</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #1a1a1a;
+            margin: 0;
+            padding: 20px;
+        }
+        .main-container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        .formula-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: #f9f9f9;
+            padding: 15px;
+            border-left: 5px solid #3498db;
+            font-size: 1.1em;
+            font-style: italic;
+        }
+        .geo-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+        }
+        .geo-text { flex: 2; }
+        .geo-shape {
+            flex: 1;
+            text-align: center;
+            font-size: 50px;
+            color: #3498db;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #bdc3c7;
+            padding: 10px;
+            text-align: center;
+        }
+        th { background-color: #ecf0f1; }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <h1>Matematika Formulalar</h1>
+
+    <h2>1. Algebraik Formulalar</h2>
+    <div class="formula-box">
+        <div>(a+b)² = a² + 2ab + b²</div>
+        <div>(a-b)² = a² - 2ab + b²</div>
+        <div>a² - b² = (a-b)(a+b)</div>
+        <div>(a+b)³ = a³ + 3a²b + 3ab² + b³</div>
+        <div>(a-b)³ = a³ - 3a²b + 3ab² - b³</div>
+        <div>a³ + b³ = (a+b)(a²-ab+b²)</div>
+        <div>a³ - b³ = (a-b)(a²+ab+b²)</div>
+        <div>(a+b+c)² = a²+b²+c²+2ab+2ac+2bc</div>
+    </div>
+
+    <h2>2. Derejeler we Kökler</h2>
+    <div class="formula-box" style="border-left-color: #e67e22;">
+        <div>aⁿ · aᵐ = aⁿ⁺ᵐ</div>
+        <div>aⁿ / aᵐ = aⁿ⁻ᵐ</div>
+        <div>(aⁿ)ᵐ = aⁿᵐ</div>
+        <div>(ab)ⁿ = aⁿbⁿ</div>
+        <div>a⁰ = 1 (a ≠ 0)</div>
+        <div>a⁻ⁿ = 1/aⁿ</div>
+        <div>√(ab) = √a · √b</div>
+        <div>ⁿ√aᵐ = a^(m/n)</div>
+    </div>
+
+    <h2>3. Logarifma</h2>
+    <div class="formula-box" style="border-left-color: #9b59b6;">
+        <div>logₚ(MN) = logₚM + logₚN</div>
+        <div>logₚ(M/N) = logₚM - logₚN</div>
+        <div>logₚMⁿ = n · logₚM</div>
+        <div>logₐb = log꜀b / log꜀a</div>
+        <div>a^(logₐb) = b</div>
+        <div>logₐa = 1; logₐ1 = 0</div>
+    </div>
+
+    <h2>4. Trigonometrik Formulalar</h2>
+    <div class="formula-box" style="border-left-color: #27ae60;">
+        <div>sin²α + cos²α = 1</div>
+        <div>tanα · cotα = 1</div>
+        <div>sin(2α) = 2sinαcosα</div>
+        <div>cos(2α) = cos²α - sin²α</div>
+        <div>sin(α±β) = sinαcosβ ± cosαsinβ</div>
+        <div>cos(α±β) = cosαcosβ ∓ sinαsinβ</div>
+        <div>tan(2α) = 2tanα / (1-tan²α)</div>
+        <div>sin²α = (1-cos2α) / 2</div>
+        <div>cos²α = (1+cos2α) / 2</div>
+        <div>1 + tan²α = 1 / cos²α</div>
+    </div>
+
+    <table>
+        <tr>
+            <th>α</th>
+            <th>0°</th>
+            <th>30°</th>
+            <th>45°</th>
+            <th>60°</th>
+            <th>90°</th>
+        </tr>
+        <tr>
+            <td>sin α</td>
+            <td>0</td>
+            <td>1/2</td>
+            <td>√2/2</td>
+            <td>√3/2</td>
+            <td>1</td>
+        </tr>
+        <tr>
+            <td>cos α</td>
+            <td>1</td>
+            <td>√3/2</td>
+            <td>√2/2</td>
+            <td>1/2</td>
+            <td>0</td>
+        </tr>
+    </table>
+
+    <h2>5. Kwadrat Deňlemeler (ax² + bx + c = 0)</h2>
+    <div class="formula-box" style="border-left-color: #f1c40f;">
+        <div>Diskriminant: D = b² - 4ac</div>
+        <div>x₁,₂ = (-b ± √D) / 2a</div>
+        <div>Wiyet: x₁ + x₂ = -b/a</div>
+        <div>Wiyet: x₁ · x₂ = c/a</div>
+    </div>
+
+    <h2>6. Planimetriýa</h2>
+    <div class="geo-card">
+        <div class="geo-text">
+            <strong>Üçburçlyk</strong><br>
+            Meýdan: A = (1/2)bh<br>
+            Geron: A = √p(p-a)(p-b)(p-c)
+        </div>
+        <div class="geo-shape">△</div>
+    </div>
+    <div class="geo-card">
+        <div class="geo-text">
+            <strong>Töwerek</strong><br>
+            Meýdan: A = πr²<br>
+            Uzynlyk: C = 2πr
+        </div>
+        
+        <div class="geo-shape">◯</div>
+    </div>
+    <div class="geo-card">
+        <div class="geo-text">
+            <strong>Kwadrat</strong><br>
+            Meýdan: A = a²<br>
+            Perimetr: P = 4a<br>
+            Diagonal: d = a√2
+        </div>
+        <div class="geo-shape">□</div>
+    </div>
+    <div class="geo-card">
+        <div class="geo-text">
+            <strong>Trapesiýa</strong><br>
+            Orta çyzyk: q = (a+b)/2<br>
+            Meýdan: A = h × q
+        </div>
+        <div class="geo-shape">⏢</div>
+    </div>
+
+    <h2>7. Stereometriýa</h2>
+    <div class="geo-card">
+        <div class="geo-text">
+            <strong>Silindr</strong><br>
+            Göwrüm: V = πr²h<br>
+            Gapdal meýdan: S = 2πrh
+        </div>
+        <div class="geo-shape">🛢️</div>
+    </div>
+    <div class="geo-card">
+        <div class="geo-text">
+            <strong>Şar (Sfera)</strong><br>
+            Göwrüm: V = (4/3)πr³<br>
+            Meýdan: S = 4πr²
+        </div>
+        <div class="geo-shape">⚽</div>
+    </div>
+
+</div>
+<style>
+    :root {
+        --primary-color: #ff9500; /* Apple stili mäkiş */
+        --bg-dark: #1c1c1e;
+        --btn-gray: #505050;
+        --text-white: #ffffff;
+    }
+
+    /* Galkýan tegelek düwme */
+    #calc-launcher {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 65px;
+        height: 65px;
+        background: linear-gradient(135deg, #007bff, #00c6ff);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(0,123,255,0.4);
+        z-index: 1000;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    #calc-launcher:hover { transform: scale(1.1) rotate(10deg); }
+
+    /* Esasy Kalkulýator Penjiresi */
+    #calc-container {
+        display: none;
+        position: fixed;
+        bottom: 110px;
+        right: 30px;
+        width: 320px;
+        background: var(--bg-dark);
+        border-radius: 25px;
+        padding: 20px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        z-index: 1001;
+        user-select: none;
+        animation: slideUp 0.4s ease-out;
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(50px) scale(0.9); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Ekran (Display) */
+    .display-area {
+        margin-bottom: 20px;
+        text-align: right;
+        padding: 10px;
+    }
+
+    #upper-display {
+        color: #888;
+        font-size: 14px;
+        min-height: 20px;
+        margin-bottom: 5px;
+    }
+
+    #display {
+        width: 100%;
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 40px;
+        text-align: right;
+        outline: none;
+        font-weight: 300;
+    }
+
+    /* Düwmeler */
+    .buttons-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+    }
+
+    button {
+        height: 60px;
+        width: 60px;
+        border-radius: 50%;
+        border: none;
+        font-size: 1.4rem;
+        cursor: pointer;
+        transition: filter 0.2s, transform 0.1s;
+        font-weight: 500;
+    }
+
+    button:active { transform: scale(0.9); }
+
+    .btn-number { background-color: var(--btn-gray); color: white; }
+    .btn-op { background-color: var(--primary-color); color: white; }
+    .btn-special { background-color: #a5a5a5; color: black; }
+    
+    .btn-zero {
+        grid-column: span 2;
+        width: 132px;
+        border-radius: 30px;
+        text-align: left;
+        padding-left: 25px;
+    }
+
+    /* X Düwmesi */
+    .close-header {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: -10px;
+        margin-bottom: 10px;
+    }
+    .close-circle {
+        width: 15px; height: 15px; background: #ff5f56;
+        border-radius: 50%; cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<div id="calc-launcher" onclick="toggleCalc()">
+<span style="color: white; font-size: 24px; font-weight: bold;">=</span>
+</div>
+
+<div id="calc-container">
+<div class="close-header">
+    <div class="close-circle" onclick="toggleCalc()"></div>
+</div>
+
+<div class="display-area">
+    <div id="upper-display"></div>
+    <input type="text" id="display" value="0" readonly>
+</div>
+
+<div class="buttons-grid">
+    <button class="btn-special" onclick="clearAll()">AC</button>
+    <button class="btn-special" onclick="percentage()">%</button>
+    <button class="btn-special" onclick="sqrt()">√</button>
+    <button class="btn-op" onclick="appendOp('/')">÷</button>
+
+    <button class="btn-number" onclick="appendNum('7')">7</button>
+    <button class="btn-number" onclick="appendNum('8')">8</button>
+    <button class="btn-number" onclick="appendNum('9')">9</button>
+    <button class="btn-op" onclick="appendOp('*')">×</button>
+
+    <button class="btn-number" onclick="appendNum('4')">4</button>
+    <button class="btn-number" onclick="appendNum('5')">5</button>
+    <button class="btn-number" onclick="appendNum('6')">6</button>
+    <button class="btn-op" onclick="appendOp('-')">−</button>
+
+    <button class="btn-number" onclick="appendNum('1')">1</button>
+    <button class="btn-number" onclick="appendNum('2')">2</button>
+    <button class="btn-number" onclick="appendNum('3')">3</button>
+    <button class="btn-op" onclick="appendOp('+')">+</button>
+
+    <button class="btn-number btn-zero" onclick="appendNum('0')">0</button>
+    <button class="btn-number" onclick="appendNum('.')">.</button>
+    <button class="btn-op" onclick="calculate()">=</button>
+</div>
+</div>
+
+<script>
+let currentInput = "0";
+let previousInput = "";
+let operator = null;
+let shouldResetScreen = false;
+
+const display = document.getElementById('display');
+const upperDisplay = document.getElementById('upper-display');
+
+function toggleCalc() {
+    const container = document.getElementById('calc-container');
+    container.style.display = (container.style.display === "block") ? "none" : "block";
+}
+
+function appendNum(num) {
+    if (currentInput === "0" || shouldResetScreen) {
+        currentInput = num;
+        shouldResetScreen = false;
+    } else {
+        currentInput += num;
+    }
+    updateScreen();
+}
+
+function appendOp(op) {
+    if (operator !== null) calculate();
+    previousInput = currentInput;
+    operator = op;
+    shouldResetScreen = true;
+    upperDisplay.innerText = `${previousInput} ${op}`;
+}
+
+function calculate() {
+    if (operator === null || shouldResetScreen) return;
+    let result;
+    const prev = parseFloat(previousInput);
+    const current = parseFloat(currentInput);
+
+    switch (operator) {
+        case '+': result = prev + current; break;
+        case '-': result = prev - current; break;
+        case '*': result = prev * current; break;
+        case '/': result = prev / current; break;
+    }
+
+    upperDisplay.innerText = `${previousInput} ${operator} ${currentInput} =`;
+    currentInput = result.toString();
+    operator = null;
+    updateScreen();
+}
+
+function clearAll() {
+    currentInput = "0";
+    previousInput = "";
+    operator = null;
+    upperDisplay.innerText = "";
+    updateScreen();
+}
+
+function percentage() {
+    currentInput = (parseFloat(currentInput) / 100).toString();
+    updateScreen();
+}
+
+function sqrt() {
+    currentInput = Math.sqrt(parseFloat(currentInput)).toString();
+    updateScreen();
+}
+
+function updateScreen() {
+    display.value = currentInput.substring(0, 10); // Ekrandan çykmaz ýaly
+}
+
+// Klawiatura goldawy
+document.addEventListener('keydown', (e) => {
+    if (e.key >= 0 && e.key <= 9) appendNum(e.key);
+    if (e.key === '+') appendOp('+');
+    if (e.key === '-') appendOp('-');
+    if (e.key === '*') appendOp('*');
+    if (e.key === '/') appendOp('/');
+    if (e.key === 'Enter' || e.key === '=') calculate();
+    if (e.key === 'Escape') clearAll();
+});
+</script>
+
+
+</body>
+</html>

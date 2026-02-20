@@ -1,0 +1,170 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <title>Kub Funksiýa Grafigi</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f4f7f6; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 20px; 
+        }
+        .container { 
+            background: white; 
+            padding: 25px; 
+            border-radius: 12px; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1); 
+            width: 100%; 
+            max-width: 750px; 
+            text-align: center;
+        }
+        .formula { font-size: 1.4em; margin-bottom: 15px; color: #2c3e50; font-weight: bold; }
+        .inputs { 
+            display: flex; 
+            gap: 10px; 
+            justify-content: center; 
+            margin-bottom: 20px; 
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .input-group { display: flex; align-items: center; gap: 5px; }
+        input { 
+            padding: 8px; 
+            border: 1px solid #ccc; 
+            border-radius: 5px; 
+            width: 55px; 
+            text-align: center; 
+        }
+        button { 
+            padding: 10px 30px; 
+            background-color: #9b59b6; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover { background-color: #8e44ad; }
+        canvas { 
+            background: #ffffff; 
+            border: 2px solid #34495e; 
+            margin-top: 20px; 
+            border-radius: 8px;
+            cursor: crosshair;
+        }
+        .table-wrapper { margin-top: 25px; max-height: 300px; overflow-y: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background-color: #9b59b6; color: white; position: sticky; top: 0; }
+        table, th, td { border: 1px solid #ddd; text-align: center; padding: 10px; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Kub Funksiýanyň Grafigi</h2>
+        <p class="formula">Deňleme: y = ax³ + bx² + cx + d</p>
+    
+        <div class="inputs">
+            <div class="input-group"><label>a:</label> <input type="number" id="inputA" value="1" step="0.1"></div>
+            <div class="input-group"><label>b:</label> <input type="number" id="inputB" value="0" step="0.1"></div>
+            <div class="input-group"><label>c:</label> <input type="number" id="inputC" value="0" step="0.1"></div>
+            <div class="input-group"><label>d:</label> <input type="number" id="inputD" value="0" step="0.1"></div>
+            <button onclick="hasapla()">Çyz we Hasapla</button>
+        </div>
+
+        <canvas id="graphCanvas" width="600" height="400"></canvas>
+        
+        <div class="table-wrapper" id="tableContainer"></div>
+    </div>
+
+    <script>
+        function hasapla() {
+            const a = parseFloat(document.getElementById('inputA').value) || 0;
+            const b = parseFloat(document.getElementById('inputB').value) || 0;
+            const c = parseFloat(document.getElementById('inputC').value) || 0;
+            const d = parseFloat(document.getElementById('inputD').value) || 0;
+            
+            çyz(a, b, c, d);
+            tablisaDoret(a, b, c, d);
+        }
+
+        function çyz(a, b, c, d) {
+            const canvas = document.getElementById('graphCanvas');
+            const ctx = canvas.getContext('2d');
+            const merkezX = canvas.width / 2;
+            const merkezY = canvas.height / 2;
+            const masstabaX = 30; 
+            const masstabaY = 20; 
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Gözenekler (Setirler we sütünler)
+            ctx.beginPath();
+            ctx.strokeStyle = "#eee";
+            for(let i=0; i<=canvas.width; i+=masstabaX) {
+                ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height);
+            }
+            for(let i=0; i<=canvas.height; i+=masstabaY) {
+                ctx.moveTo(0, i); ctx.lineTo(canvas.width, i);
+            }
+            ctx.stroke();
+
+            // Koordinata oklary (X we Y)
+            ctx.beginPath();
+            ctx.strokeStyle = "#2c3e50";
+            ctx.lineWidth = 2;
+            ctx.moveTo(0, merkezY); ctx.lineTo(canvas.width, merkezY); // X oky
+            ctx.moveTo(merkezX, 0); ctx.lineTo(merkezX, canvas.height); // Y oky
+            ctx.stroke();
+
+            // Kub funksiýanyň grafigi
+            ctx.beginPath();
+            ctx.strokeStyle = "#9b59b6";
+            ctx.lineWidth = 3;
+
+            let baslady = false;
+            for (let x = -10; x <= 10; x += 0.05) {
+                // y = ax^3 + bx^2 + cx + d
+                let y = a * Math.pow(x, 3) + b * Math.pow(x, 2) + c * x + d;
+                
+                let ekrX = merkezX + (x * masstabaX);
+                let ekrY = merkezY - (y * masstabaY);
+
+                if (!baslady) {
+                    ctx.moveTo(ekrX, ekrY);
+                    baslady = true;
+                } else {
+                    // Diňe belli bir araçäkde çyzylmagyny üpjün edýäris
+                    if(ekrY >= -500 && ekrY <= canvas.height + 500) {
+                        ctx.lineTo(ekrX, ekrY);
+                    } else {
+                        ctx.moveTo(ekrX, ekrY);
+                    }
+                }
+            }
+            ctx.stroke();
+        }
+
+        function tablisaDoret(a, b, c, d) {
+            let tableHtml = `<table><tr><th>x</th><th>y = ${a}x³ + ${b}x² + ${c}x + ${d}</th></tr>`;
+            for (let x = -5; x <= 5; x++) {
+                let y = a * Math.pow(x, 3) + b * Math.pow(x, 2) + c * x + d;
+                tableHtml += `<tr><td>${x}</td><td>${y.toFixed(2)}</td></tr>`;
+            }
+            tableHtml += '</table>';
+            document.getElementById('tableContainer').innerHTML = tableHtml;
+        }
+
+        // Sahypa açylanda awtomatiki çyz
+        window.onload = hasapla;
+    </script>
+
+</body>
+</html>

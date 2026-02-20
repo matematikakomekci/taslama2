@@ -1,0 +1,175 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parallelogram Hasaplaýjy (Beýiklik bilen)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #fcfcfc;
+        }
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        input[type="number"] {
+            padding: 8px;
+            margin: 5px 0 15px 0;
+            display: block;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+            max-width: 200px;
+        }
+        button {
+            background-color: #ff6600; /* Orange reňk */
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #cc5200;
+        }
+        .result {
+            margin-top: 20px;
+            border-top: 2px solid #eee;
+            padding-top: 15px;
+        }
+        .result p {
+            line-height: 1.5;
+        }
+        .formula {
+            background-color: #f0f8ff;
+            border-left: 4px solid #007bff;
+            padding: 10px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🔶 Parallelogram Hasaplaýjy</h2>
+    
+    <p>Parallelogramyň iki tarapyny we **a** tarapyna düşýän beýikligini giriziň:</p>
+    
+    <label for="tarapA">Tarap **a** (Esasy):</label>
+    <input type="number" id="tarapA" value="10" min="0.1" step="0.1">
+    
+    <label for="tarapB">Tarap **b** (Gapdal):</label>
+    <input type="number" id="tarapB" value="8" min="0.1" step="0.1">
+    
+    <label for="beyiklikH">Beýiklik **h** (a tarapyna):</label>
+    <input type="number" id="beyiklikH" value="6.93" min="0.1" step="0.1">
+    
+    <button onclick="hasapla()">Hasapla</button>
+    
+    <div class="result" id="netijeler">
+        </div>
+    
+    <h3>Diagramma</h3>
+    <svg width="250" height="150" viewBox="0 0 250 150" xmlns="http://www.w3.org/2000/svg">
+        <line x1="10" y1="140" x2="240" y2="140" stroke="black" stroke-width="2" />
+        <line x1="10" y1="140" x2="60" y2="10" stroke="black" stroke-width="2" />
+        <line x1="60" y1="10" x2="230" y2="10" stroke="black" stroke-width="2" />
+        <line x1="230" y1="10" x2="240" y2="140" stroke="black" stroke-width="2" />
+
+        <line x1="60" y1="10" x2="60" y2="140" stroke="green" stroke-dasharray="4" stroke-width="1.5" />
+        <rect x="55" y="135" width="5" height="5" fill="green" /> <text x="125" y="148" font-size="14" fill="black">a</text>
+        <text x="35" y="75" font-size="14" fill="black">b</text>
+        <text x="65" y="75" font-size="14" fill="green">h</text>
+        <text x="15" y="130" font-size="12" fill="red"></text>
+
+    </svg>
+
+</div>
+
+<script>
+    function hasapla() {
+        // Giriş maglumatlary almak
+        const a = parseFloat(document.getElementById('tarapA').value);
+        const b = parseFloat(document.getElementById('tarapB').value);
+        const h = parseFloat(document.getElementById('beyiklikH').value);
+        const netijelerDiv = document.getElementById('netijeler');
+
+        // Girişi barlamak
+        if (isNaN(a) || isNaN(b) || isNaN(h) || a <= 0 || b <= 0 || h <= 0) {
+            netijelerDiv.innerHTML = '<p style="color: red;">❌ Ýalňyşlyk: Taraplar (a, b) we beýiklik (h) üçin oňyn san giriziň!</p>';
+            return;
+        }
+
+        // Barlag: Beýiklik gapdal tarapdan (b) uly bolmaly däl (h <= b)
+        if (h > b) {
+             netijelerDiv.innerHTML = '<p style="color: red;">❌ Ýalňyşlyk: Beýiklik (h) gapdal tarapdan (b) uly bolup bilmez. Hökman $h \le b$ bolmalydyr!</p>';
+             return;
+        }
+
+        // 1. Perimetr (P) hasaplamak
+        // P = 2 * (a + b)
+        const perimetr = 2 * (a + b);
+        
+        // 2. Meýdan (M) hasaplamak
+        // M = a * h
+        const meydany = a * h;
+
+        // 3. Burç $\alpha$-ny hasaplamak
+        // Trigonometriýa: Sin($\alpha$) = h / b
+        const sin_alpha = h / b;
+        
+        // Burçy radianlarda tapmak (Math.asin)
+        const alpha_rad = Math.asin(sin_alpha);
+        
+        // Burçy gradusa öwürmek: Gradus = Radian * (180 / $\pi$)
+        const alpha_deg = alpha_rad * (180 / Math.PI);
+        
+        // 4. Burç $\beta$-ny hasaplamak (goňşy burç)
+        const beta_deg = 180 - alpha_deg;
+        
+        // Netijeleri formatlamak (2 onluk belgisine çenli)
+        const M_f = meydany.toFixed(2);
+        const P_f = perimetr.toFixed(2);
+        const a_f = a.toFixed(2);
+        const b_f = b.toFixed(2);
+        const h_f = h.toFixed(2);
+        const alpha_f = alpha_deg.toFixed(2);
+        const beta_f = beta_deg.toFixed(2);
+        
+        // Netijeleri HTML-de görkezmek
+        netijelerDiv.innerHTML = `
+            <h3>✅ Hasaplamanyň Netijeleri:</h3>
+            <p><strong>Girizilen Maglumatlar:</strong> a = ${a_f}, b = ${b_f}, h = ${h_f}</p>
+            <hr>
+            
+            <h4>1. Perimetr (P)</h4>
+            <p><strong>P = ${P_f}</strong> birlik</p>
+            
+            <h4>2. Meýdan (M)</h4>
+            <p><strong>M = ${M_f}</strong> kw. birlik</p>
+
+            <h4>3. Burçlar</h4>
+            <p>ýiti burç: <strong>${alpha_f}°</strong></p>
+            <p>kütek burç: <strong>${beta_f}°</strong></p>
+            <p style="font-style: italic;">(burçlaryň jemi ${180.00}° deňdir)</p>
+
+           
+        `;
+    }
+    
+    // Sahypa açylanda başlangyç hasaplamany ýerine ýetirmek
+    document.addEventListener('DOMContentLoaded', hasapla);
+    
+</script>
+
+</body>
+</html>

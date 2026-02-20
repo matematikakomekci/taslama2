@@ -1,0 +1,138 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silindr Hasaplaýjy</title>
+    <style>
+        :root {
+            --main-color: #009688;
+            --bg-color: #f1f8e9;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background-color: #fafafa; display: flex; justify-content: center; padding: 20px; }
+        .container { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); width: 100%; max-width: 500px; }
+        h2 { text-align: center; color: var(--main-color); }
+        .input-field { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: var(--main-color); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        button:hover { background-color: #00796b; }
+        #canvas { text-align: center; margin: 20px 0; min-height: 250px; display: flex; align-items: center; justify-content: center; background: var(--bg-color); border-radius: 10px; }
+        .res-box { background: #e0f2f1; padding: 15px; border-radius: 8px; border-left: 5px solid var(--main-color); }
+        .val { font-weight: bold; color: #d32f2f; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🛢️ Silindr Hasaplaýjy</h2>
+    
+    <div class="input-field">
+        <label>Radius (r):</label>
+        <input type="number" id="radR" value="40" step="any" oninput="hasaplaSilindr()">
+    </div>
+    
+    <div class="input-field">
+        <label>Beýiklik (h):</label>
+        <input type="number" id="heiH" value="100" step="any" oninput="hasaplaSilindr()">
+    </div>
+
+    <div id="canvas">
+        <svg id="silindrSvg" width="250" height="250" viewBox="0 0 250 250"></svg>
+    </div>
+
+    <div id="results" class="res-box">
+        <p>Esasynyň meýdany: <span id="sEsasy" class="val"></span></p>
+        <p>Doly meýdany: <span id="sDoly" class="val"></span></p>
+        <hr>
+        <p><strong>Göwrümi (V): <span id="vVal" class="val"></span></strong></p>
+    </div>
+</div>
+
+<script>
+function hasaplaSilindr() {
+    const r = parseFloat(document.getElementById('radR').value);
+    const h = parseFloat(document.getElementById('heiH').value);
+    const pi = Math.PI;
+
+    if (r > 0 && h > 0) {
+        // Hasaplamalar
+        const sEsasy = pi * r * r;
+        const sGapdal = 2 * pi * r * h;
+        const sDoly = 2 * sEsasy + sGapdal;
+        const gowrum = sEsasy * h;
+
+        // Netijeler
+        document.getElementById('sEsasy').innerText = sEsasy.toFixed(2);
+        document.getElementById('sDoly').innerText = sDoly.toFixed(2);
+        document.getElementById('vVal').innerText = gowrum.toFixed(2);
+
+        drawSilindr(r, h);
+    }
+}
+
+function drawSilindr(r, h) {
+    const svg = document.getElementById('silindrSvg');
+    svg.innerHTML = ''; 
+
+    // Massştaby sazlamak (şekil ekrandan çykmaz ýaly)
+    const scale = Math.min(80 / r, 150 / h);
+    const drawR = r * scale;
+    const drawH = h * scale;
+    const centerX = 125;
+    const centerY = 125;
+
+    // Aşaky ellips (esas)
+    const bottomBase = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+    bottomBase.setAttribute("cx", centerX);
+    bottomBase.setAttribute("cy", centerY + (drawH / 2));
+    bottomBase.setAttribute("rx", drawR);
+    bottomBase.setAttribute("ry", drawR / 3);
+    bottomBase.setAttribute("fill", "#b2dfdb");
+    bottomBase.setAttribute("stroke", "#00796b");
+    bottomBase.setAttribute("stroke-width", "2");
+    svg.appendChild(bottomBase);
+
+    // Gapdal diwarlary (gönüburçluk görnüşinde)
+    const body = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    body.setAttribute("x", centerX - drawR);
+    body.setAttribute("y", centerY - (drawH / 2));
+    body.setAttribute("width", drawR * 2);
+    body.setAttribute("height", drawH);
+    body.setAttribute("fill", "#b2dfdb");
+    body.setAttribute("stroke-width", "0");
+    svg.appendChild(body);
+
+    // Gyraky çyzyklar
+    const lineL = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    lineL.setAttribute("x1", centerX - drawR); lineL.setAttribute("y1", centerY - (drawH / 2));
+    lineL.setAttribute("x2", centerX - drawR); lineL.setAttribute("y2", centerY + (drawH / 2));
+    lineL.setAttribute("stroke", "#00796b"); lineL.setAttribute("stroke-width", "2");
+    svg.appendChild(lineL);
+
+    const lineR = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    lineR.setAttribute("x1", centerX + drawR); lineR.setAttribute("y1", centerY - (drawH / 2));
+    lineR.setAttribute("x2", centerX + drawR); lineR.setAttribute("y2", centerY + (drawH / 2));
+    lineR.setAttribute("stroke", "#00796b"); lineR.setAttribute("stroke-width", "2");
+    svg.appendChild(lineR);
+
+    // Ýokarky ellips
+    const topBase = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+    topBase.setAttribute("cx", centerX);
+    topBase.setAttribute("cy", centerY - (drawH / 2));
+    topBase.setAttribute("rx", drawR);
+    topBase.setAttribute("ry", drawR / 3);
+    topBase.setAttribute("fill", "#80cbc4");
+    topBase.setAttribute("stroke", "#00796b");
+    topBase.setAttribute("stroke-width", "2");
+    svg.appendChild(topBase);
+}
+
+// Sahypa açylanda ilkinji hasaplama
+window.onload = hasaplaSilindr;
+</script>
+
+</body>
+</html>

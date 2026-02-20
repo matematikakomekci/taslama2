@@ -1,0 +1,125 @@
+
+
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematiki Oyun - Tizlik (+2s)</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; background-color: #f0f2f5; padding: 20px; }
+        .game-card { background: white; max-width: 400px; margin: auto; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 5px solid #ff9800; }
+        h1 { color: #333; }
+        .question { font-size: 2.5em; margin: 20px 0; color: #2c3e50; font-weight: bold; }
+        input { font-size: 1.2em; padding: 10px; width: 80%; border: 2px solid #ddd; border-radius: 8px; margin-bottom: 15px; outline: none; }
+        input:focus { border-color: #ff9800; }
+        button { background-color: #ff9800; color: white; border: none; padding: 12px 25px; font-size: 1.1em; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        button:hover { background-color: #e68a00; }
+        .stats { display: flex; justify-content: space-around; margin-top: 20px; font-weight: bold; }
+        .score { color: green; }
+        .timer { color: red; transition: 0.3s; }
+        .bonus { color: #4caf50; font-size: 0.8em; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="game-card">
+    <h1>Tizlik Oýny</h1>
+    <p>Her dogry jogap üçin <b>+2 sekunt</b>!</p>
+    <div class="stats">
+        <div>Wagt: <span id="timer" class="timer">60</span>s <span id="bonus" class="bonus">+2!</span></div>
+        <div>Ball: <span id="score" class="score">0</span></div>
+    </div>
+    
+    <div id="game-area">
+        <div class="question" id="question">? + ?</div>
+        <input type="number" id="answer" placeholder="Jogaby ýazyň..." autofocus>
+        <br>
+        <button onclick="checkAnswer()">Barla</button>
+    </div>
+    
+    <div id="result-area" style="display:none;">
+        <h2 id="final-msg">Oýun tamamlandy!</h2>
+        <button onclick="location.reload()">Tazeden başla</button>
+    </div>
+</div>
+
+<script>
+    let score = 0;
+    let timeLeft = 60;
+    let correctAnswer;
+    let timerId;
+
+    function generateQuestion() {
+        let num1 = Math.floor(Math.random() * 20) + 1;
+        let num2 = Math.floor(Math.random() * 20) + 1;
+        let isPlus = Math.random() > 0.5;
+        
+        if (isPlus) {
+            correctAnswer = num1 + num2;
+            document.getElementById('question').innerText = `${num1} + ${num2}`;
+        } else {
+            if (num1 < num2) [num1, num2] = [num2, num1];
+            correctAnswer = num1 - num2;
+            document.getElementById('question').innerText = `${num1} - ${num2}`;
+        }
+        document.getElementById('answer').value = '';
+        document.getElementById('answer').focus();
+    }
+
+    function checkAnswer() {
+        let userAnswer = document.getElementById('answer').value;
+        if (userAnswer === "") return;
+
+        if (parseInt(userAnswer) === correctAnswer) {
+            score++;
+            timeLeft += 2; // Ine, şu ýerde 2 sekunt goşulýar
+            
+            // Wagtyň goşulandygyny bildirmek üçin kiçijik effekt
+            showBonus();
+            
+            document.getElementById('score').innerText = score;
+            document.getElementById('timer').innerText = timeLeft;
+            generateQuestion();
+        } else {
+            // Ýalňyş jogapda wagt aýrylmasyn diýseňiz şu ýeri üýtgetmän goýuň
+            // Ýalňyşsa wagt aýrylsyn diýseňiz: timeLeft -= 3;
+            document.getElementById('answer').value = '';
+        }
+    }
+
+    function showBonus() {
+        let bonusEl = document.getElementById('bonus');
+        bonusEl.style.display = 'inline';
+        setTimeout(() => { bonusEl.style.display = 'none'; }, 500);
+    }
+
+    document.getElementById('answer').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            checkAnswer();
+        }
+    });
+
+    function startTimer() {
+        timerId = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').innerText = timeLeft;
+            if (timeLeft <= 0) {
+                clearInterval(timerId);
+                endGame();
+            }
+        }, 1000);
+    }
+
+    function endGame() {
+        document.getElementById('game-area').style.display = 'none';
+        document.getElementById('result-area').style.display = 'block';
+        document.getElementById('final-msg').innerText = `Oýun gutardy! Jemi balyňyz: ${score}`;
+    }
+
+    generateQuestion();
+    startTimer();
+</script>
+
+</body>
+</html>
